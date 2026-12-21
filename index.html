@@ -58,6 +58,9 @@
   .err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
   .done{text-align:center;padding:18px 6px}
   .done .ref{font-family:var(--serif);font-size:26px;margin:8px 0;color:var(--green)}
+  .more{text-align:left;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+  .more h2{font-size:20px}.more .opt{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted)}
+  .ok{color:var(--green);font-weight:600;margin-top:16px}
 
   section.band{padding:56px 0;border-top:1px solid var(--line)}
   h3.sec{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.6px;margin:0 0 8px}
@@ -180,6 +183,25 @@
       <div class="ref" id="refId">REQ-…</div>
       <p>Thank you. We have started researching your industry. Your snapshot will reach your inbox within one working day — check spam if you don't see it.</p>
       <p id="waLine" hidden>Questions in the meantime? <a id="waLink" href="#">Message us on WhatsApp</a>.</p>
+
+      <form id="moreForm" class="more" novalidate>
+        <h2>Sharpen your report <span class="opt">(optional · 30 seconds)</span></h2>
+        <p class="sub">Four numbers turn "a typical business" into <b>your</b> business — we calculate how much cash you could release. Leave any blank.</p>
+        <div class="grid2">
+          <div><label for="m_turnover">Annual turnover (₹ Cr)</label><input id="m_turnover" inputmode="decimal" placeholder="e.g. 18"></div>
+          <div><label for="m_days">Days customers take to pay</label><input id="m_days" inputmode="numeric" placeholder="e.g. 75"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="m_limit">Bank limit (₹ Cr)</label><input id="m_limit" inputmode="decimal" placeholder="e.g. 4"></div>
+          <div><label for="m_top5">Top-5 customers' share (%)</label><input id="m_top5" inputmode="numeric" placeholder="e.g. 40"></div>
+        </div>
+        <label for="m_lang">Short summary also in</label>
+        <select id="m_lang"><option>English</option><option>Hindi</option><option>Marathi</option><option>Gujarati</option></select>
+        <div class="hint">Used only for your report. Never shared.</div>
+        <button type="submit" id="moreBtn">Add to my report</button>
+        <div class="err" id="moreErr" role="alert"></div>
+      </form>
+      <p id="moreDone" class="ok" hidden>Thank you — your report will use these numbers.</p>
     </div>
   </div>
 </div></section>
@@ -193,7 +215,7 @@
     <div><span class="n">03</span><b>Competitors</b><p>The organised leaders, regional players and import pressure in your space.</p></div>
     <div><span class="n">04</span><b>Your products, one by one</b><p>Demand, price and raw-material trends, buyers and seasonality — plus your products organised by category and indicative HSN.</p></div>
     <div><span class="n">05</span><b>Rules & taxes</b><p>Indicative GST bands, quality and licensing rules, recent policy changes.</p></div>
-    <div><span class="n">06</span><b>Cash in your industry</b><p>Typical customer and supplier credit, stock levels and how listed peers manage working capital.</p></div>
+    <div><span class="n">06</span><b>Where cash gets stuck</b><p>The operating pain points typical in your industry, what each one costs in rupees, and how peers fix them.</p></div>
   </div>
 </div></section>
 
@@ -267,6 +289,7 @@ form.addEventListener('submit', async (e) => {
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || 'Something went wrong.');
       id = out.id;
+      window.__req = { id: out.id, token: out.token };
     }
     document.getElementById('refId').textContent = id;
     if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {
@@ -283,6 +306,32 @@ form.addEventListener('submit', async (e) => {
   } finally {
     btn.disabled = false; btn.textContent = 'Send me my free snapshot';
   }
+});
+
+const moreForm = document.getElementById('moreForm');
+moreForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const me = document.getElementById('moreErr'); const mb = document.getElementById('moreBtn');
+  me.textContent = '';
+  const n = (id) => val(id).replace(/[^0-9.]/g, '');
+  const d = { turnover_cr: n('m_turnover'), payment_days: n('m_days'), bank_limit_cr: n('m_limit'),
+              top5_share: n('m_top5'), language: val('m_lang') };
+  if (d.top5_share && Number(d.top5_share) > 100) { me.textContent = 'Top 5 share should be between 0 and 100%.'; return; }
+  if (d.payment_days && Number(d.payment_days) > 720) { me.textContent = 'Please check the days figure.'; return; }
+  if (!d.turnover_cr && !d.payment_days && !d.bank_limit_cr && !d.top5_share && d.language === 'English') {
+    me.textContent = 'Fill in at least one number, or simply skip this step.'; return;
+  }
+  if (!window.__req) { me.textContent = 'Please submit the main form first.'; return; }
+  mb.disabled = true; mb.textContent = 'Saving…';
+  try {
+    const res = await fetch(CONFIG.ENDPOINT, { method: 'POST',
+      body: JSON.stringify(Object.assign({ action: 'enrich', id: window.__req.id, token: window.__req.token }, d)) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'Something went wrong.');
+    moreForm.hidden = true; document.getElementById('moreDone').hidden = false;
+  } catch (ex) {
+    me.textContent = 'Could not save — your main request is safe. You can reply to our email with these numbers instead.';
+  } finally { mb.disabled = false; mb.textContent = 'Add to my report'; }
 });
 </script>
 </body>
