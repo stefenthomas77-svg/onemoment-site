@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Industry Snapshot for Indian Businesses — One Moment Consultancy</title>
+<meta name="description" content="Tell us what you sell. Within one working day, get a researched, sourced snapshot of your industry — demand, competitors, pricing, regulation and the cash pressures typical in your business. Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1b2c; --ink-2:#2b3a4f; --muted:#5b6573; --paper:#f6f1e7; --card:#fffdf8;
+    --line:#e3dccd; --green:#1f6f5c; --green-2:#17574a; --gold:#d9a441; --red:#b3261e;
+    --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+       background-image:linear-gradient(rgba(14,27,44,.045) 1px,transparent 1px);background-size:100% 32px;background-attachment:local}
+  a{color:var(--green)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);background:rgba(246,241,231,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .mark{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.3px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .mark small{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);margin-left:8px}
+  .top a.cta{white-space:nowrap;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:3px;color:var(--ink)}
+  .top a.cta:hover{background:var(--ink);color:var(--paper)}
+
+  .hero{padding:56px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+  .eyebrow{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--green);font-weight:600}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-1.2px;margin:14px 0 18px}
+  h1 em{font-style:italic;color:var(--green)}
+  .lede{font-size:18px;color:var(--ink-2);max-width:540px}
+  .ticks{list-style:none;padding:0;margin:26px 0 0}
+  .ticks li{display:flex;gap:12px;margin:10px 0;color:var(--ink-2)}
+  .ticks li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;
+    background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .stamp{display:inline-block;margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(14,27,44,.35);padding:26px}
+  .card h2{font-family:var(--serif);font-size:24px;margin:0 0 4px;font-weight:600}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 5px}
+  label .opt{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cfc6b4;border-radius:4px;padding:10px 11px}
+  textarea{resize:vertical;min-height:96px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:13px;color:var(--ink-2)}
+  .consent input{width:auto;margin-top:4px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button{width:100%;margin-top:14px;font:inherit;font-weight:600;font-size:16px;color:#fff;background:var(--green);border:0;border-radius:4px;padding:13px;cursor:pointer}
+  button:hover{background:var(--green-2)}
+  button[disabled]{opacity:.6;cursor:progress}
+  .err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
+  .done{text-align:center;padding:18px 6px}
+  .done .ref{font-family:var(--serif);font-size:26px;margin:8px 0;color:var(--green)}
+
+  section.band{padding:56px 0;border-top:1px solid var(--line)}
+  h3.sec{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.6px;margin:0 0 8px}
+  .secsub{color:var(--muted);max-width:640px;margin:0 0 30px}
+  .ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--card)}
+  .ledger div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ledger div:nth-child(3n){border-right:0}
+  .ledger div:nth-last-child(-n+3){border-bottom:0}
+  .ledger b{display:block;font-family:var(--serif);font-size:19px;margin:6px 0 6px;font-weight:600}
+  .ledger span.n{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:600}
+  .ledger p{margin:0;color:var(--ink-2);font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+  .steps div{counter-increment:s;padding-top:14px;border-top:2px solid var(--ink)}
+  .steps div::before{content:"0" counter(s);font-family:var(--serif);font-size:40px;color:var(--green);line-height:1}
+  .steps b{display:block;font-size:17px;margin:8px 0 4px}
+  .steps p{margin:0;color:var(--ink-2)}
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .quote{font-family:var(--serif);font-size:22px;line-height:1.4;border-left:3px solid var(--gold);padding-left:18px;color:var(--ink-2)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .demo{background:#fff4d6;border:1px solid var(--gold);color:#6b4e00;font-size:13px;padding:8px 10px;border-radius:4px;margin-bottom:14px;display:none}
+
+  @media (max-width:880px){
+    .hero .wrap,.about{grid-template-columns:1fr}
+    .ledger,.steps{grid-template-columns:1fr}
+    .ledger div{border-right:0!important;border-bottom:1px solid var(--line)!important}
+    .ledger div:last-child{border-bottom:0!important}
+    .grid2{grid-template-columns:1fr}
+    .hero{padding-top:34px}
+    .mark small{display:none}
+    .top a.cta{font-size:13px;padding:6px 10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#">One Moment<small>Consultancy</small></a>
+  <a class="cta" href="#request">Get my free snapshot</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Free · For Indian businesses · ₹5 Cr+ turnover</div>
+    <h1>Know your industry <em>before</em> your competitors do.</h1>
+    <p class="lede">Tell us what you sell. Within one working day you receive a researched, sourced snapshot of your industry — written for an owner, not an analyst.</p>
+    <ul class="ticks">
+      <li>Market size, growth and what is driving demand in your segment</li>
+      <li>Who you compete with, and how your products are trending</li>
+      <li>GST bands, quality rules and policy changes to watch</li>
+      <li>Typical credit periods and cash pressures in your industry — and where cash usually gets stuck</li>
+    </ul>
+    <div class="stamp">Every figure is sourced. Your details are never sold or shared.</div>
+  </div>
+
+  <div class="card" id="request">
+    <div class="demo" id="demoNote">We open for requests very shortly — please check back in a day.</div>
+    <form id="snapForm" novalidate>
+      <h2>Request your industry snapshot</h2>
+      <p class="sub">Takes 2 minutes. Report by email within one working day.</p>
+
+      <div class="grid2">
+        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="whatsapp">WhatsApp <span class="opt">(optional)</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
+      </div>
+
+      <label for="industry">Your industry</label>
+      <input id="industry" name="industry" list="industries" required placeholder="e.g. Steel trading, FMCG distribution">
+      <datalist id="industries">
+        <option>Steel & metal trading</option><option>FMCG distribution</option><option>Pharmaceutical distribution</option>
+        <option>Auto components</option><option>Electrical & electronics trading</option><option>Textiles & garments</option>
+        <option>Building materials</option><option>Chemicals & plastics</option><option>Food processing</option>
+        <option>Mobile & consumer electronics retail</option><option>Packaging</option><option>Engineering & fabrication</option>
+        <option>Agri inputs (seeds, fertilisers)</option><option>Furniture & interiors</option><option>IT services</option>
+      </datalist>
+
+      <label for="products">Products or services you sell</label>
+      <textarea id="products" name="products" required placeholder="One per line, e.g.&#10;MS pipes&#10;TMT bars&#10;GI sheets"></textarea>
+      <div class="hint">One per line, or separated by commas. Up to 50.</div>
+
+      <div class="grid2">
+        <div><label for="customers">Main customers</label>
+          <select id="customers" name="customers" required>
+            <option value="">Select…</option><option>Businesses (B2B)</option><option>Consumers (B2C)</option>
+            <option>Government / PSUs</option><option>Exports</option><option>A mix</option>
+          </select></div>
+        <div><label for="turnover">Annual turnover</label>
+          <select id="turnover" name="turnover" required>
+            <option value="">Select…</option><option>Below ₹5 Cr</option><option>₹5–25 Cr</option>
+            <option>₹25–100 Cr</option><option>Above ₹100 Cr</option>
+          </select></div>
+      </div>
+      <div class="grid2">
+        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Pune"></div>
+        <div><label for="software">Accounting software</label>
+          <select id="software" name="software">
+            <option value="">Select…</option><option>Tally</option><option>Zoho Books</option><option>Busy</option>
+            <option>SAP / ERP</option><option>Excel only</option><option>Other</option>
+          </select></div>
+      </div>
+
+      <label for="headache">Your biggest cash headache right now <span class="opt">(optional)</span></label>
+      <textarea id="headache" name="headache" style="min-height:70px" placeholder="e.g. customers pay in 90+ days, too much stock, bank limit always full"></textarea>
+
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <label class="consent"><input type="checkbox" id="consent" required>
+        <span>I agree that One Moment Consultancy may use these details to prepare my report and contact me about it, as described in the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label>
+
+      <button type="submit" id="submitBtn">Send me my free snapshot</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="eyebrow">Request received</div>
+      <div class="ref" id="refId">REQ-…</div>
+      <p>Thank you. We have started researching your industry. Your snapshot will reach your inbox within one working day — check spam if you don't see it.</p>
+      <p id="waLine" hidden>Questions in the meantime? <a id="waLink" href="#">Message us on WhatsApp</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3 class="sec">What is inside your snapshot</h3>
+  <p class="secsub">Around 4 pages, researched from government data, listed-company filings, rating-agency notes and industry bodies — every figure carries its source.</p>
+  <div class="ledger">
+    <div><span class="n">01</span><b>Industry at a glance</b><p>Size, growth and where the money is made in your value chain.</p></div>
+    <div><span class="n">02</span><b>Demand drivers</b><p>The tailwinds and headwinds that will shape the next two to three years.</p></div>
+    <div><span class="n">03</span><b>Competitors</b><p>The organised leaders, regional players and import pressure in your space.</p></div>
+    <div><span class="n">04</span><b>Your products, one by one</b><p>Demand, price and raw-material trends, buyers and seasonality — plus your products organised by category and indicative HSN.</p></div>
+    <div><span class="n">05</span><b>Rules & taxes</b><p>Indicative GST bands, quality and licensing rules, recent policy changes.</p></div>
+    <div><span class="n">06</span><b>Cash in your industry</b><p>Typical customer and supplier credit, stock levels and how listed peers manage working capital.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3 class="sec">How it works</h3>
+  <p class="secsub">No calls, no obligation.</p>
+  <div class="steps">
+    <div><b>Tell us what you sell</b><p>Your industry and products — two minutes on this page.</p></div>
+    <div><b>We research it</b><p>Public data, filings and industry sources, checked and written up in plain English.</p></div>
+    <div><b>Read it on your phone</b><p>Your snapshot arrives by email within one working day.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap about">
+  <div>
+    <h3 class="sec">Who is behind this</h3>
+    <p class="secsub" style="margin-bottom:12px">One Moment Consultancy helps owner-run businesses see their numbers clearly and release cash stuck with customers and stock — using the Tally data they already have.</p>
+    <p style="color:var(--ink-2)">The snapshot is prepared by Ishan Somaiya, who works in valuations and M&amp;A advisory and has followed Indian markets for close to a decade.</p>
+  </div>
+  <div class="quote">“Most owners know their own business inside out — but rarely have time to step back and look at the whole industry. That is what this is for.”</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> One Moment Consultancy · Pune, India</span>
+  <span><a href="privacy.html">Privacy notice</a></span>
+</div></footer>
+
+<script>
+/* ===== CONFIG: paste your Apps Script web-app URL and WhatsApp number here ===== */
+const CONFIG = {
+  ENDPOINT: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+  WHATSAPP: "91XXXXXXXXXX"
+};
+/* ============================================================================== */
+
+const isLive = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(CONFIG.ENDPOINT);
+document.getElementById('yr').textContent = new Date().getFullYear();
+if (!isLive) document.getElementById('demoNote').style.display = 'block';
+
+const form = document.getElementById('snapForm');
+const err = document.getElementById('err');
+const btn = document.getElementById('submitBtn');
+
+function val(id){ return (document.getElementById(id).value || '').trim(); }
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.textContent = '';
+  const data = {
+    name: val('name'), company: val('company'), email: val('email'), whatsapp: val('whatsapp'),
+    industry: val('industry'), products: val('products'), customers: val('customers'),
+    turnover: val('turnover'), city: val('city'), software: val('software'), headache: val('headache'),
+    website: val('website'), consent: document.getElementById('consent').checked
+  };
+  const missing = [['name','your name'],['company','business name'],['email','email'],['industry','industry'],
+                   ['products','products'],['customers','main customers'],['turnover','turnover']]
+                  .filter(([k]) => !data[k]).map(([,l]) => l);
+  if (missing.length) { err.textContent = 'Please fill in: ' + missing.join(', ') + '.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { err.textContent = 'Please enter a valid email address.'; return; }
+  if (data.whatsapp && data.whatsapp.replace(/\D/g,'').length < 10) { err.textContent = 'Please check the WhatsApp number.'; return; }
+  if (!data.consent) { err.textContent = 'Please tick the consent box so we can send your report.'; return; }
+
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    let id;
+    if (!isLive) {
+      throw new Error('We are not accepting requests just yet — please check back in a day.');
+    } else {
+      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(data) }); // text/plain: no CORS preflight
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'Something went wrong.');
+      id = out.id;
+    }
+    document.getElementById('refId').textContent = id;
+    if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {
+      document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' +
+        encodeURIComponent('Hi, I just requested an industry snapshot (' + id + ').');
+      document.getElementById('waLine').hidden = false;
+    }
+    form.hidden = true;
+    document.getElementById('done').hidden = false;
+    document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (ex) {
+    err.textContent = (ex && ex.message && ex.message !== 'Failed to fetch')
+      ? ex.message : 'We could not send your request. Please try again in a minute.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send me my free snapshot';
+  }
+});
+</script>
+</body>
+</html>
