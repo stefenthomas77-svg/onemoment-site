@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<!-- Built by build.py. Edit src/ or data/, not this file. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Leak Calculator | One Moment Consultancy</title>
+<meta name="description" content="Work out how much cash is stuck with your customers and what it costs you in interest. Three numbers, 30 seconds, free.">
+<link rel="canonical" href="https://stefenthomas77-svg.github.io/onemoment-site/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Moment Consultancy">
+<meta property="og:title" content="Cash Leak Calculator">
+<meta property="og:description" content="Work out how much cash is stuck with your customers and what it costs you in interest. Three numbers, 30 seconds, free.">
+<meta property="og:url" content="https://stefenthomas77-svg.github.io/onemoment-site/calculator.html">
+<meta property="og:image" content="https://stefenthomas77-svg.github.io/onemoment-site/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="./">One Moment<small>Consultancy</small></a>
+  <nav aria-label="Main">
+    <a class="link" href="services.html">Services</a>
+    <a class="link" href="calculator.html">Calculator</a>
+    <a class="link" href="book.html?src=site-nav">Free cash scan</a>
+    <a class="cta" href="snapshot.html#request">Get my free snapshot</a>
+  </nav>
+</div></header>
+<script src="assets/site.js"></script>
+
+<main class="page"><div class="wrap">
+  <h1>How much cash is stuck in your business?</h1>
+  <p class="lede">Three numbers, 30 seconds. Nothing you type here leaves your browser unless you choose to send it.</p>
+  <div class="calc" style="margin-top:28px">
+    <form class="card" id="calc" onsubmit="return false">
+      <div class="tabs"><button type="button" id="tQuick" aria-pressed="true">Quick check</button><button type="button" id="tFull" aria-pressed="false">Full picture</button></div>
+      <label for="ind">Your industry <span class="opt">(optional, to compare)</span></label>
+      <select id="ind"><option value="">Choose your industry…</option></select>
+      <div class="grid2">
+        <div><label for="turnover">Annual turnover (₹ Cr)</label><input id="turnover" inputmode="decimal" value="30"></div>
+        <div><label for="dd">Days customers take to pay</label><input id="dd" inputmode="numeric" value="90"></div>
+      </div>
+      <label for="rate">Interest on your borrowing (% a year)</label><input id="rate" inputmode="decimal" value="10">
+      <div id="full" hidden>
+        <div class="grid2">
+          <div><label for="gm">Gross margin (%)</label><input id="gm" inputmode="decimal" value="15"></div>
+          <div><label for="sd">Days stock sits</label><input id="sd" inputmode="numeric" value="60"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="cd">Days you take to pay suppliers</label><input id="cd" inputmode="numeric" value="45"></div>
+          <div><label for="staff">People in accounts</label><input id="staff" inputmode="numeric" value="3"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="sal">Average monthly salary (₹)</label><input id="sal" inputmode="numeric" value="25000"></div>
+          <div><label for="manual">Time on manual entry (%)</label><input id="manual" inputmode="numeric" value="50"></div>
+        </div>
+        <label for="cutS" class="rng">Stock moves faster by <output id="oS"></output></label><input type="range" id="cutS" min="0" max="45" value="10">
+        <label for="mUp" class="rng">Profit margin improves by <output id="oM"></output></label><input type="range" id="mUp" min="0" max="3" step="0.25" value="0.5">
+      </div>
+      <label for="cutD" class="rng">Customers pay faster by <output id="oD"></output></label><input type="range" id="cutD" min="0" max="45" value="10">
+    </form>
+    <div>
+      <div class="sum" aria-live="polite">
+        <dl id="out" style="margin:0"></dl>
+        <div id="bench"></div>
+        <div class="acts"><a class="btn" id="toSnap" href="snapshot.html">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=calculator">Check it on my real numbers</a></div>
+      </div>
+      <p class="hint">An estimate from the numbers you entered, not a promise of results. Released cash comes back once; interest is saved each year only if the cash repays borrowing. The free cash scan replaces these estimates with your own data.</p>
+    </div>
+  </div>
+</div></main>
+<script>
+const BENCH = [{"name": "Electrical cables and wires", "n": 5, "debtor": 60, "inventory": 90, "payable": 73, "ccc": 78, "cos": "Polycab India, KEI Industries, Finolex Cables, RR Kabel, Universal Cables"}, {"name": "Consumer electricals (fans, lights, switches)", "n": 5, "debtor": 52, "inventory": 73, "payable": 120, "ccc": 5, "cos": "Havells India (standalone), Crompton Greaves Consumer, V-Guard Industries, Bajaj Electricals, Orient Electric"}, {"name": "Tiles and sanitaryware", "n": 5, "debtor": 49, "inventory": 94, "payable": 82, "ccc": 61, "cos": "Kajaria Ceramics, Cera Sanitaryware, Somany Ceramics, Orient Bell, Hindware Home Innovation"}, {"name": "Plywood, laminates and panels", "n": 5, "debtor": 45, "inventory": 111, "payable": 76, "ccc": 80, "cos": "Century Plyboards, Greenply Industries, Greenlam Industries, Stylam Industries, Greenpanel Industries"}, {"name": "Pipes and fittings", "n": 5, "debtor": 30, "inventory": 107, "payable": 74, "ccc": 63, "cos": "Astral, Supreme Industries, Finolex Industries, Prince Pipes, Apollo Pipes"}, {"name": "Paints", "n": 5, "debtor": 53, "inventory": 114, "payable": 104, "ccc": 64, "cos": "Asian Paints, Berger Paints, Kansai Nerolac, Indigo Paints, Akzo Nobel India (FY25)"}, {"name": "Cement", "n": 5, "debtor": 25, "inventory": 183, "payable": 176, "ccc": 32, "cos": "UltraTech Cement, Shree Cement, Ambuja Cements, JK Cement, ACC"}, {"name": "Steel pipes and tubes", "n": 5, "debtor": 51, "inventory": 110, "payable": 59, "ccc": 102, "cos": "APL Apollo Tubes, Jindal Saw, Ratnamani Metals, Welspun Corp, Surya Roshni"}, {"name": "Auto components", "n": 5, "debtor": 60, "inventory": 60, "payable": 70, "ccc": 50, "cos": "Bosch, Samvardhana Motherson, Sona BLW Precision, Endurance Technologies, Uno Minda"}, {"name": "Tyres", "n": 5, "debtor": 52, "inventory": 93, "payable": 83, "ccc": 62, "cos": "MRF, Apollo Tyres, CEAT, JK Tyre, Balkrishna Industries"}, {"name": "Pharmaceuticals", "n": 5, "debtor": 88, "inventory": 286, "payable": 159, "ccc": 214, "cos": "Sun Pharma (consol.), Zydus Lifesciences (consol.), Cipla (consol.), Dr Reddy's (consol.), Lupin (consol.)"}, {"name": "FMCG (personal and home care, foods)", "n": 5, "debtor": 18, "inventory": 92, "payable": 136, "ccc": -26, "cos": "Hindustan Unilever, Nestle India, Britannia Industries, Dabur India, Marico"}, {"name": "Textiles (yarn, fabric, home textiles)", "n": 5, "debtor": 41, "inventory": 177, "payable": 72, "ccc": 146, "cos": "Trident, Vardhman Textiles, Welspun Living, Arvind, KPR Mill"}, {"name": "Apparel and garments", "n": 5, "debtor": 78, "inventory": 215, "payable": 95, "ccc": 197, "cos": "Page Industries, Gokaldas Exports, S.P. Apparels, Lux Industries, Dollar Industries"}, {"name": "Specialty chemicals and adhesives", "n": 5, "debtor": 66, "inventory": 107, "payable": 105, "ccc": 68, "cos": "Pidilite Industries, SRF, Aarti Industries, Deepak Nitrite, Navin Fluorine"}, {"name": "Agrochemicals", "n": 5, "debtor": 89, "inventory": 203, "payable": 138, "ccc": 153, "cos": "UPL, PI Industries, Bayer CropScience, Dhanuka Agritech, Rallis India"}, {"name": "Plastics and packaging", "n": 5, "debtor": 80, "inventory": 116, "payable": 92, "ccc": 103, "cos": "EPL, Uflex, Time Technoplast, Mold-Tek Packaging, Huhtamaki India (Dec 2025)"}, {"name": "Paper", "n": 5, "debtor": 37, "inventory": 137, "payable": 110, "ccc": 64, "cos": "JK Paper, West Coast Paper, Seshasayee Paper, TNPL, Andhra Paper"}, {"name": "Industrial machinery and engines", "n": 5, "debtor": 73, "inventory": 116, "payable": 85, "ccc": 104, "cos": "Cummins India, Thermax, Kirloskar Oil Engines, Elgi Equipments, AIA Engineering"}, {"name": "Electrical equipment (switchgear, transformers)", "n": 5, "debtor": 76, "inventory": 87, "payable": 99, "ccc": 64, "cos": "Siemens, ABB India (Dec 2025), CG Power, Schneider Electric Infra, Voltamp Transformers"}, {"name": "Construction and EPC contractors", "n": 5, "debtor": 92, "inventory": 84, "payable": 303, "ccc": -126, "cos": "Larsen & Toubro, KEC International, Kalpataru Projects, NCC, PNC Infratech"}, {"name": "IT and software services", "n": 5, "debtor": 79, "inventory": 0, "payable": 0, "ccc": 79, "cos": "TCS, Infosys, Wipro, HCLTech, Tech Mahindra"}, {"name": "Hospitals and healthcare", "n": 5, "debtor": 43, "inventory": 30, "payable": 159, "ccc": -86, "cos": "Apollo Hospitals, Fortis Healthcare, Max Healthcare, Narayana Health, KIMS"}, {"name": "Fashion and lifestyle retail", "n": 5, "debtor": 14, "inventory": 231, "payable": 141, "ccc": 105, "cos": "Trent, Aditya Birla Fashion, V-Mart Retail, Shoppers Stop, Go Fashion (Go Colors)"}, {"name": "Jewellery", "n": 5, "debtor": 5, "inventory": 192, "payable": 23, "ccc": 174, "cos": "Titan Company, Kalyan Jewellers, Senco Gold, P N Gadgil Jewellers, Thangamayil Jewellery"}, {"name": "Consumer durables (ACs, appliances)", "n": 5, "debtor": 50, "inventory": 122, "payable": 132, "ccc": 39, "cos": "Voltas, Blue Star, Whirlpool of India, Symphony, IFB Industries"}, {"name": "Electronics manufacturing (EMS)", "n": 5, "debtor": 99, "inventory": 112, "payable": 121, "ccc": 89, "cos": "Dixon Technologies, Kaynes Technology, Amber Enterprises, Syrma SGS, Avalon Technologies"}, {"name": "Logistics and transport", "n": 5, "debtor": 36, "inventory": 0, "payable": 0, "ccc": 36, "cos": "Container Corporation, Transport Corporation of India, Blue Dart Express, Mahindra Logistics, VRL Logistics"}, {"name": "Footwear", "n": 5, "debtor": 31, "inventory": 206, "payable": 86, "ccc": 152, "cos": "Bata India, Relaxo Footwears, Metro Brands, Campus Activewear, Liberty Shoes"}, {"name": "Steel (primary producers)", "n": 5, "debtor": 18, "inventory": 141, "payable": 114, "ccc": 45, "cos": "Tata Steel, JSW Steel, SAIL, Jindal Steel, Jindal Stainless"}, {"name": "Automobiles (vehicle makers)", "n": 5, "debtor": 14, "inventory": 38, "payable": 78, "ccc": -26, "cos": "Maruti Suzuki, Bajaj Auto, Hero MotoCorp, Eicher Motors, TVS Motor (standalone)"}, {"name": "Sugar", "n": 5, "debtor": 20, "inventory": 224, "payable": 29, "ccc": 215, "cos": "Balrampur Chini, Triveni Engineering, Dhampur Sugar, Dwarikesh Sugar, EID Parry (standalone)"}, {"name": "Dairy", "n": 5, "debtor": 14, "inventory": 67, "payable": 33, "ccc": 47, "cos": "Hatsun Agro, Parag Milk Foods, Dodla Dairy, Heritage Foods, Vadilal Industries"}, {"name": "Bearings and forgings", "n": 5, "debtor": 85, "inventory": 152, "payable": 145, "ccc": 92, "cos": "Timken India, SKF India, Schaeffler India (Dec 2025), Bharat Forge, Ramkrishna Forgings"}, {"name": "Distributors and wholesalers", "n": 5, "debtor": 51, "inventory": 46, "payable": 42, "ccc": 55, "cos": "Redington, Entero Healthcare (pharma distribution), Shankara Building Products, Rashi Peripherals, Creative Newtech (FY25)"}];
+const $ = (id) => document.getElementById(id);
+let full = false;
+BENCH.forEach((b) => $('ind').add(new Option(b.name, b.name)));
+const num = (id, max) => { const v = parseFloat($(id).value.replace(/,/g, '')); return Math.min(isFinite(v) && v >= 0 ? v : 0, max || Infinity); };
+function row(dt, dd, note, g) { return '<dt>' + dt + '</dt><dd' + (g ? ' class="g"' : '') + '>' + dd + (note ? '<p style="font:400 14px var(--sans);margin-top:5px">' + note + '</p>' : '') + '</dd>'; }
+function calc() {
+  const T = num('turnover') * 1e7, dd = num('dd'), r = num('rate') / 100, cutD = Math.min(num('cutD'), dd);
+  const debtors = T * dd / 365, relD = T * cutD / 365;
+  $('oD').textContent = cutD + ' days (' + dd + ' to ' + (dd - cutD) + ')';
+  let h;
+  if (!full) {
+    h = row('Cash sitting with your customers now', inr(debtors), 'Each day faster frees ' + inr(T / 365) + '.') +
+        row('Cash back in your bank, once', inr(relD), 'If customers pay ' + cutD + ' days faster.', true) +
+        row('Interest you stop paying, every year', inr(relD * r));
+  } else {
+    const cogs = T * (1 - num('gm', 95) / 100), sd = num('sd'), cd = num('cd'), cutS = Math.min(num('cutS'), sd);
+    const stock = cogs * sd / 365, wc = Math.max(debtors + stock - cogs * cd / 365, 0);
+    const released = Math.min(relD + cogs * cutS / 365, wc), interest = released * r;
+    const AUTO = 0.6, team = num('staff') * num('sal') * 12 * num('manual', 100) / 100 * AUTO, margin = T * num('mUp') / 100;
+    $('oS').textContent = cutS + ' days (' + sd + ' to ' + (sd - cutS) + ')'; $('oM').textContent = num('mUp').toFixed(2) + ' points';
+    h = row('Cash tied up in your business now', inr(wc), inr(debtors) + ' with customers and ' + inr(stock) + ' in stock, less what you owe suppliers.') +
+        row('Cash released, once', inr(released), 'From faster payment and leaner stock.', true) +
+        row('Yearly benefit', inr(interest + team + margin), inr(interest) + ' interest, ' + inr(team) + ' team time (assuming 60% of manual entry is automated) and ' + inr(margin) + ' margin.');
+  }
+  $('out').innerHTML = h;
+  const b = BENCH.find((x) => x.name === $('ind').value);
+  $('bench').innerHTML = '';
+  if (b) {
+    const gap = dd - b.debtor, d = Math.round(Math.abs(gap));
+    const rows = [['Customers take to pay', dd, b.debtor]].concat(full ? [['Stock sits', num('sd'), b.inventory], ['You take to pay suppliers', num('cd'), b.payable]] : []);
+    $('bench').innerHTML = '<table class="cmp"><tr><th>Days</th><th>You</th><th>Listed leaders</th></tr>' + rows.map((x) => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td></tr>').join('') + '</table><p>' +
+      (gap > 0 ? 'You collect ' + d + ' days slower, which keeps about ' + inr(T * gap / 365) + ' more with customers.' : gap < 0 ? 'You collect ' + d + ' days faster than they do. Stock or margin may be the bigger opportunity.' : 'You collect at the same speed.') +
+      ' Average of ' + b.cos + '. Latest annual figures, Screener.in, December 2026. They are larger than most owner-run firms, so read this as a best-in-class yardstick.</p>';
+  }
+  const t = num('turnover');
+  $('toSnap').href = snapshotLink({ turnover: t < 5 ? 'Below ₹5 Cr' : t < 25 ? '₹5–25 Cr' : t <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr',
+    about: 'Customers take about ' + dd + ' days to pay. The calculator shows ' + inr(debtors) + ' sitting with customers.' });
+}
+function mode(f) { full = f; $('full').hidden = !f; $('tQuick').setAttribute('aria-pressed', !f); $('tFull').setAttribute('aria-pressed', f); calc(); }
+$('tQuick').onclick = () => mode(false); $('tFull').onclick = () => mode(true);
+$('calc').addEventListener('input', calc); calc();
+</script>
+
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> One Moment Consultancy · Pune, India<br>We work alongside your chartered accountant. We do not provide statutory audit, tax filing, legal or SEBI-registered investment advice.</span>
+  <span><a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free snapshot</a> · <a href="book.html?src=site-footer">Free cash scan</a><br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
+</div></footer>
+<script>document.querySelectorAll('[data-year]').forEach((e) => { e.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

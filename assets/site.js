@@ -1,0 +1,26 @@
+/* ===== CONFIG: the only place to set the backend address, WhatsApp number and email ===== */
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbwTLJ8bpCqyzM_oRsRyA5SD6GIqhNuS0dJhPwM7ZNXuBxpSI0vB73Y8WZdiC87VywA7wA/exec",
+  WHATSAPP: "91XXXXXXXXXX",
+  EMAIL: "ishan.git12@gmail.com",
+  SEND_SOURCE: false   // set to true once the Apps Script backend saves the "source" field
+};
+
+/* Which post, ad or QR code brought this visitor: read from ?utm_source=…&utm_medium=…&utm_campaign=… and kept while they browse */
+const OM_SOURCE = (() => {
+  const q = new URLSearchParams(location.search);
+  const parts = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => (q.get(k) || '').replace(/[^\w .-]/g, '').slice(0, 60));
+  let v = parts.some(Boolean) ? parts.join(' / ') : '';
+  try { if (v) sessionStorage.setItem('om_source', v); else v = sessionStorage.getItem('om_source') || ''; } catch (e) {}
+  return v || 'direct';
+})();
+
+/* ₹ in the way owners read it */
+function inr(x) {
+  if (x >= 1e7) return '₹' + (x / 1e7).toFixed(2) + ' Cr';
+  if (x >= 1e5) return '₹' + (x / 1e5).toFixed(1) + ' lakh';
+  return '₹' + Math.round(x).toLocaleString('en-IN');
+}
+/* After the # so these answers stay in the browser and never reach a web server log */
+function snapshotLink(params) { return 'snapshot.html#' + new URLSearchParams(params).toString(); }
+

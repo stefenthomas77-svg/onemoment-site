@@ -1,0 +1,1005 @@
+[
+ {
+  "id": "cash",
+  "title": "Cash Control",
+  "hook": "Profitable on paper, short of cash in the bank?",
+  "desc": "Get paid faster, free up stuck cash and see a cash crunch before it hits.",
+  "count": "13 services",
+  "example": "Example: a ₹30 Cr business whose customers pay in 90 days has about ₹7.4 Cr sitting with customers. Getting paid just 10 days faster frees about ₹82 lakh, and at 10% interest that saves about ₹8.2 lakh every year.",
+  "services": [
+   {
+    "id": "collections-automation",
+    "name": "Collections automation",
+    "desc": "Reminders, statements and credit-hold alerts that get you paid faster.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Customers owe you lakhs, yet you borrow to pay your own suppliers.",
+     "Nobody chases payments consistently, so the slowest payers get away with it.",
+     "You find out a customer is 120 days overdue only when he asks for more stock.",
+     "Your bank limit is maxed out even in a good month."
+    ],
+    "solutions": [
+     "Automatic WhatsApp and email reminders before and after due dates",
+     "Monthly account statements sent to every customer",
+     "Credit-hold alerts before goods go to an overdue customer",
+     "Salesman-wise outstanding lists every week"
+    ]
+   },
+   {
+    "id": "13-week-cash-flow-forecast",
+    "name": "13-week cash-flow forecast",
+    "desc": "See a cash crunch weeks before it hits.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Cash runs short on salary day or GST day, and it always feels like a surprise.",
+     "You borrow at the last minute, at the highest interest.",
+     "You can’t say whether you can afford that new machine or hire.",
+     "The bank asks for a cash plan and you don’t have one."
+    ],
+    "solutions": [
+     "A rolling 13-week forecast built from your Tally data",
+     "What-if scenarios: a big customer pays late, sales dip, a price rise",
+     "A weekly update with early warnings"
+    ]
+   },
+   {
+    "id": "marketplace-settlement-reconciliation",
+    "name": "Marketplace settlement reconciliation",
+    "desc": "Recover wrong fees, unpaid returns and short payments from marketplaces.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Amazon or Flipkart pay you less than expected, and nobody knows why.",
+     "Returned items go missing and are never reimbursed.",
+     "Commission and shipping fees change without warning.",
+     "Your team has no time to check thousands of orders."
+    ],
+    "solutions": [
+     "Order-by-order matching of what was due against what was paid",
+     "Claim lists ready to file with the marketplace",
+     "A monthly leakage report"
+    ]
+   },
+   {
+    "id": "customer-credit-scoring-and-limits",
+    "name": "Customer credit scoring and limits",
+    "desc": "Set credit limits from real payment history, not gut feel.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Credit is given because “he’s an old customer”.",
+     "One bad customer can wipe out a year’s profit.",
+     "Salesmen push credit to hit their targets.",
+     "There is no rule for when to stop supplying someone."
+    ],
+    "solutions": [
+     "A score for every customer based on how they actually pay",
+     "Automatic credit limits with review dates",
+     "Alerts the moment a customer crosses the limit"
+    ]
+   },
+   {
+    "id": "lost-customer-alerts",
+    "name": "Lost-customer alerts",
+    "desc": "Know the week a customer starts buying less.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Customers quietly move to a competitor and you notice months later.",
+     "Your sales team chases new customers and forgets the old ones.",
+     "Nobody tracks who has stopped ordering a product.",
+     "Winning a customer back costs far more than keeping one."
+    ],
+    "solutions": [
+     "A weekly list of customers buying less or not at all",
+     "What each one used to buy, ready for a targeted call",
+     "Win-back tracking month by month"
+    ]
+   },
+   {
+    "id": "clinic-and-hospital-billing-leakage",
+    "name": "Clinic and hospital billing leakage",
+    "desc": "Catch services given but never billed, and insurer short payments.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Tests, consumables or procedures are given but never billed.",
+     "Insurers and TPAs pay less than the bill and nobody follows up.",
+     "Claims are rejected over small paperwork errors.",
+     "Cash sits with insurers for months."
+    ],
+    "solutions": [
+     "Matching of services given against bills raised",
+     "Tracking of TPA short payments and denials",
+     "Ageing of insurer dues with follow-up lists"
+    ]
+   },
+   {
+    "id": "working-capital-audit",
+    "name": "Working-capital audit",
+    "desc": "Find out why cash is short when profits look fine.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "The P&L shows a profit but the bank balance doesn’t.",
+     "You keep raising your bank limit just to stand still.",
+     "Stock, debtors and creditors each look “normal” on their own.",
+     "You don’t know which lever would free the most cash."
+    ],
+    "solutions": [
+     "Analysis of your full cash cycle: debtors, stock and creditors",
+     "Top 5 actions ranked by the cash each would free",
+     "A 90-day plan to release cash"
+    ]
+   },
+   {
+    "id": "fee-defaulter-analytics",
+    "name": "Fee-defaulter analytics",
+    "desc": "Track unpaid school and coaching fees and remind automatically.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Unpaid fees pile up term after term.",
+     "Reminding parents is awkward and inconsistent.",
+     "You can’t see which batches or branches have the most defaulters.",
+     "Salaries are due whether fees arrive or not."
+    ],
+    "solutions": [
+     "A student-wise dues dashboard",
+     "Polite automatic reminders",
+     "Defaulter trends by batch and branch"
+    ]
+   },
+   {
+    "id": "early-payment-discount-capture",
+    "name": "Early-payment discount capture",
+    "desc": "Claim the 1–2% suppliers offer for paying early.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Suppliers offer cash discounts and you miss them.",
+     "Payments go out in random order, not by what saves the most.",
+     "Some suppliers get paid early for no benefit at all.",
+     "Nobody checks whether paying early beats your bank interest."
+    ],
+    "solutions": [
+     "A payment schedule that captures the best discounts",
+     "Discount versus interest-cost comparison",
+     "A monthly savings report"
+    ]
+   },
+   {
+    "id": "bad-debt-recovery-priority-list",
+    "name": "Bad-debt recovery priority list",
+    "desc": "Rank old dues and prepare case files for your lawyer.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Old dues sit in the books for years and are never collected.",
+     "You don’t know which ones are still worth chasing.",
+     "Your lawyer asks for documents your team can’t find.",
+     "Writing off feels like giving up, so nothing happens."
+    ],
+    "solutions": [
+     "Old dues ranked by how likely they are to be recovered",
+     "Ready case files: invoices, ledgers, proof of delivery",
+     "Recovery tracking month by month"
+    ]
+   },
+   {
+    "id": "price-protection-claims-tracker",
+    "name": "Price-protection claims tracker",
+    "desc": "Recover money when brands change their prices.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "A brand cuts its price and your existing stock loses value overnight.",
+     "Price-protection and scheme claims are filed late, or not at all.",
+     "The credit notes you receive don’t match what you’re owed.",
+     "Nobody has time to reconcile it every month."
+    ],
+    "solutions": [
+     "Price changes tracked against the stock you hold",
+     "Claim calculations ready to submit",
+     "Reconciliation of every credit note received"
+    ]
+   },
+   {
+    "id": "order-to-cash-delay-analysis",
+    "name": "Order-to-cash delay analysis",
+    "desc": "Find where days are lost between order and payment.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Orders take days to dispatch and invoices take days to go out.",
+     "Payments get delayed because invoices have errors.",
+     "Nobody measures the full cycle from order to cash.",
+     "Every day lost is money you are financing."
+    ],
+    "solutions": [
+     "Each step measured: order, dispatch, invoice, payment",
+     "Bottlenecks ranked by days lost",
+     "Process fixes with clear targets"
+    ]
+   },
+   {
+    "id": "quotation-to-order-tracking",
+    "name": "Quotation-to-order tracking",
+    "desc": "Stop quotes going cold without a follow-up.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "You send dozens of quotes and don’t know how many turn into orders.",
+     "Follow-ups depend on salesmen remembering.",
+     "You lose orders you could have won with one more call.",
+     "You can’t tell where you quote too high."
+    ],
+    "solutions": [
+     "A quote register with status and follow-up dates",
+     "Conversion rates by salesman, product and customer",
+     "Reminders before a quote goes cold"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "profit",
+  "title": "Profit Control",
+  "hook": "Selling more but not earning more?",
+  "desc": "Find where margin leaks and fix what quietly eats your profit.",
+  "count": "13 services",
+  "example": "Example: on ₹30 Cr of sales, a 1% leak through extra discounts, freight or wrong pricing takes ₹30 lakh a year straight off your profit.",
+  "services": [
+   {
+    "id": "true-profitability-analysis",
+    "name": "True profitability analysis",
+    "desc": "Net profit by product, customer and salesman, after every hidden cost.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Sales are growing but profit isn’t.",
+     "Your biggest customer may be your least profitable after discounts, freight and credit days.",
+     "You know your gross margin, but not the hidden costs behind each sale.",
+     "Salesmen chase volume, not profit."
+    ],
+    "solutions": [
+     "Net profit by product, customer and salesman",
+     "A breakdown of hidden costs: discounts, schemes, freight, returns, cost of credit",
+     "Recommendations on pricing and customer mix"
+    ]
+   },
+   {
+    "id": "stock-health-and-reorder-planning",
+    "name": "Stock health and reorder planning",
+    "desc": "Free cash trapped in dead stock; never run out of fast movers.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Lakhs are stuck in stock nobody has bought for months.",
+     "You run out of fast movers while slow items fill the godown.",
+     "Expired or outdated stock is written off every year.",
+     "Purchases are based on habit, not data."
+    ],
+    "solutions": [
+     "Stock ageing and a dead-stock clearance plan",
+     "Reorder levels for every item",
+     "Expiry and slow-moving alerts"
+    ]
+   },
+   {
+    "id": "purchase-and-supplier-analysis",
+    "name": "Purchase and supplier analysis",
+    "desc": "Catch price differences and duplicate payments in your purchases.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You pay different prices for the same item to different suppliers.",
+     "Duplicate payments slip through unnoticed.",
+     "Purchase rates creep up and nobody questions them.",
+     "You can’t compare suppliers on price, quality and delivery."
+    ],
+    "solutions": [
+     "An item-by-item price-difference report",
+     "Duplicate-payment checks",
+     "A supplier comparison scorecard"
+    ]
+   },
+   {
+    "id": "salesman-scorecards-and-incentives",
+    "name": "Salesman scorecards and incentives",
+    "desc": "Reward collections and margin, not just sales.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Salesmen hit their sales targets while dues pile up.",
+     "Incentives reward volume even when the margin is thin.",
+     "You can’t compare salesmen fairly.",
+     "Every month brings disputes over how incentives were calculated."
+    ],
+    "solutions": [
+     "A scorecard per salesman: sales, margin, collections, new customers",
+     "An incentive scheme linked to collections and margin",
+     "Automatic monthly calculation"
+    ]
+   },
+   {
+    "id": "manufacturing-cost-per-unit",
+    "name": "Manufacturing cost per unit",
+    "desc": "Know your true cost before you quote a price.",
+    "price": "From ₹75,000 one-time*",
+    "pains": [
+     "You quote prices without knowing your true cost.",
+     "Raw material prices change but your price list doesn’t.",
+     "Some products may be selling below cost.",
+     "Job work and overheads are never allocated properly."
+    ],
+    "solutions": [
+     "Cost sheets from your bills of materials and actual consumption",
+     "Profitability by product and job",
+     "A quote-margin calculator for your team"
+    ]
+   },
+   {
+    "id": "pricing-and-scheme-simulator",
+    "name": "Pricing and scheme simulator",
+    "desc": "Test a price rise or scheme on your margin before launch.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "A discount scheme lifts sales but quietly kills margin.",
+     "Price rises are guessed, not tested.",
+     "Competitors push you into price cuts without knowing the impact.",
+     "Nobody checks afterwards whether a scheme actually paid."
+    ],
+    "solutions": [
+     "A simulator for price changes and schemes",
+     "Break-even volume for every scheme",
+     "A review after each scheme ends"
+    ]
+   },
+   {
+    "id": "currency-exposure-tracker",
+    "name": "Currency exposure tracker",
+    "desc": "Protect import and export margins from currency swings.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "One rupee move wipes out your import margin.",
+     "Foreign currency is booked at the wrong time.",
+     "Landed cost per item is a guess.",
+     "Export receivables lose value while you wait to be paid."
+    ],
+    "solutions": [
+     "An exposure dashboard by currency and due date",
+     "Landed cost per item",
+     "Timing alerts to discuss with your bank"
+    ]
+   },
+   {
+    "id": "d2c-unit-economics",
+    "name": "D2C unit economics",
+    "desc": "Profit per order and per advertising rupee for online brands.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Ad spend grows every month but profit doesn’t.",
+     "You don’t know your profit per order after shipping, returns and fees.",
+     "Some products lose money on every sale.",
+     "Investors ask for unit economics you can’t show."
+    ],
+    "solutions": [
+     "Profit per order and per product",
+     "Ad spend against profit, channel by channel",
+     "Tracking of returns and fee leakage"
+    ]
+   },
+   {
+    "id": "food-cost-control",
+    "name": "Food-cost control",
+    "desc": "Cut waste and portion drift in restaurant and hotel kitchens.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Food cost creeps from 30% to 38% and nobody knows why.",
+     "Waste, portion drift and pilferage are invisible.",
+     "Menu prices haven’t kept up with ingredient costs.",
+     "Each outlet uses a different quantity for the same dish."
+    ],
+    "solutions": [
+     "Expected versus actual consumption from your recipes",
+     "Outlet-wise food-cost tracking",
+     "Menu analysis: dishes to reprice or drop"
+    ]
+   },
+   {
+    "id": "project-and-contract-profitability",
+    "name": "Project and contract profitability",
+    "desc": "Spot overruns while a project can still be saved.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Projects look profitable until the final bill.",
+     "Cost overruns are spotted too late to fix.",
+     "Extra work is done but never billed.",
+     "Retention money gets forgotten."
+    ],
+    "solutions": [
+     "Project-wise budget against actual",
+     "Tracking of unbilled work and variations",
+     "A tracker for retention money and final bills"
+    ]
+   },
+   {
+    "id": "insurance-gap-check",
+    "name": "Insurance gap check",
+    "desc": "Make sure stock and assets are fully insured, with a broker partner.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Your stock has doubled but your insurance cover hasn’t.",
+     "A claim gets cut because you were under-insured.",
+     "Policies renew automatically without anyone reviewing them.",
+     "Nobody checks sums insured against actual values."
+    ],
+    "solutions": [
+     "Sums insured compared with your real stock and asset values",
+     "A gap report for your insurance broker",
+     "A renewal calendar"
+    ]
+   },
+   {
+    "id": "freight-cost-analytics",
+    "name": "Freight cost analytics",
+    "desc": "See logistics cost per order and per route.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Freight is a big cost but nobody tracks it per order.",
+     "Some routes or customers cost more to serve than they pay.",
+     "Transporter bills are never checked against agreed rates.",
+     "Small orders with high freight eat your margin."
+    ],
+    "solutions": [
+     "Freight cost per order, route and customer",
+     "Checks of transporter bills against rates",
+     "Suggestions on minimum order size and freight policy"
+    ]
+   },
+   {
+    "id": "rent-and-fixed-cost-benchmarking",
+    "name": "Rent and fixed-cost benchmarking",
+    "desc": "Find overpaid leases and overheads across locations.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Fixed costs rise every year and nobody questions them.",
+     "Rent differs wildly between similar locations.",
+     "Subscriptions and contracts renew without anyone noticing.",
+     "You don’t know what overheads are normal for your size."
+    ],
+    "solutions": [
+     "A fixed-cost breakdown by location",
+     "Comparison against similar businesses",
+     "A list of costs to renegotiate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "numbers",
+  "title": "Business Dashboards",
+  "hook": "Still waiting till the 20th for last month’s numbers?",
+  "desc": "Know exactly where your business stands, every single morning.",
+  "count": "9 services",
+  "example": "Example: if a product line or branch quietly loses ₹2 lakh a month, spotting it 3 months earlier saves ₹6 lakh, often more than a year of dashboard fees.",
+  "services": [
+   {
+    "id": "daily-owner-dashboard",
+    "name": "Daily owner dashboard",
+    "desc": "Sales, cash, dues, stock and margin on your phone every morning.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "You see last month’s numbers around the 20th of this month: too late to act.",
+     "Every answer needs a call to an accountant who is already busy.",
+     "You run a crore-plus business on gut feel and WhatsApp messages.",
+     "Partners or family members each quote different numbers for the same month."
+    ],
+    "solutions": [
+     "A one-page phone dashboard refreshed daily from Tally",
+     "A morning WhatsApp summary: cash, collections, overdue, stock alerts",
+     "Drill down by branch, customer, product or salesman"
+    ]
+   },
+   {
+    "id": "monthly-management-pack",
+    "name": "Monthly management pack",
+    "desc": "One clear monthly report for partners, investors and lenders.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Partners argue because nobody trusts the numbers.",
+     "The bank asks for monthly data and your team scrambles every time.",
+     "You can’t tell whether this month was good or bad without asking three people.",
+     "Investors and lenders lose confidence when reports arrive late or keep changing."
+    ],
+    "solutions": [
+     "Budget against actual, with plain commentary",
+     "Key ratios: margin, working-capital days, debt cover",
+     "One report on a fixed date every month"
+    ]
+   },
+   {
+    "id": "branch-and-location-profitability",
+    "name": "Branch and location profitability",
+    "desc": "Find the branch quietly losing money.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Overall profit looks fine, but you suspect one branch is dragging it down.",
+     "Head-office costs are never shared out, so every branch looks profitable.",
+     "Branch managers argue about whose numbers are right.",
+     "You keep investing in locations that may never pay back."
+    ],
+    "solutions": [
+     "Profit by branch, with shared costs allocated fairly",
+     "A monthly branch league table",
+     "Early warnings when a branch starts slipping"
+    ]
+   },
+   {
+    "id": "demand-and-sales-forecasting",
+    "name": "Demand and sales forecasting",
+    "desc": "Stock the right items before the demand arrives.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "You run out of best-sellers in peak season and lose sales to competitors.",
+     "Meanwhile, slow items pile up in the godown.",
+     "Purchase decisions depend on one person’s memory.",
+     "Festive or seasonal spikes catch you off guard every year."
+    ],
+    "solutions": [
+     "Item-wise forecasts from your sales history and seasons",
+     "Suggested order quantities every week",
+     "Alerts when actual sales drift from the forecast"
+    ]
+   },
+   {
+    "id": "dealer-network-dashboard",
+    "name": "Dealer network dashboard",
+    "desc": "Sales, dues and targets for every dealer in one view.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "With 100+ dealers, you notice a problem dealer only when he stops paying.",
+     "Targets are set in Excel and tracked in nobody’s head.",
+     "Your sales team can’t see a dealer’s dues before taking a new order.",
+     "Good and bad dealers get exactly the same terms."
+    ],
+    "solutions": [
+     "Dealer-wise sales, dues and targets",
+     "Risk flags for slow-paying dealers",
+     "Monthly dealer scorecards for your sales team"
+    ]
+   },
+   {
+    "id": "recurring-revenue-analytics",
+    "name": "Recurring revenue analytics",
+    "desc": "Revenue, churn and cohorts for subscription businesses.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "New customers come in, but revenue isn’t growing as fast as it should.",
+     "You don’t know how many customers quietly cancel each month.",
+     "Investors ask for churn and lifetime value and you don’t have the numbers.",
+     "Pricing is decided without knowing which plans customers stay on."
+    ],
+    "solutions": [
+     "Tracking of recurring revenue, churn and upgrades",
+     "Cohort views of how customers stay or leave",
+     "An investor-ready metrics pack"
+    ]
+   },
+   {
+    "id": "real-estate-project-cash-tracker",
+    "name": "Real estate project cash tracker",
+    "desc": "Buyer collections, unsold stock and project cash, kept current.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Buyer instalments arrive late and nobody chases them on time.",
+     "You can’t see project-wise cash against construction spend.",
+     "Escrow and withdrawal rules make cash planning harder.",
+     "Unsold inventory hides how much cash is really tied up."
+    ],
+    "solutions": [
+     "A project-wise dashboard of collections and dues",
+     "Construction spend against expected collections",
+     "Automatic reminders to buyers for due instalments"
+    ]
+   },
+   {
+    "id": "headcount-and-productivity-analytics",
+    "name": "Headcount and productivity analytics",
+    "desc": "Spot payroll growing faster than revenue.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Salaries keep rising but sales per person don’t.",
+     "You hire when busy and never review whether the roles are still needed.",
+     "Overtime and incentives creep up without anyone noticing.",
+     "You can’t compare productivity across teams or branches."
+    ],
+    "solutions": [
+     "Revenue and profit per employee, by team",
+     "Payroll trend against sales trend",
+     "Headcount planning for the next year"
+    ]
+   },
+   {
+    "id": "store-and-outlet-benchmarking",
+    "name": "Store and outlet benchmarking",
+    "desc": "Find weak stores hidden behind the averages.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "A few strong stores hide several weak ones.",
+     "You don’t know which store manager actually performs.",
+     "Rent and staff costs vary wildly between outlets.",
+     "Decisions to open or close stores are made on instinct."
+    ],
+    "solutions": [
+     "A store league table on sales, margin and cost per square foot",
+     "Like-for-like growth tracking",
+     "Analysis to support open and close decisions"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "automate",
+  "title": "Finance Automation",
+  "hook": "Is your accounts team buried in data entry?",
+  "desc": "Hand repetitive accounts work to AI so your team does the work that matters.",
+  "count": "6 services",
+  "example": "Example: three accounts staff earning ₹25,000 a month who spend half their day typing bills cost you about ₹4.5 lakh a year, before you count the errors.",
+  "services": [
+   {
+    "id": "ai-bill-and-bank-entry-automation",
+    "name": "AI bill and bank-entry automation",
+    "desc": "AI reads bills into Tally and matches bank entries. Books stay current every day.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Your accountants spend days typing purchase bills into Tally.",
+     "Bank entries are matched weeks late.",
+     "Data-entry errors make every report wrong.",
+     "Good accounts staff are hard to find and harder to keep."
+    ],
+    "solutions": [
+     "AI reads PDF and WhatsApp bills straight into Tally",
+     "Automatic bank reconciliation",
+     "A short exception list for your team to review"
+    ]
+   },
+   {
+    "id": "ask-your-numbers-whatsapp-assistant",
+    "name": "Ask-your-numbers WhatsApp assistant",
+    "desc": "Ask “what does Sharma Traders owe?” and get the answer in seconds.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "You call the accountant ten times a day for simple answers.",
+     "Answers arrive hours later, after the moment has passed.",
+     "Information sits in Tally where only one person can read it.",
+     "You want answers on the move, not only at the office."
+    ],
+    "solutions": [
+     "Ask questions in plain words on WhatsApp",
+     "Answers drawn from your live Tally data",
+     "Access controls for partners and managers"
+    ]
+   },
+   {
+    "id": "month-end-close-in-5-days",
+    "name": "Month-end close in 5 days",
+    "desc": "Close the books in days, not weeks.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Books close 30–45 days after the month ends.",
+     "Decisions are made on numbers that are already old.",
+     "Month-end is a rush that leads to mistakes.",
+     "Your CA receives incomplete data every time."
+    ],
+    "solutions": [
+     "A close checklist with owners and deadlines",
+     "Automated reconciliations",
+     "Numbers ready within 5 working days"
+    ]
+   },
+   {
+    "id": "expense-and-petty-cash-control",
+    "name": "Expense and petty-cash control",
+    "desc": "AI checks receipts and flags small leaks before they add up.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Petty cash disappears and nobody can explain where it went.",
+     "Expense claims come without proper bills.",
+     "Small leaks add up to lakhs a year.",
+     "Approvals happen on WhatsApp and get lost."
+    ],
+    "solutions": [
+     "AI checks on receipts and duplicate claims",
+     "Spending limits and an approval flow",
+     "A monthly expense-leakage report"
+    ]
+   },
+   {
+    "id": "agent-and-dealer-commission-calculation",
+    "name": "Agent and dealer commission calculation",
+    "desc": "Accurate payouts every month, without disputes.",
+    "price": "From ₹25,000 / month*",
+    "pains": [
+     "Calculating commission takes days every month.",
+     "Agents dispute their payouts and trust breaks down.",
+     "Errors mean paying too much or too little.",
+     "Scheme rules are complicated and keep changing."
+    ],
+    "solutions": [
+     "Automatic commission calculation from Tally data",
+     "A clear statement for each agent",
+     "Rule changes handled in one place"
+    ]
+   },
+   {
+    "id": "tally-data-clean-up",
+    "name": "Tally data clean-up",
+    "desc": "Fix duplicate ledgers and item records so every report is right.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "The same customer has three different ledgers.",
+     "Item names are entered five different ways.",
+     "Reports don’t match because the base data is messy.",
+     "Nobody trusts the numbers, so nobody uses them."
+    ],
+    "solutions": [
+     "Merging of duplicate ledgers and items",
+     "Standard naming and grouping",
+     "Rules that keep the data clean from now on"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grow",
+  "title": "Growth and Big Decisions",
+  "hook": "Making a big decision on gut feel?",
+  "desc": "Numbers you can defend for the decisions that shape your business.",
+  "count": "15 services",
+  "example": "Example: on a ₹5 Cr expansion, one wrong assumption about sales or costs can cost ₹50 lakh or more. A proper model costs a small fraction of that.",
+  "services": [
+   {
+    "id": "financial-model-and-business-plan",
+    "name": "Financial model and business plan",
+    "desc": "Projections for expansion, a new plant, a loan or investors.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You’re planning an expansion on a rough guess.",
+     "The bank or an investor asks for projections you don’t have.",
+     "You don’t know how much funding you actually need.",
+     "One wrong assumption could cost crores."
+    ],
+    "solutions": [
+     "A full financial model: profit, balance sheet and cash flow",
+     "Best, base and worst-case scenarios",
+     "Projections in the form banks and investors expect"
+    ]
+   },
+   {
+    "id": "loan-and-interest-optimisation",
+    "name": "Loan and interest optimisation",
+    "desc": "Map every loan and find refinancing savings.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You have several loans at different rates and no full picture.",
+     "You may be paying 1–2% more interest than you need to.",
+     "Prepayment and refinancing options have never been compared.",
+     "EMIs and interest eat cash you need for growth."
+    ],
+    "solutions": [
+     "A map of every loan, rate and charge",
+     "Refinancing and prepayment analysis",
+     "A savings report to take into your bank negotiations"
+    ]
+   },
+   {
+    "id": "business-valuation-non-statutory",
+    "name": "Business valuation (non-statutory)",
+    "desc": "What your business is worth for buy-outs, succession or investor talks.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "A partner wants to exit and you don’t know what a fair price is.",
+     "The next generation is taking over and the family needs clarity.",
+     "An investor makes an offer and you can’t judge it.",
+     "You risk undervaluing years of hard work."
+    ],
+    "solutions": [
+     "A valuation using standard methods, with a clear range",
+     "What drives your value up or down",
+     "Where a statutory valuation is required, we coordinate with a Registered Valuer"
+    ]
+   },
+   {
+    "id": "sale-and-investor-ready-clean-up",
+    "name": "Sale- and investor-ready clean-up",
+    "desc": "Clean numbers that support a better price and a faster deal.",
+    "price": "From ₹1,00,000 one-time*",
+    "pains": [
+     "Buyers and investors lose interest when the books are messy.",
+     "One-off expenses hide your true profit.",
+     "Due diligence drags on for months.",
+     "You accept a lower price because you can’t prove your numbers."
+    ],
+    "solutions": [
+     "Adjusted profit that shows your true earning power",
+     "Clean monthly numbers for the last 2–3 years",
+     "An organised data room"
+    ]
+   },
+   {
+    "id": "industry-and-competitor-intelligence",
+    "name": "Industry and competitor intelligence",
+    "desc": "A monthly view of rivals’ filings, prices and market moves.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You don’t know whether you’re growing faster or slower than your rivals.",
+     "Competitors’ moves take you by surprise.",
+     "Decisions are made without market data.",
+     "Bankers and investors ask how you compare."
+    ],
+    "solutions": [
+     "Rival financials from public filings",
+     "Market trends and price movements",
+     "A monthly or quarterly briefing"
+    ]
+   },
+   {
+    "id": "tender-and-bid-pricing-model",
+    "name": "Tender and bid pricing model",
+    "desc": "Price government tenders to win without losing money.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You win tenders and then lose money executing them.",
+     "You lose tenders by a margin you could have afforded.",
+     "Price escalation, retention and payment delays are left out of the price.",
+     "Every bid is priced from scratch under deadline pressure."
+    ],
+    "solutions": [
+     "A bid model with every cost, delay and retention built in",
+     "Margin against chance-of-winning scenarios",
+     "A reusable template for future bids"
+    ]
+   },
+   {
+    "id": "capex-decision-analysis",
+    "name": "Capex decision analysis",
+    "desc": "Buy or lease? Payback and return before you commit.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You’re about to spend lakhs or crores on a machine or property on gut feel.",
+     "Buy versus lease is decided by whoever argues loudest.",
+     "Nobody calculates the real payback.",
+     "Capex loans strain your cash for years."
+    ],
+    "solutions": [
+     "Payback, return and cash impact",
+     "A buy-versus-lease comparison",
+     "Scenarios if demand is lower than expected"
+    ]
+   },
+   {
+    "id": "annual-budget-and-operating-plan",
+    "name": "Annual budget and operating plan",
+    "desc": "Targets, budgets and early warnings for the year ahead.",
+    "price": "From ₹75,000 one-time*",
+    "pains": [
+     "The year starts without targets, so nobody knows what good looks like.",
+     "Spending decisions are made one at a time.",
+     "Problems show up only at year-end.",
+     "Teams aren’t accountable to any numbers."
+    ],
+    "solutions": [
+     "An annual budget by month and department",
+     "Targets for sales, margin and cash",
+     "Monthly tracking against the plan"
+    ]
+   },
+   {
+    "id": "customer-and-supplier-health-checks",
+    "name": "Customer and supplier health checks",
+    "desc": "Check a big customer’s finances before extending credit.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You give big credit to a customer whose finances you’ve never seen.",
+     "A key supplier could be in trouble without you knowing.",
+     "Defaults hit you without warning.",
+     "Credit decisions rely on reputation and rumour."
+    ],
+    "solutions": [
+     "A financial health report from public filings",
+     "A risk rating with warning signs",
+     "Ongoing monitoring of your key accounts"
+    ]
+   },
+   {
+    "id": "buy-side-due-diligence-light",
+    "name": "Buy-side due diligence (light)",
+    "desc": "Check a business properly before you buy it.",
+    "price": "From ₹1,00,000 one-time*",
+    "pains": [
+     "You’re buying a business, plant or brand with only the seller’s word to go on.",
+     "Hidden liabilities can surface after the deal.",
+     "You may be paying for profit that isn’t real.",
+     "Big advisory firms are too expensive for a deal your size."
+    ],
+    "solutions": [
+     "A review of the financials, true earnings and red flags",
+     "The key questions to put to the seller",
+     "A valuation range to guide your offer"
+    ]
+   },
+   {
+    "id": "cap-table-and-dilution-model",
+    "name": "Cap table and dilution model",
+    "desc": "See exactly how much equity each funding round costs you.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You’re raising money but don’t know how much equity you’re really giving away.",
+     "Terms from different investors are hard to compare.",
+     "Employee stock options and convertible notes make it confusing.",
+     "Founders lose control without realising it."
+    ],
+    "solutions": [
+     "A cap table model across funding rounds",
+     "Dilution scenarios for each offer",
+     "A clear view of founder ownership and control"
+    ]
+   },
+   {
+    "id": "investor-ready-pack",
+    "name": "Investor-ready pack",
+    "desc": "Pitch deck, information memorandum, model and data room.",
+    "price": "From ₹1,00,000 one-time*",
+    "pains": [
+     "Investors don’t reply to your deck.",
+     "Your story is strong but your numbers are weak.",
+     "Due-diligence questions catch you unprepared.",
+     "Fundraising pulls you away from running the business for months."
+    ],
+    "solutions": [
+     "A pitch deck and information memorandum",
+     "A financial model investors can test",
+     "A data-room checklist"
+    ]
+   },
+   {
+    "id": "succession-readiness-pack",
+    "name": "Succession-readiness pack",
+    "desc": "Dashboards and documented processes for a smooth handover to the next generation.",
+    "price": "From ₹1,00,000 one-time*",
+    "pains": [
+     "Everything important is in the founder’s head.",
+     "The next generation wants to modernise but has no clear numbers to work from.",
+     "Family members disagree because there is no shared view.",
+     "A sudden handover could hurt the business."
+    ],
+    "solutions": [
+     "Dashboards and KPIs the next generation can run",
+     "Documented finance processes",
+     "A handover plan with milestones"
+    ]
+   },
+   {
+    "id": "downturn-stress-test",
+    "name": "Downturn stress test",
+    "desc": "What if sales fall 20% or rates rise? Plan for it now.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "You’ve never asked what happens if sales drop by 20%.",
+     "Rising interest rates could squeeze your cash.",
+     "One big customer failing could sink you.",
+     "Your plans assume only good years."
+    ],
+    "solutions": [
+     "Stress scenarios on sales, margins, interest rates and big customers",
+     "How long your cash lasts under each",
+     "An action plan ready in advance"
+    ]
+   },
+   {
+    "id": "seasonal-working-capital-planning",
+    "name": "Seasonal working-capital planning",
+    "desc": "Fund your festive or crop-season stock-up without a cash crunch.",
+    "price": "From ₹50,000 one-time*",
+    "pains": [
+     "Every festive or crop season you run short of cash just before peak sales.",
+     "You stock up too late, or too much.",
+     "Emergency borrowing costs you high interest.",
+     "Suppliers want advance payment just when cash is tightest."
+    ],
+    "solutions": [
+     "A season-wise stock and cash plan",
+     "A funding plan agreed with your bank in advance",
+     "Week-by-week tracking during the season"
+    ]
+   }
+  ]
+ }
+]

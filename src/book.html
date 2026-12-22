@@ -1,0 +1,32 @@
+<main class="page"><div class="wrap" style="max-width:684px">
+  <div class="card">
+    <div class="eyebrow">Free · 45 minutes · online</div>
+    <h1 style="font-size:34px">Book your free cash scan</h1>
+    <p>We look at your own numbers — read-only, NDA signed first — and show you in rupees:</p>
+    <ol>
+      <li>how much cash is stuck with customers, and which ten accounts hold most of it;</li>
+      <li>how many days of stock you carry against your industry;</li>
+      <li>the two or three changes that would release cash fastest.</li>
+    </ol>
+    <p>Nothing to pay unless you choose to work with us afterwards.</p>
+    <a class="btn" style="display:block;text-align:center;margin-top:12px" id="waBtn" href="#" hidden>Book on WhatsApp</a>
+    <a class="btn" style="display:block;text-align:center;margin-top:12px" id="mailBtn" href="#">Email us to book a time</a>
+    <a class="btn alt" style="display:block;text-align:center;margin-top:12px" href="./">Back to the website</a>
+    <p class="hint">Tell us two or three times that suit you this week. We reply within 6 hours, Monday to Saturday.</p>
+  </div>
+</div></main>
+<script>
+const q = new URLSearchParams(location.search);
+const id = (q.get('id') || '').slice(0, 40), k = (q.get('k') || '').slice(0, 40), src = (q.get('src') || 'report').slice(0, 20);
+const ref = /^REQ-[0-9A-Z-]+$/.test(id) ? id : '';
+const text = 'Hi, I would like to book the free cash scan' + (ref ? ' (ref ' + ref + ')' : '') + '. Times that suit me: ';
+document.getElementById('mailBtn').href = 'mailto:' + CONFIG.EMAIL + '?subject=' +
+  encodeURIComponent('Book my free cash scan' + (ref ? ' — ' + ref : '')) + '&body=' + encodeURIComponent(text);
+if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {
+  const w = document.getElementById('waBtn'); w.hidden = false;
+  w.href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
+}
+if (ref && k) {
+  try { fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify({ action: 'click', id: ref, token: k, target: src }) }); } catch (e) {}
+}
+</script>

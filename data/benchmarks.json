@@ -1,0 +1,317 @@
+[
+ {
+  "name": "Electrical cables and wires",
+  "n": 5,
+  "debtor": 60,
+  "inventory": 90,
+  "payable": 73,
+  "ccc": 78,
+  "cos": "Polycab India, KEI Industries, Finolex Cables, RR Kabel, Universal Cables"
+ },
+ {
+  "name": "Consumer electricals (fans, lights, switches)",
+  "n": 5,
+  "debtor": 52,
+  "inventory": 73,
+  "payable": 120,
+  "ccc": 5,
+  "cos": "Havells India (standalone), Crompton Greaves Consumer, V-Guard Industries, Bajaj Electricals, Orient Electric"
+ },
+ {
+  "name": "Tiles and sanitaryware",
+  "n": 5,
+  "debtor": 49,
+  "inventory": 94,
+  "payable": 82,
+  "ccc": 61,
+  "cos": "Kajaria Ceramics, Cera Sanitaryware, Somany Ceramics, Orient Bell, Hindware Home Innovation"
+ },
+ {
+  "name": "Plywood, laminates and panels",
+  "n": 5,
+  "debtor": 45,
+  "inventory": 111,
+  "payable": 76,
+  "ccc": 80,
+  "cos": "Century Plyboards, Greenply Industries, Greenlam Industries, Stylam Industries, Greenpanel Industries"
+ },
+ {
+  "name": "Pipes and fittings",
+  "n": 5,
+  "debtor": 30,
+  "inventory": 107,
+  "payable": 74,
+  "ccc": 63,
+  "cos": "Astral, Supreme Industries, Finolex Industries, Prince Pipes, Apollo Pipes"
+ },
+ {
+  "name": "Paints",
+  "n": 5,
+  "debtor": 53,
+  "inventory": 114,
+  "payable": 104,
+  "ccc": 64,
+  "cos": "Asian Paints, Berger Paints, Kansai Nerolac, Indigo Paints, Akzo Nobel India (FY25)"
+ },
+ {
+  "name": "Cement",
+  "n": 5,
+  "debtor": 25,
+  "inventory": 183,
+  "payable": 176,
+  "ccc": 32,
+  "cos": "UltraTech Cement, Shree Cement, Ambuja Cements, JK Cement, ACC"
+ },
+ {
+  "name": "Steel pipes and tubes",
+  "n": 5,
+  "debtor": 51,
+  "inventory": 110,
+  "payable": 59,
+  "ccc": 102,
+  "cos": "APL Apollo Tubes, Jindal Saw, Ratnamani Metals, Welspun Corp, Surya Roshni"
+ },
+ {
+  "name": "Auto components",
+  "n": 5,
+  "debtor": 60,
+  "inventory": 60,
+  "payable": 70,
+  "ccc": 50,
+  "cos": "Bosch, Samvardhana Motherson, Sona BLW Precision, Endurance Technologies, Uno Minda"
+ },
+ {
+  "name": "Tyres",
+  "n": 5,
+  "debtor": 52,
+  "inventory": 93,
+  "payable": 83,
+  "ccc": 62,
+  "cos": "MRF, Apollo Tyres, CEAT, JK Tyre, Balkrishna Industries"
+ },
+ {
+  "name": "Pharmaceuticals",
+  "n": 5,
+  "debtor": 88,
+  "inventory": 286,
+  "payable": 159,
+  "ccc": 214,
+  "cos": "Sun Pharma (consol.), Zydus Lifesciences (consol.), Cipla (consol.), Dr Reddy's (consol.), Lupin (consol.)"
+ },
+ {
+  "name": "FMCG (personal and home care, foods)",
+  "n": 5,
+  "debtor": 18,
+  "inventory": 92,
+  "payable": 136,
+  "ccc": -26,
+  "cos": "Hindustan Unilever, Nestle India, Britannia Industries, Dabur India, Marico"
+ },
+ {
+  "name": "Textiles (yarn, fabric, home textiles)",
+  "n": 5,
+  "debtor": 41,
+  "inventory": 177,
+  "payable": 72,
+  "ccc": 146,
+  "cos": "Trident, Vardhman Textiles, Welspun Living, Arvind, KPR Mill"
+ },
+ {
+  "name": "Apparel and garments",
+  "n": 5,
+  "debtor": 78,
+  "inventory": 215,
+  "payable": 95,
+  "ccc": 197,
+  "cos": "Page Industries, Gokaldas Exports, S.P. Apparels, Lux Industries, Dollar Industries"
+ },
+ {
+  "name": "Specialty chemicals and adhesives",
+  "n": 5,
+  "debtor": 66,
+  "inventory": 107,
+  "payable": 105,
+  "ccc": 68,
+  "cos": "Pidilite Industries, SRF, Aarti Industries, Deepak Nitrite, Navin Fluorine"
+ },
+ {
+  "name": "Agrochemicals",
+  "n": 5,
+  "debtor": 89,
+  "inventory": 203,
+  "payable": 138,
+  "ccc": 153,
+  "cos": "UPL, PI Industries, Bayer CropScience, Dhanuka Agritech, Rallis India"
+ },
+ {
+  "name": "Plastics and packaging",
+  "n": 5,
+  "debtor": 80,
+  "inventory": 116,
+  "payable": 92,
+  "ccc": 103,
+  "cos": "EPL, Uflex, Time Technoplast, Mold-Tek Packaging, Huhtamaki India (Dec 2025)"
+ },
+ {
+  "name": "Paper",
+  "n": 5,
+  "debtor": 37,
+  "inventory": 137,
+  "payable": 110,
+  "ccc": 64,
+  "cos": "JK Paper, West Coast Paper, Seshasayee Paper, TNPL, Andhra Paper"
+ },
+ {
+  "name": "Industrial machinery and engines",
+  "n": 5,
+  "debtor": 73,
+  "inventory": 116,
+  "payable": 85,
+  "ccc": 104,
+  "cos": "Cummins India, Thermax, Kirloskar Oil Engines, Elgi Equipments, AIA Engineering"
+ },
+ {
+  "name": "Electrical equipment (switchgear, transformers)",
+  "n": 5,
+  "debtor": 76,
+  "inventory": 87,
+  "payable": 99,
+  "ccc": 64,
+  "cos": "Siemens, ABB India (Dec 2025), CG Power, Schneider Electric Infra, Voltamp Transformers"
+ },
+ {
+  "name": "Construction and EPC contractors",
+  "n": 5,
+  "debtor": 92,
+  "inventory": 84,
+  "payable": 303,
+  "ccc": -126,
+  "cos": "Larsen & Toubro, KEC International, Kalpataru Projects, NCC, PNC Infratech"
+ },
+ {
+  "name": "IT and software services",
+  "n": 5,
+  "debtor": 79,
+  "inventory": 0,
+  "payable": 0,
+  "ccc": 79,
+  "cos": "TCS, Infosys, Wipro, HCLTech, Tech Mahindra"
+ },
+ {
+  "name": "Hospitals and healthcare",
+  "n": 5,
+  "debtor": 43,
+  "inventory": 30,
+  "payable": 159,
+  "ccc": -86,
+  "cos": "Apollo Hospitals, Fortis Healthcare, Max Healthcare, Narayana Health, KIMS"
+ },
+ {
+  "name": "Fashion and lifestyle retail",
+  "n": 5,
+  "debtor": 14,
+  "inventory": 231,
+  "payable": 141,
+  "ccc": 105,
+  "cos": "Trent, Aditya Birla Fashion, V-Mart Retail, Shoppers Stop, Go Fashion (Go Colors)"
+ },
+ {
+  "name": "Jewellery",
+  "n": 5,
+  "debtor": 5,
+  "inventory": 192,
+  "payable": 23,
+  "ccc": 174,
+  "cos": "Titan Company, Kalyan Jewellers, Senco Gold, P N Gadgil Jewellers, Thangamayil Jewellery"
+ },
+ {
+  "name": "Consumer durables (ACs, appliances)",
+  "n": 5,
+  "debtor": 50,
+  "inventory": 122,
+  "payable": 132,
+  "ccc": 39,
+  "cos": "Voltas, Blue Star, Whirlpool of India, Symphony, IFB Industries"
+ },
+ {
+  "name": "Electronics manufacturing (EMS)",
+  "n": 5,
+  "debtor": 99,
+  "inventory": 112,
+  "payable": 121,
+  "ccc": 89,
+  "cos": "Dixon Technologies, Kaynes Technology, Amber Enterprises, Syrma SGS, Avalon Technologies"
+ },
+ {
+  "name": "Logistics and transport",
+  "n": 5,
+  "debtor": 36,
+  "inventory": 0,
+  "payable": 0,
+  "ccc": 36,
+  "cos": "Container Corporation, Transport Corporation of India, Blue Dart Express, Mahindra Logistics, VRL Logistics"
+ },
+ {
+  "name": "Footwear",
+  "n": 5,
+  "debtor": 31,
+  "inventory": 206,
+  "payable": 86,
+  "ccc": 152,
+  "cos": "Bata India, Relaxo Footwears, Metro Brands, Campus Activewear, Liberty Shoes"
+ },
+ {
+  "name": "Steel (primary producers)",
+  "n": 5,
+  "debtor": 18,
+  "inventory": 141,
+  "payable": 114,
+  "ccc": 45,
+  "cos": "Tata Steel, JSW Steel, SAIL, Jindal Steel, Jindal Stainless"
+ },
+ {
+  "name": "Automobiles (vehicle makers)",
+  "n": 5,
+  "debtor": 14,
+  "inventory": 38,
+  "payable": 78,
+  "ccc": -26,
+  "cos": "Maruti Suzuki, Bajaj Auto, Hero MotoCorp, Eicher Motors, TVS Motor (standalone)"
+ },
+ {
+  "name": "Sugar",
+  "n": 5,
+  "debtor": 20,
+  "inventory": 224,
+  "payable": 29,
+  "ccc": 215,
+  "cos": "Balrampur Chini, Triveni Engineering, Dhampur Sugar, Dwarikesh Sugar, EID Parry (standalone)"
+ },
+ {
+  "name": "Dairy",
+  "n": 5,
+  "debtor": 14,
+  "inventory": 67,
+  "payable": 33,
+  "ccc": 47,
+  "cos": "Hatsun Agro, Parag Milk Foods, Dodla Dairy, Heritage Foods, Vadilal Industries"
+ },
+ {
+  "name": "Bearings and forgings",
+  "n": 5,
+  "debtor": 85,
+  "inventory": 152,
+  "payable": 145,
+  "ccc": 92,
+  "cos": "Timken India, SKF India, Schaeffler India (Dec 2025), Bharat Forge, Ramkrishna Forgings"
+ },
+ {
+  "name": "Distributors and wholesalers",
+  "n": 5,
+  "debtor": 51,
+  "inventory": 46,
+  "payable": 42,
+  "ccc": 55,
+  "cos": "Redington, Entero Healthcare (pharma distribution), Shankara Building Products, Rashi Peripherals, Creative Newtech (FY25)"
+ }
+]

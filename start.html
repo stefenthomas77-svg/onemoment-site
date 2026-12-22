@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<!-- Built by build.py. Edit src/ or data/, not this file. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to start | One Moment Consultancy</title>
+<meta name="description" content="Four questions to find the finance service likely to pay off first for your business.">
+<link rel="canonical" href="https://stefenthomas77-svg.github.io/onemoment-site/start.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Moment Consultancy">
+<meta property="og:title" content="Where to start">
+<meta property="og:description" content="Four questions to find the finance service likely to pay off first for your business.">
+<meta property="og:url" content="https://stefenthomas77-svg.github.io/onemoment-site/start.html">
+<meta property="og:image" content="https://stefenthomas77-svg.github.io/onemoment-site/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="./">One Moment<small>Consultancy</small></a>
+  <nav aria-label="Main">
+    <a class="link" href="services.html">Services</a>
+    <a class="link" href="calculator.html">Calculator</a>
+    <a class="link" href="book.html?src=site-nav">Free cash scan</a>
+    <a class="cta" href="snapshot.html#request">Get my free snapshot</a>
+  </nav>
+</div></header>
+<script src="assets/site.js"></script>
+
+<main class="page"><div class="wrap" style="max-width:684px">
+  <h1>Not sure where to start?</h1>
+  <p class="lede">Four questions. We point you to the one service likely to pay off first.</p>
+  <div class="card" id="quiz" style="margin-top:24px" aria-live="polite"></div>
+</div></main>
+<script>
+const SERVICES = {"collections-automation": {"name": "Collections automation", "desc": "Reminders, statements and credit-hold alerts that get you paid faster.", "price": "From ₹25,000 / month*"}, "13-week-cash-flow-forecast": {"name": "13-week cash-flow forecast", "desc": "See a cash crunch weeks before it hits.", "price": "From ₹25,000 / month*"}, "marketplace-settlement-reconciliation": {"name": "Marketplace settlement reconciliation", "desc": "Recover wrong fees, unpaid returns and short payments from marketplaces.", "price": "From ₹25,000 / month*"}, "customer-credit-scoring-and-limits": {"name": "Customer credit scoring and limits", "desc": "Set credit limits from real payment history, not gut feel.", "price": "From ₹50,000 one-time*"}, "lost-customer-alerts": {"name": "Lost-customer alerts", "desc": "Know the week a customer starts buying less.", "price": "From ₹25,000 / month*"}, "clinic-and-hospital-billing-leakage": {"name": "Clinic and hospital billing leakage", "desc": "Catch services given but never billed, and insurer short payments.", "price": "From ₹25,000 / month*"}, "working-capital-audit": {"name": "Working-capital audit", "desc": "Find out why cash is short when profits look fine.", "price": "From ₹50,000 one-time*"}, "fee-defaulter-analytics": {"name": "Fee-defaulter analytics", "desc": "Track unpaid school and coaching fees and remind automatically.", "price": "From ₹25,000 / month*"}, "early-payment-discount-capture": {"name": "Early-payment discount capture", "desc": "Claim the 1–2% suppliers offer for paying early.", "price": "From ₹25,000 / month*"}, "bad-debt-recovery-priority-list": {"name": "Bad-debt recovery priority list", "desc": "Rank old dues and prepare case files for your lawyer.", "price": "From ₹25,000 / month*"}, "price-protection-claims-tracker": {"name": "Price-protection claims tracker", "desc": "Recover money when brands change their prices.", "price": "From ₹25,000 / month*"}, "order-to-cash-delay-analysis": {"name": "Order-to-cash delay analysis", "desc": "Find where days are lost between order and payment.", "price": "From ₹50,000 one-time*"}, "quotation-to-order-tracking": {"name": "Quotation-to-order tracking", "desc": "Stop quotes going cold without a follow-up.", "price": "From ₹25,000 / month*"}, "true-profitability-analysis": {"name": "True profitability analysis", "desc": "Net profit by product, customer and salesman, after every hidden cost.", "price": "From ₹50,000 one-time*"}, "stock-health-and-reorder-planning": {"name": "Stock health and reorder planning", "desc": "Free cash trapped in dead stock; never run out of fast movers.", "price": "From ₹25,000 / month*"}, "purchase-and-supplier-analysis": {"name": "Purchase and supplier analysis", "desc": "Catch price differences and duplicate payments in your purchases.", "price": "From ₹50,000 one-time*"}, "salesman-scorecards-and-incentives": {"name": "Salesman scorecards and incentives", "desc": "Reward collections and margin, not just sales.", "price": "From ₹50,000 one-time*"}, "manufacturing-cost-per-unit": {"name": "Manufacturing cost per unit", "desc": "Know your true cost before you quote a price.", "price": "From ₹75,000 one-time*"}, "pricing-and-scheme-simulator": {"name": "Pricing and scheme simulator", "desc": "Test a price rise or scheme on your margin before launch.", "price": "From ₹50,000 one-time*"}, "currency-exposure-tracker": {"name": "Currency exposure tracker", "desc": "Protect import and export margins from currency swings.", "price": "From ₹25,000 / month*"}, "d2c-unit-economics": {"name": "D2C unit economics", "desc": "Profit per order and per advertising rupee for online brands.", "price": "From ₹25,000 / month*"}, "food-cost-control": {"name": "Food-cost control", "desc": "Cut waste and portion drift in restaurant and hotel kitchens.", "price": "From ₹25,000 / month*"}, "project-and-contract-profitability": {"name": "Project and contract profitability", "desc": "Spot overruns while a project can still be saved.", "price": "From ₹25,000 / month*"}, "insurance-gap-check": {"name": "Insurance gap check", "desc": "Make sure stock and assets are fully insured, with a broker partner.", "price": "From ₹50,000 one-time*"}, "freight-cost-analytics": {"name": "Freight cost analytics", "desc": "See logistics cost per order and per route.", "price": "From ₹25,000 / month*"}, "rent-and-fixed-cost-benchmarking": {"name": "Rent and fixed-cost benchmarking", "desc": "Find overpaid leases and overheads across locations.", "price": "From ₹50,000 one-time*"}, "daily-owner-dashboard": {"name": "Daily owner dashboard", "desc": "Sales, cash, dues, stock and margin on your phone every morning.", "price": "From ₹25,000 / month*"}, "monthly-management-pack": {"name": "Monthly management pack", "desc": "One clear monthly report for partners, investors and lenders.", "price": "From ₹25,000 / month*"}, "branch-and-location-profitability": {"name": "Branch and location profitability", "desc": "Find the branch quietly losing money.", "price": "From ₹25,000 / month*"}, "demand-and-sales-forecasting": {"name": "Demand and sales forecasting", "desc": "Stock the right items before the demand arrives.", "price": "From ₹25,000 / month*"}, "dealer-network-dashboard": {"name": "Dealer network dashboard", "desc": "Sales, dues and targets for every dealer in one view.", "price": "From ₹25,000 / month*"}, "recurring-revenue-analytics": {"name": "Recurring revenue analytics", "desc": "Revenue, churn and cohorts for subscription businesses.", "price": "From ₹25,000 / month*"}, "real-estate-project-cash-tracker": {"name": "Real estate project cash tracker", "desc": "Buyer collections, unsold stock and project cash, kept current.", "price": "From ₹25,000 / month*"}, "headcount-and-productivity-analytics": {"name": "Headcount and productivity analytics", "desc": "Spot payroll growing faster than revenue.", "price": "From ₹25,000 / month*"}, "store-and-outlet-benchmarking": {"name": "Store and outlet benchmarking", "desc": "Find weak stores hidden behind the averages.", "price": "From ₹25,000 / month*"}, "ai-bill-and-bank-entry-automation": {"name": "AI bill and bank-entry automation", "desc": "AI reads bills into Tally and matches bank entries. Books stay current every day.", "price": "From ₹25,000 / month*"}, "ask-your-numbers-whatsapp-assistant": {"name": "Ask-your-numbers WhatsApp assistant", "desc": "Ask “what does Sharma Traders owe?” and get the answer in seconds.", "price": "From ₹25,000 / month*"}, "month-end-close-in-5-days": {"name": "Month-end close in 5 days", "desc": "Close the books in days, not weeks.", "price": "From ₹25,000 / month*"}, "expense-and-petty-cash-control": {"name": "Expense and petty-cash control", "desc": "AI checks receipts and flags small leaks before they add up.", "price": "From ₹25,000 / month*"}, "agent-and-dealer-commission-calculation": {"name": "Agent and dealer commission calculation", "desc": "Accurate payouts every month, without disputes.", "price": "From ₹25,000 / month*"}, "tally-data-clean-up": {"name": "Tally data clean-up", "desc": "Fix duplicate ledgers and item records so every report is right.", "price": "From ₹50,000 one-time*"}, "financial-model-and-business-plan": {"name": "Financial model and business plan", "desc": "Projections for expansion, a new plant, a loan or investors.", "price": "From ₹50,000 one-time*"}, "loan-and-interest-optimisation": {"name": "Loan and interest optimisation", "desc": "Map every loan and find refinancing savings.", "price": "From ₹50,000 one-time*"}, "business-valuation-non-statutory": {"name": "Business valuation (non-statutory)", "desc": "What your business is worth for buy-outs, succession or investor talks.", "price": "From ₹50,000 one-time*"}, "sale-and-investor-ready-clean-up": {"name": "Sale- and investor-ready clean-up", "desc": "Clean numbers that support a better price and a faster deal.", "price": "From ₹1,00,000 one-time*"}, "industry-and-competitor-intelligence": {"name": "Industry and competitor intelligence", "desc": "A monthly view of rivals’ filings, prices and market moves.", "price": "From ₹50,000 one-time*"}, "tender-and-bid-pricing-model": {"name": "Tender and bid pricing model", "desc": "Price government tenders to win without losing money.", "price": "From ₹50,000 one-time*"}, "capex-decision-analysis": {"name": "Capex decision analysis", "desc": "Buy or lease? Payback and return before you commit.", "price": "From ₹50,000 one-time*"}, "annual-budget-and-operating-plan": {"name": "Annual budget and operating plan", "desc": "Targets, budgets and early warnings for the year ahead.", "price": "From ₹75,000 one-time*"}, "customer-and-supplier-health-checks": {"name": "Customer and supplier health checks", "desc": "Check a big customer’s finances before extending credit.", "price": "From ₹50,000 one-time*"}, "buy-side-due-diligence-light": {"name": "Buy-side due diligence (light)", "desc": "Check a business properly before you buy it.", "price": "From ₹1,00,000 one-time*"}, "cap-table-and-dilution-model": {"name": "Cap table and dilution model", "desc": "See exactly how much equity each funding round costs you.", "price": "From ₹50,000 one-time*"}, "investor-ready-pack": {"name": "Investor-ready pack", "desc": "Pitch deck, information memorandum, model and data room.", "price": "From ₹1,00,000 one-time*"}, "succession-readiness-pack": {"name": "Succession-readiness pack", "desc": "Dashboards and documented processes for a smooth handover to the next generation.", "price": "From ₹1,00,000 one-time*"}, "downturn-stress-test": {"name": "Downturn stress test", "desc": "What if sales fall 20% or rates rise? Plan for it now.", "price": "From ₹50,000 one-time*"}, "seasonal-working-capital-planning": {"name": "Seasonal working-capital planning", "desc": "Fund your festive or crop-season stock-up without a cash crunch.", "price": "From ₹50,000 one-time*"}};
+const Q = [
+  ['problem', 'What worries you most right now?', [['cash', 'Cash is always short, even in good months'], ['profit', 'Sales are growing but profit is not'], ['numbers', 'I do not get my numbers on time'], ['automate', 'My accounts team is buried in data entry'], ['grow', 'I have a big decision coming up']]],
+  ['size', 'What is your annual turnover?', [['Below ₹5 Cr', 'Below ₹5 Cr'], ['₹5–25 Cr', '₹5–25 Cr'], ['₹25–100 Cr', '₹25–100 Cr'], ['Above ₹100 Cr', 'Above ₹100 Cr']]],
+  ['industry', 'What kind of business do you run?', [['dist', 'Distributor, dealer or trader'], ['mfg', 'Manufacturer'], ['retail', 'Retailer or online brand'], ['other', 'Services, clinic or something else']]],
+  ['software', 'Which accounting software do you use?', [['Tally', 'Tally'], ['Busy', 'Busy'], ['Zoho Books', 'Zoho Books'], ['Excel only', 'Excel only'], ['Other', 'Something else']]]
+];
+let step = 0; const a = {}; const box = document.getElementById('quiz');
+function picks() {
+  if (a.problem === 'cash') return a.industry === 'mfg' ? ['working-capital-audit', 'collections-automation'] : ['collections-automation', '13-week-cash-flow-forecast'];
+  if (a.problem === 'profit') return a.industry === 'mfg' ? ['manufacturing-cost-per-unit', 'true-profitability-analysis'] : a.industry === 'retail' ? ['stock-health-and-reorder-planning', 'true-profitability-analysis'] : ['true-profitability-analysis', 'salesman-scorecards-and-incentives'];
+  if (a.problem === 'numbers') return ['daily-owner-dashboard', 'monthly-management-pack'];
+  if (a.problem === 'automate') return ['ai-bill-and-bank-entry-automation', 'month-end-close-in-5-days'];
+  return ['financial-model-and-business-plan', 'business-valuation-non-statutory'];
+}
+function draw() {
+  if (step < Q.length) {
+    const [id, q, opts] = Q[step];
+    box.innerHTML = '<p class="stepno">Question ' + (step + 1) + ' of ' + Q.length + '</p><h2 tabindex="-1">' + q + '</h2><div class="opts"></div>' + (step ? '<button type="button" class="back">Back</button>' : '');
+    opts.forEach(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { a[id] = v; step++; draw(); }; box.querySelector('.opts').append(b); });
+    if (step) box.querySelector('.back').onclick = () => { step--; draw(); };
+  } else {
+    const [x, y] = picks().map((id) => ({ id, ...SERVICES[id] }));
+    const worry = Q[0][2].find((o) => o[0] === a.problem)[1];
+    box.innerHTML = '<p class="stepno">Your best place to start</p><h2 tabindex="-1">' + x.name + '</h2><p>' + x.desc + '</p><p class="hint">' + x.price.replace('*', '') + ', agreed in writing after the free scan. <a href="services.html#' + x.id + '">See how it works</a></p>' +
+      '<p>Also worth a look: <a href="services.html#' + y.id + '">' + y.name + '</a></p>' +
+      (a.size === 'Below ₹5 Cr' ? '<p class="next">We take on monthly clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The snapshot and calculator are free for you to use.</p>' : '') +
+      (a.software !== 'Tally' ? '<p class="next">We work best on Tally today. For other software, we check during the free scan whether your data can be exported cleanly.</p>' : '') +
+      '<div class="acts"><a class="btn" id="qSnap">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
+    document.getElementById('qSnap').href = snapshotLink({ turnover: a.size, software: a.software, about: worry + '. Interested in: ' + x.name + '.' });
+    box.querySelector('.back').onclick = () => { step = 0; draw(); };
+  }
+  if (step) box.querySelector('h2').focus({ preventScroll: true });
+}
+draw();
+</script>
+
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> One Moment Consultancy · Pune, India<br>We work alongside your chartered accountant. We do not provide statutory audit, tax filing, legal or SEBI-registered investment advice.</span>
+  <span><a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free snapshot</a> · <a href="book.html?src=site-footer">Free cash scan</a><br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
+</div></footer>
+<script>document.querySelectorAll('[data-year]').forEach((e) => { e.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>
