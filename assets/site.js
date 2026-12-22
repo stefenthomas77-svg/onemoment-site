@@ -24,3 +24,14 @@ function inr(x) {
 /* After the # so these answers stay in the browser and never reach a web server log */
 function snapshotLink(params) { return 'snapshot.html#' + new URLSearchParams(params).toString(); }
 
+
+/* The monthly plan that fits a turnover in ₹ Cr, or nothing below the smallest plan */
+function planFor(plans, cr) { return plans.find((p) => cr >= p.from && (p.to === null || cr < p.to)); }
+
+/* The WhatsApp button that stays in view */
+function waFloat(page) {
+  const w = document.getElementById('waFloat');
+  if (!w || !/^\d{12}$/.test(CONFIG.WHATSAPP)) return;
+  w.href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hi, I am on your page "' + page + '" and have a question: ');
+  w.hidden = false;
+}

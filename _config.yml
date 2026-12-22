@@ -1,0 +1,2 @@
+# GitHub Pages: do not serve the build files
+exclude: [build.py, data, src, README.md]

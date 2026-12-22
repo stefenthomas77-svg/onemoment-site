@@ -286,6 +286,8 @@ moreForm.addEventListener('submit', async (e) => {
 (() => {
   const q = new URLSearchParams(location.hash.slice(1));
   const pick = (id, v) => { const s = document.getElementById(id); if ([...s.options].some((o) => o.value === v)) s.value = v; };
+  const ind = (q.get('industry') || '').replace(/[<>]/g, '').slice(0, 60);
+  if (ind) document.getElementById('industry').value = ind;
   pick('turnover', q.get('turnover')); pick('software', q.get('software'));
   const about = (q.get('about') || '').replace(/[<>]/g, '').slice(0, 200);
   if (about) document.getElementById('headache').value = about;
