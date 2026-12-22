@@ -308,10 +308,10 @@
  {
   "name": "Distributors and wholesalers",
   "n": 5,
-  "debtor": 51,
-  "inventory": 46,
+  "debtor": 57,
+  "inventory": 47,
   "payable": 42,
-  "ccc": 55,
-  "cos": "Redington, Entero Healthcare (pharma distribution), Shankara Building Products, Rashi Peripherals, Creative Newtech (FY25)"
+  "ccc": 62,
+  "cos": "Redington, Entero Healthcare (pharma distribution), Shankara Building Products, Rashi Peripherals, Creative Newtech"
  }
 ]
