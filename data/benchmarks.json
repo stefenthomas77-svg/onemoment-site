@@ -292,7 +292,7 @@
   "n": 5,
   "debtor": 14,
   "inventory": 67,
-  "payable": 33,
+  "payable": 34,
   "ccc": 47,
   "cos": "Hatsun Agro, Parag Milk Foods, Dodla Dairy, Heritage Foods, Vadilal Industries"
  },
@@ -300,9 +300,9 @@
   "name": "Bearings and forgings",
   "n": 5,
   "debtor": 85,
-  "inventory": 152,
-  "payable": 145,
-  "ccc": 92,
+  "inventory": 151,
+  "payable": 144,
+  "ccc": 91,
   "cos": "Timken India, SKF India, Schaeffler India (Dec 2025), Bharat Forge, Ramkrishna Forgings"
  },
  {
