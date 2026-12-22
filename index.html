@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Industry Snapshot for Indian Businesses — One Moment Consultancy</title>
-<meta name="description" content="Tell us what you sell. Usually within an hour, get a researched, sourced snapshot of your industry — demand, competitors, pricing, regulation and the cash pressures typical in your business. Free.">
+<title>Find where your cash is stuck: free industry snapshot — One Moment Consultancy</title>
+<meta name="description" content="Finance automation for owner-run Indian businesses. Start with a free snapshot of your industry, including where cash usually gets stuck and what it costs in rupees.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Moment Consultancy">
+<meta property="og:title" content="Find where your business cash is stuck">
+<meta property="og:description" content="Free industry snapshot for Indian businesses, usually within an hour. See the cash problems typical in your industry and what they cost in rupees.">
+<meta property="og:url" content="https://stefenthomas77-svg.github.io/onemoment-site/">
+<meta property="og:image" content="https://stefenthomas77-svg.github.io/onemoment-site/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +24,7 @@
     --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
        background-image:linear-gradient(rgba(14,27,44,.045) 1px,transparent 1px);background-size:100% 32px;background-attachment:local}
   a{color:var(--green)}
@@ -79,6 +88,24 @@
   .steps p{margin:0;color:var(--ink-2)}
   .about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
   .quote{font-family:var(--serif);font-size:22px;line-height:1.4;border-left:3px solid var(--gold);padding-left:18px;color:var(--ink-2)}
+  .top nav{display:flex;align-items:center;gap:22px}
+  .top nav a.link{font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+  .top nav a.link:hover{color:var(--green)}
+  .stepno{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);font-weight:600;margin:0 0 6px}
+  [aria-invalid="true"]{border-color:var(--red);outline-color:var(--red)}
+  button.back{background:none;color:var(--ink-2);font-weight:500;font-size:14px;padding:8px;margin-top:6px;text-decoration:underline}
+  button.back:hover{background:none;color:var(--ink)}
+  .next{text-align:left;margin-top:18px;padding:16px;border:1px solid var(--line);border-left:3px solid var(--gold);background:#fff}
+  .next p{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
+  .btn{display:inline-block;font-weight:600;color:#fff;background:var(--green);text-decoration:none;border-radius:4px;padding:12px 20px}
+  .btn:hover{background:var(--green-2)}
+  .services{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .services li{display:grid;grid-template-columns:1fr 1.7fr;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .services b{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3}
+  .services span{color:var(--ink-2)}
+  .scan{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+  .scan ol{padding-left:20px;margin:0;color:var(--ink-2)} .scan li{margin:6px 0}
+  .scan .go{text-align:right}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .demo{background:#fff4d6;border:1px solid var(--gold);color:#6b4e00;font-size:13px;padding:8px 10px;border-radius:4px;margin-bottom:14px;display:none}
@@ -92,6 +119,10 @@
     .hero{padding-top:34px}
     .mark small{display:none}
     .top a.cta{font-size:13px;padding:6px 10px}
+    .top nav a.link{display:none}
+    .services li,.scan{grid-template-columns:1fr;gap:6px}
+    .scan{gap:22px} .scan .go{text-align:left}
+    input,select,textarea{font-size:16px}
   }
 </style>
 </head>
@@ -99,22 +130,26 @@
 
 <header class="top"><div class="wrap">
   <a class="mark" href="#">One Moment<small>Consultancy</small></a>
-  <a class="cta" href="#request">Get my free snapshot</a>
+  <nav aria-label="Main">
+    <a class="link" href="#services">What we do</a>
+    <a class="link" href="book.html?src=site-nav">Free cash scan</a>
+    <a class="cta" href="#request">Get my free snapshot</a>
+  </nav>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
   <div>
     <div class="eyebrow">Free · For Indian businesses · ₹5 Cr+ turnover</div>
-    <h1>Know your industry <em>before</em> your competitors do.</h1>
-    <p class="lede">Tell us what you sell. Usually within an hour you receive a researched, sourced snapshot of your industry — written for an owner, not an analyst.</p>
+    <h1>Find where your cash is <em>stuck</em>, and what it costs you.</h1>
+    <p class="lede">Tell us what you sell. Usually within an hour you receive a free, researched snapshot of your industry, including the cash problems typical in businesses like yours. It is written for an owner, not an analyst.</p>
     <ul class="ticks">
-      <li>Market size, growth and what is driving demand in your segment</li>
+      <li>Where cash usually gets stuck in your industry, and what each problem costs in rupees</li>
       <li>Who you compete with, and how your products are trending</li>
+      <li>Market size, growth and what is driving demand in your segment</li>
       <li>GST bands, quality rules and policy changes to watch</li>
-      <li>Typical credit periods and cash pressures in your industry — and where cash usually gets stuck</li>
     </ul>
-    <div class="stamp">Every figure is sourced. Your details are never sold or shared.</div>
+    <div class="stamp">Figures carry their source, and any estimate is marked as one. We never sell your details.</div>
   </div>
 
   <div class="card" id="request">
@@ -123,19 +158,13 @@
       <h2>Request your industry snapshot</h2>
       <p class="sub">Takes 2 minutes. Report by email, usually within an hour.</p>
 
-      <div class="grid2">
-        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
-        <div><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization"></div>
-      </div>
-      <div class="grid2">
-        <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-        <div><label for="whatsapp">WhatsApp <span class="opt">(optional)</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
-      </div>
-
+      <div id="step1">
+      <p class="stepno">Step 1 of 2 · Your business</p>
       <label for="industry">Your industry</label>
       <input id="industry" name="industry" list="industries" required placeholder="e.g. Steel trading, FMCG distribution">
       <datalist id="industries">
-        <option>Steel & metal trading</option><option>FMCG distribution</option><option>Pharmaceutical distribution</option>
+        <option>FMCG distribution</option><option>Retail store or chain</option><option>Medical shop / pharmacy</option>
+        <option>Clinic or diagnostic centre</option><option>Steel & metal trading</option><option>Pharmaceutical distribution</option>
         <option>Auto components</option><option>Electrical & electronics trading</option><option>Textiles & garments</option>
         <option>Building materials</option><option>Chemicals & plastics</option><option>Food processing</option>
         <option>Mobile & consumer electronics retail</option><option>Packaging</option><option>Engineering & fabrication</option>
@@ -170,12 +199,28 @@
       <label for="headache">Your biggest cash headache right now <span class="opt">(optional)</span></label>
       <textarea id="headache" name="headache" style="min-height:70px" placeholder="e.g. customers pay in 90+ days, too much stock, bank limit always full"></textarea>
 
-      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="button" id="nextBtn">Next: where to send it</button>
+      </div>
+
+      <div id="step2" hidden>
+      <p class="stepno">Step 2 of 2 · Where to send it</p>
+      <div class="grid2">
+        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="whatsapp">WhatsApp <span class="opt">(optional)</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label for="om_extra">Leave this empty</label><input id="om_extra" name="om_extra" tabindex="-1" autocomplete="off"></div>
 
       <label class="consent"><input type="checkbox" id="consent" required>
         <span>I agree that One Moment Consultancy may use these details to prepare my report and contact me about it, as described in the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label>
 
       <button type="submit" id="submitBtn">Send me my free snapshot</button>
+      <button type="button" class="back" id="backBtn">Back to your business details</button>
+      </div>
       <div class="err" id="err" role="alert"></div>
     </form>
     <div class="done" id="done" hidden>
@@ -183,6 +228,11 @@
       <div class="ref" id="refId">REQ-…</div>
       <p>Thank you. We have started researching your industry. Your snapshot will usually reach your inbox within an hour — check spam if you don't see it.</p>
       <p id="waLine" hidden>Questions in the meantime? <a id="waLink" href="#">Message us on WhatsApp</a>.</p>
+
+      <div class="next">
+        <p><b>Want your own numbers, not the industry's?</b> In a free 45-minute online cash scan we show how much of your cash is stuck, and with whom. NDA signed first.</p>
+        <a class="btn" id="scanLink" href="book.html?src=thank-you">Book my free cash scan</a>
+      </div>
 
       <form id="moreForm" class="more" novalidate>
         <h2>Sharpen your report <span class="opt">(optional · 30 seconds)</span></h2>
@@ -208,7 +258,7 @@
 
 <section class="band"><div class="wrap">
   <h3 class="sec">What is inside your snapshot</h3>
-  <p class="secsub">Around 4 pages, researched from government data, listed-company filings, rating-agency notes and industry bodies — every figure carries its source.</p>
+  <p class="secsub">Around 4 pages, researched from government data, listed-company filings, rating-agency notes and industry bodies. Figures carry their source, and any estimate is marked Indicative with the reason.</p>
   <div class="ledger">
     <div><span class="n">01</span><b>Industry at a glance</b><p>Size, growth and where the money is made in your value chain.</p></div>
     <div><span class="n">02</span><b>Demand drivers</b><p>The tailwinds and headwinds that will shape the next two to three years.</p></div>
@@ -221,12 +271,37 @@
 
 <section class="band"><div class="wrap">
   <h3 class="sec">How it works</h3>
-  <p class="secsub">No calls, no obligation.</p>
+  <p class="secsub">The snapshot needs no call and carries no obligation.</p>
   <div class="steps">
     <div><b>Tell us what you sell</b><p>Your industry and products — two minutes on this page.</p></div>
     <div><b>We research it</b><p>Public data, filings and industry sources, checked and written up in plain English.</p></div>
     <div><b>Read it on your phone</b><p>Your snapshot arrives by email, usually within an hour.</p></div>
   </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h3 class="sec">What we do after the snapshot</h3>
+  <p class="secsub">We automate the finance work that keeps cash stuck and takes up your week, using the accounting data you already have. We work alongside your chartered accountant, not in place of them.</p>
+  <ul class="services">
+    <li><b>Collections autopilot</b><span>Automatic statements, WhatsApp and email reminders, and credit-hold alerts, so customers pay sooner.</span></li>
+    <li><b>Daily cash and MIS dashboard</b><span>One phone screen every morning: cash, bank limit used, who owes you and what is stuck.</span></li>
+    <li><b>13-week cash forecast</b><span>See a shortfall weeks before it happens, not on the day.</span></li>
+    <li><b>Bank reconciliation</b><span>Every UPI, cheque and cash deposit matched to the right invoice and party, daily.</span></li>
+    <li><b>Lender and board MIS pack</b><span>Monthly numbers for your bank and investors, ready for limit renewals.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap scan">
+  <div>
+    <h3 class="sec">Prefer to start with your own numbers?</h3>
+    <p class="secsub" style="margin-bottom:14px">Book a free 45-minute online cash scan. Read-only, NDA signed first. We show you in rupees:</p>
+    <ol>
+      <li>how much cash is stuck with customers, and which ten accounts hold most of it;</li>
+      <li>how many days of stock you carry against your industry;</li>
+      <li>the two or three changes that would release cash fastest.</li>
+    </ol>
+  </div>
+  <div class="go"><a class="btn" href="book.html?src=site-home">Book my free cash scan</a></div>
 </div></section>
 
 <section class="band"><div class="wrap about">
@@ -241,14 +316,16 @@
 
 <footer><div class="wrap">
   <span>© <span id="yr"></span> One Moment Consultancy · Pune, India</span>
-  <span><a href="privacy.html">Privacy notice</a></span>
+  <span><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="book.html?src=site-footer">Free cash scan</a> · <a href="privacy.html">Privacy notice</a></span>
 </div></footer>
 
 <script>
 /* ===== CONFIG: paste your Apps Script web-app URL and WhatsApp number here ===== */
 const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwTLJ8bpCqyzM_oRsRyA5SD6GIqhNuS0dJhPwM7ZNXuBxpSI0vB73Y8WZdiC87VywA7wA/exec",
-  WHATSAPP: "91XXXXXXXXXX"
+  WHATSAPP: "91XXXXXXXXXX",
+  EMAIL: "ishan.git12@gmail.com",
+  SEND_SOURCE: false   // set to true once the Apps Script backend saves the "source" field
 };
 /* ============================================================================== */
 
@@ -260,23 +337,54 @@ const form = document.getElementById('snapForm');
 const err = document.getElementById('err');
 const btn = document.getElementById('submitBtn');
 
+/* Which post, ad or QR code brought this visitor: read from ?utm_source=…&utm_medium=…&utm_campaign=… */
+const source = (() => {
+  const q = new URLSearchParams(location.search);
+  const clean = (k) => (q.get(k) || '').replace(/[^\w .-]/g, '').slice(0, 60);
+  let v = ['utm_source', 'utm_medium', 'utm_campaign'].map(clean).join(' / ');
+  if (v === ' /  / ') v = '';
+  try { if (v) sessionStorage.setItem('om_source', v); else v = sessionStorage.getItem('om_source') || ''; } catch (e) {}
+  return v || 'direct';
+})();
+
+const step1 = document.getElementById('step1'), step2 = document.getElementById('step2');
+const LABELS = { industry: 'your industry', products: 'products or services', customers: 'main customers', turnover: 'turnover',
+                 name: 'your name', company: 'business name', email: 'email' };
+function check(ids){
+  const missing = ids.filter((id) => !val(id));
+  ids.forEach((id) => document.getElementById(id).setAttribute('aria-invalid', String(missing.includes(id))));
+  if (!missing.length) return true;
+  err.textContent = 'Please fill in: ' + missing.map((id) => LABELS[id]).join(', ') + '.';
+  document.getElementById(missing[0]).focus();
+  return false;
+}
+function bad(id, msg){ const f = document.getElementById(id); f.setAttribute('aria-invalid', 'true'); err.textContent = msg; f.focus(); }
+function showStep(n){
+  step1.hidden = n !== 1; step2.hidden = n !== 2; err.textContent = '';
+  document.getElementById('request').scrollIntoView({ block: 'start' });
+  document.getElementById(n === 1 ? 'industry' : 'name').focus({ preventScroll: true });
+}
+function goNext(){ err.textContent = ''; if (check(['industry', 'products', 'customers', 'turnover'])) showStep(2); }
+document.getElementById('nextBtn').addEventListener('click', goNext);
+document.getElementById('backBtn').addEventListener('click', () => showStep(1));
+
 function val(id){ return (document.getElementById(id).value || '').trim(); }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!step1.hidden) { goNext(); return; }   // Enter pressed on step 1
   err.textContent = '';
   const data = {
     name: val('name'), company: val('company'), email: val('email'), whatsapp: val('whatsapp'),
     industry: val('industry'), products: val('products'), customers: val('customers'),
     turnover: val('turnover'), city: val('city'), software: val('software'), headache: val('headache'),
-    website: val('website'), consent: document.getElementById('consent').checked
+    website: val('om_extra'), consent: document.getElementById('consent').checked
   };
-  const missing = [['name','your name'],['company','business name'],['email','email'],['industry','industry'],
-                   ['products','products'],['customers','main customers'],['turnover','turnover']]
-                  .filter(([k]) => !data[k]).map(([,l]) => l);
-  if (missing.length) { err.textContent = 'Please fill in: ' + missing.join(', ') + '.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { err.textContent = 'Please enter a valid email address.'; return; }
-  if (data.whatsapp && data.whatsapp.replace(/\D/g,'').length < 10) { err.textContent = 'Please check the WhatsApp number.'; return; }
+  if (CONFIG.SEND_SOURCE) data.source = source;
+  if (!check(['name', 'company', 'email'])) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { bad('email', 'Please enter a valid email address.'); return; }
+  if (data.whatsapp && data.whatsapp.replace(/\D/g,'').length < 10) { bad('whatsapp', 'Please check the WhatsApp number.'); return; }
+  document.getElementById('whatsapp').removeAttribute('aria-invalid');
   if (!data.consent) { err.textContent = 'Please tick the consent box so we can send your report.'; return; }
 
   btn.disabled = true; btn.textContent = 'Sending…';
@@ -297,12 +405,14 @@ form.addEventListener('submit', async (e) => {
         encodeURIComponent('Hi, I just requested an industry snapshot (' + id + ').');
       document.getElementById('waLine').hidden = false;
     }
+    if (window.__req.token) document.getElementById('scanLink').href = 'book.html?id=' + encodeURIComponent(id) +
+      '&k=' + encodeURIComponent(window.__req.token) + '&src=thank-you';
     form.hidden = true;
     document.getElementById('done').hidden = false;
     document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (ex) {
     err.textContent = (ex && ex.message && ex.message !== 'Failed to fetch')
-      ? ex.message : 'We could not send your request. Please try again in a minute.';
+      ? ex.message : 'We could not send your request. Please try again in a minute, or email us at ' + CONFIG.EMAIL + '.';
   } finally {
     btn.disabled = false; btn.textContent = 'Send me my free snapshot';
   }
