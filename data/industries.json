@@ -24,5 +24,5 @@
   "desc":"Bring regular patients back for refills, cut expired stock and keep supplier dues under control. For medical shops and pharmacies in India.",
   "lede":"A medical shop earns from repeat patients and loses on expired stock. We help you with both, using the bills you already make.",
   "problems":[["Regular patients buy their next month’s medicines somewhere else","medicine-refill-reminders"],["Medicines expire on the shelf","stock-health-and-reorder-planning"],["GST credit is missing because a supplier did not file","gst-credit-matching"],["Purchase bills are typed in by hand","ai-bill-and-bank-entry-automation"]],
-  "note":"Refill reminders go only to patients who have agreed to receive them."}
+  "note":"Refill reminders go by SMS or your counter team’s calls, only to patients who have agreed, and never name a medicine."}
 ]

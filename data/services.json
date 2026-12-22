@@ -17,7 +17,7 @@
      "Your bank limit is maxed out even in a good month."
     ],
     "solutions": [
-     "Automatic WhatsApp and email reminders before and after due dates",
+     "WhatsApp and email reminders in your business name, before and after due dates",
      "Monthly account statements sent to every customer",
      "Credit-hold alerts before goods go to an overdue customer",
      "Salesman-wise outstanding lists every week"
@@ -25,7 +25,7 @@
     "kind": "monthly",
     "oneTime": 45000,
     "monthly": 25000,
-    "covers": "Reminders, statements, hold alerts and salesman lists for up to 300 credit customers. Your team still makes the calls."
+    "covers": "Reminders, statements, hold alerts and salesman lists for up to 300 credit customers who agree to receive messages. Your team still makes the calls and settles disputes."
    },
    {
     "id": "13-week-cash-flow-forecast",
@@ -161,7 +161,7 @@
     ],
     "solutions": [
      "A student-wise dues dashboard",
-     "Polite automatic reminders",
+     "Polite automatic reminders to parents who agree to receive them",
      "Defaulter trends by batch and branch"
     ],
     "kind": "monthly",
@@ -208,7 +208,7 @@
     "kind": "addon",
     "oneTime": 25000,
     "monthly": 12500,
-    "covers": "Ranked old dues and up to 5 case files a month. Your lawyer’s fees are separate."
+    "covers": "Ranked old dues and up to 5 case files a month. We do not contact debtors, and your lawyer’s fees are separate."
    },
    {
     "id": "price-protection-claims-tracker",
@@ -343,13 +343,13 @@
     ],
     "solutions": [
      "Refill dates worked out from quantity bought and daily dose",
-     "WhatsApp reminders to patients who have agreed to them",
-     "A daily list of patients due for a refill"
+     "SMS reminders to patients who have agreed to them, without naming a medicine or illness",
+     "A daily call list of patients due for a refill, for your counter staff"
     ],
     "kind": "addon",
     "oneTime": 45000,
     "monthly": 7500,
-    "covers": "Up to 1,000 regular patients, with their consent.",
+    "covers": "Up to 1,000 regular patients who have agreed. WhatsApp restricts messages about medicines, so reminders go by SMS or your counter team’s calls.",
     "onRequest": true
    }
   ]
@@ -770,7 +770,7 @@
     "solutions": [
      "A project-wise dashboard of collections and dues",
      "Construction spend against expected collections",
-     "Automatic reminders to buyers for due instalments"
+     "Automatic reminders for due instalments, to buyers who agree to receive them"
     ],
     "kind": "monthly",
     "oneTime": 65000,
@@ -840,7 +840,7 @@
      "Good accounts staff are hard to find and harder to keep."
     ],
     "solutions": [
-     "AI reads PDF and WhatsApp bills straight into Tally",
+     "AI reads PDF and photo bills and prepares the Tally entries for approval",
      "Automatic bank reconciliation",
      "A short exception list for your team to review"
     ],
@@ -861,7 +861,7 @@
     ],
     "solutions": [
      "Ask questions in plain words on WhatsApp",
-     "Answers drawn from your live Tally data",
+     "Answers drawn from the latest Tally data, with its date",
      "Access controls for partners and managers"
     ],
     "kind": "addon",
