@@ -18,7 +18,7 @@ function picks() {
   if (a.problem === 'cash') return a.industry === 'mfg' ? ['working-capital-audit', 'collections-automation'] : ['collections-automation', '13-week-cash-flow-forecast'];
   if (a.problem === 'profit') return a.industry === 'mfg' ? ['true-profitability-analysis', 'purchase-and-supplier-analysis'] : a.industry === 'retail' ? ['stock-health-and-reorder-planning', 'true-profitability-analysis'] : ['true-profitability-analysis', 'salesman-scorecards-and-incentives'];
   if (a.problem === 'numbers') return ['daily-owner-dashboard', 'monthly-management-pack'];
-  if (a.problem === 'automate') return ['ai-bill-and-bank-entry-automation', 'month-end-close-in-5-days'];
+  if (a.problem === 'automate') return ['month-end-close-in-5-days', 'gst-credit-matching'];
   return ['financial-model-and-business-plan', 'business-valuation-non-statutory'];
 }
 function draw() {
@@ -35,7 +35,7 @@ function draw() {
       '<p>Also worth a look: <a href="services.html#' + y.id + '">' + y.name + '</a></p>' +
       (plan ? '<div class="next"><p><b>The plan for your size: <a href="plans.html#' + plan.id + '">' + plan.name + '</a></b></p><p>' + plan.gets.join('; ') + '.</p><p>' + plan.fee + ', excluding GST.' + (covers(plan, x.id) ? ' It already includes ' + x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) + '.' : '') + '</p></div>' : '') +
       (size === 6 ? '<p class="next">At your size, a <a href="services.html#working-capital-audit">working-capital audit</a> is usually a better first step than a monthly plan. If you sign a plan within 30 days, we take the audit fee off it.</p>' : '') +
-      (size === 3 ? '<p class="next">We take on monthly clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The snapshot and calculator are free for you to use.</p>' : '') +
+      (size === 3 ? '<p class="next">We take on clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The snapshot and calculator are free for you to use.</p>' : '') +
       (a.software !== 'Tally' ? '<p class="next">We work best on Tally today. For other software, we check during the free scan whether your data can be exported cleanly.</p>' : '') +
       '<div class="acts"><a class="btn" id="qSnap">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
     document.getElementById('qSnap').href = snapshotLink({ turnover: size < 5 ? 'Below ₹5 Cr' : size < 25 ? '₹5–25 Cr' : size <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr', software: a.software, about: worry + '. Interested in: ' + x.name + '.' });
