@@ -10,7 +10,7 @@
   "title":"Finance automation for retail stores and chains",
   "desc":"See sales, cash, stock and margin for every store, every morning. Finance automation for retail stores and chains in India.",
   "lede":"Hundreds of bills a day across cash, UPI and cards, and stock in every corner. We turn that into a few numbers you can act on each morning.",
-  "problems":[["You learn how the month went only after it is over","daily-owner-dashboard"],["Cash is locked in stock that customers do not want","stock-health-and-reorder-planning"],["One store is losing money and the total hides it","branch-and-location-profitability"],["Bills and bank entries take your staff all day","ai-bill-and-bank-entry-automation"]]},
+  "problems":[["You learn how the month went only after it is over","daily-owner-dashboard"],["Cash is locked in stock that customers do not want","stock-health-and-reorder-planning"],["One store is losing money and the total hides it","branch-and-location-profitability"],["The books close weeks after the month ends","month-end-close-in-5-days"]]},
  {"id":"clinics","label":"Clinics","industry":"Clinic or diagnostic centre","bench":null,
   "h1":"You look after patients. Who looks after the <em>numbers</em>?",
   "title":"Finance dashboard for clinic owners",
@@ -19,10 +19,10 @@
   "problems":[["You do not know what each clinic earned until the CA calls","daily-owner-dashboard"],["One location quietly runs at a loss","branch-and-location-profitability"],["Small expenses and petty cash are hard to track","expense-and-petty-cash-control"],["Tests or procedures are done but never billed","clinic-and-hospital-billing-leakage"]],
   "note":"The dashboard needs only billing and accounts data, not medical records."},
  {"id":"medical-shops","label":"Medical shops","industry":"Medical shop / pharmacy","bench":null,
-  "h1":"Your regular patients should buy from <em>you</em> every month.",
+  "h1":"Know what you earn, what you owe and what sits on the <em>shelf</em>.",
   "title":"Finance automation for medical shops and pharmacies",
-  "desc":"Bring regular patients back for refills, cut expired stock and keep supplier dues under control. For medical shops and pharmacies in India.",
-  "lede":"A medical shop earns from repeat patients and loses on expired stock. We help you with both, using the bills you already make.",
-  "problems":[["Regular patients buy their next month’s medicines somewhere else","medicine-refill-reminders"],["Medicines expire on the shelf","stock-health-and-reorder-planning"],["GST credit is missing because a supplier did not file","gst-credit-matching"],["Purchase bills are typed in by hand","ai-bill-and-bank-entry-automation"]],
-  "note":"Refill reminders go by SMS or your counter team’s calls, only to patients who have agreed, and never name a medicine."}
+  "desc":"Claim every rupee of GST credit, free cash from slow stock and catch wrong purchase prices. For medical shops and pharmacies in India.",
+  "lede":"Thousands of items, thin margins and dozens of suppliers. We turn the bills you already make into a short list of what to fix each week.",
+  "problems":[["GST credit is missing because a supplier did not file","gst-credit-matching"],["Slow medicines sit on the shelf until they expire","stock-health-and-reorder-planning"],["You pay different prices for the same medicine and nobody notices","purchase-and-supplier-analysis"],["Regular patients buy their next month’s medicines somewhere else","medicine-refill-reminders"]],
+  "note":"Refill reminders will go by SMS or your counter team’s calls, only to patients who have agreed, and never name a medicine."}
 ]

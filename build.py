@@ -23,7 +23,7 @@ js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 
 PAGES = {  # file: (title, description)
     "index": ("One Moment Consultancy: finance automation for owner-run businesses", "Get paid faster, know your real profit and see your numbers every morning. Finance automation on top of your Tally data, for distributors, dealers and manufacturers in India."),
-    "snapshot": ("Find where your cash is stuck: free industry snapshot", "Free industry snapshot for Indian businesses, usually within an hour. See the cash problems typical in your industry and what they cost in rupees."),
+    "snapshot": ("Find where your cash is stuck: free industry snapshot", "Free industry snapshot for Indian businesses, usually within two hours. See the cash problems typical in your industry and what they cost in rupees."),
     "services": ("Services and prices", "Finance automation, cash control, profit control and dashboards for businesses with ₹5 Cr or more in turnover. See what each service fixes and what it costs."),
     "plans": ("Plans and prices", "Four monthly plans by turnover, from ₹25,000 a month plus a one-time set-up fee. Fees exclude GST."),
     "calculator": ("Cash Leak Calculator", "Work out how much cash is stuck with your customers and what it costs you in interest. Three numbers, 30 seconds, free."),
@@ -116,16 +116,17 @@ def shell(name, body):
 
 
 HOW = {"monthly": "Monthly service", "project": "One-time project", "addon": "Add-on to a plan", "planproject": "Small project for plan clients"}
+SOON = " We are still building this one, so we take no payment for it yet."
 
 
 def service_row(s, g):
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     plan = plan_with(s["id"])
     inplan = f"""<p>Already included in the <a href="plans.html#{plan['id']}">{esc(plan['name'])} plan</a>{'' if plan is PLANS[-1] else ' and every plan above it'}.</p>""" if plan else ""
-    return f"""<details class="svc" id="{s['id']}"><summary><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><i>{fee(s)}<small>{HOW[s['kind']]}</small></i></summary>
+    return f"""<details class="svc" id="{s['id']}"><summary><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><i>{fee(s)}<small>{'Coming soon · planned fee' if s.get('soon') else HOW[s['kind']]}</small></i></summary>
 <div class="in"><div><h4>Does this sound familiar?</h4><ul>{li(s['pains'])}</ul></div><div><h4>How we can solve it</h4><ul>{li(s['solutions'])}</ul></div>
-<div class="cov"><h4>What the fee covers</h4><p>{esc(s['covers'])}</p>{inplan}</div>
-<div class="acts"><a class="btn" href="snapshot.html#about={quote('Interested in: ' + s['name'] + '.')}">Start with a free snapshot</a><a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
+<div class="cov"><h4>What the fee {'will cover' if s.get('soon') else 'covers'}</h4><p>{esc(s['covers'])}{SOON if s.get('soon') else ''}</p>{inplan}</div>
+<div class="acts"><a class="btn" href="snapshot.html#about={quote(('Tell me when this opens: ' if s.get('soon') else 'Interested in: ') + s['name'] + '.')}">Start with a free snapshot</a><a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
 
 
 def services_page():
@@ -165,13 +166,13 @@ def plan_cards():
 
 
 def addon_rows():
-    top = [s for g in GROUPS for s in g["services"] if s["kind"] == "addon" and not s.get("onRequest")]
+    top = [s for g in GROUPS for s in g["services"] if s["kind"] == "addon" and not s.get("onRequest") and not s.get("soon")]
     row = lambda s: f"""<tr><td><a href="services.html#{s['id']}">{esc(s['name'])}</a>{f'<small>Included from {plan_with(s["id"])["name"]} up</small>' if plan_with(s['id']) else ''}</td><td>{rs(s['monthly'])}</td><td>{rs(s['oneTime'])}</td></tr>"""
     return "".join(row(s) for s in top)
 
 
 def industry_page(i):
-    probs = "".join(f"""<li><b>{esc(p)}</b><span>{esc(ALL[sid]['desc'])} <a href="services.html#{sid}">{esc(ALL[sid]['name'])}</a></span></li>""" for p, sid in i["problems"])
+    probs = "".join(f"""<li><b>{esc(p)}</b><span>{esc(ALL[sid]['desc'])} <a href="services.html#{sid}">{esc(ALL[sid]['name'])}</a>{' (coming soon)' if ALL[sid].get('soon') else ' (on request)' if ALL[sid].get('onRequest') else ''}</span></li>""" for p, sid in i["problems"])
     b = next((x for x in BENCH if x["name"] == i["bench"]), None)
     bench = f"""<section class="band"><div class="wrap two"><div><h3 class="sec">How do you compare?</h3><p>Large listed distributors collect from customers in about <b>{b['debtor']} days</b> and hold about <b>{b['inventory']} days</b> of stock. They are bigger than most owner-run firms, so treat this as a yardstick, not a target.</p><p class="hint">Average of {esc(b['cos'])}. Latest annual figures, Screener.in, December 2026.</p></div>
 <div><h3 class="sec">See your own gap</h3><p>Enter your turnover and collection days to see the cash you could free.</p><a class="btn" href="calculator.html">Open the calculator</a></div></div></section>""" if b else ""
@@ -180,8 +181,8 @@ def industry_page(i):
     return f"""<main>
 <section class="hero solo"><div class="wrap"><div class="eyebrow">{esc(i['label'])}</div><h1>{i['h1']}</h1><p class="lede">{esc(i['lede'])}</p>
 <div class="acts"><a class="btn" href="{snap}">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=for-{i['id']}">Book a free cash scan</a></div>
-<div class="stamp">The snapshot is free and usually arrives within an hour. We work on the accounting data you already have.</div></div></section>
-<section class="band"><div class="wrap"><h3 class="sec">Does this sound familiar?</h3><p class="secsub">Four problems we can take off your plate.</p><ul class="services">{probs}</ul>{note}</div></section>
+<div class="stamp">The snapshot is free and usually arrives within two hours. We work on the accounting data you already have.</div></div></section>
+<section class="band"><div class="wrap"><h3 class="sec">Does this sound familiar?</h3><p class="secsub">Four problems we work on.</p><ul class="services">{probs}</ul>{note}</div></section>
 {bench}
 <section class="band"><div class="wrap"><h3 class="sec">What it costs</h3><p class="secsub">Monthly plans start at {rs(PLANS[0]['monthly'])} a month plus {rs(PLANS[0]['oneTime'])} one-time, excluding GST. That usually makes sense from about ₹7 Cr turnover. If you are smaller, the snapshot and calculator are free to use.</p>
 <div class="acts"><a class="btn" href="plans.html">See the plans</a><a class="btn alt" href="calculator.html">Calculate what is stuck</a></div></div></section>

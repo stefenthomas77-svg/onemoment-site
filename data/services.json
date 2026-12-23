@@ -18,7 +18,7 @@
     ],
     "solutions": [
      "WhatsApp and email reminders in your business name, before and after due dates",
-     "Monthly account statements sent to every customer",
+     "Monthly account statements sent to every customer who agrees to receive them",
      "Credit-hold alerts before goods go to an overdue customer",
      "Salesman-wise outstanding lists every week"
     ],
@@ -81,7 +81,7 @@
     "solutions": [
      "A score for every customer based on how they actually pay",
      "Automatic credit limits with review dates",
-     "Alerts the moment a customer crosses the limit"
+     "An alert the next morning when a customer crosses the limit"
     ],
     "kind": "project",
     "oneTime": 70000,
@@ -303,7 +303,7 @@
     ],
     "solutions": [
      "A list of your micro and small suppliers",
-     "Alerts before each due date",
+     "Alerts before each due date: 15 days without a written agreement, up to 45 days with one. Your CA confirms the dates",
      "A weekly payment list in order of urgency"
     ],
     "kind": "addon",
@@ -350,7 +350,8 @@
     "oneTime": 45000,
     "monthly": 7500,
     "covers": "Up to 1,000 regular patients who have agreed. WhatsApp restricts messages about medicines, so reminders go by SMS or your counter team’s calls.",
-    "onRequest": true
+    "onRequest": true,
+    "soon": true
    }
   ]
  },
@@ -394,7 +395,7 @@
     "solutions": [
      "Stock ageing and a dead-stock clearance plan",
      "Reorder levels for every item",
-     "Expiry and slow-moving alerts"
+     "Slow-moving stock alerts every week"
     ],
     "kind": "monthly",
     "oneTime": 40000,
@@ -826,7 +827,7 @@
   "id": "automate",
   "title": "Finance Automation",
   "hook": "Is your accounts team buried in data entry?",
-  "desc": "Hand repetitive accounts work to AI so your team does the work that matters.",
+  "desc": "Hand repetitive accounts work to software so your team does the work that matters.",
   "example": "Example: three accounts staff earning ₹25,000 a month who spend half their day typing bills cost you about ₹4.5 lakh a year, before you count the errors.",
   "services": [
    {
@@ -847,7 +848,8 @@
     "kind": "addon",
     "oneTime": 55000,
     "monthly": 22500,
-    "covers": "Up to 1,500 bills and 3 bank accounts a month. Your accountant clears exceptions and approves entries."
+    "covers": "Up to 1,500 bills and 3 bank accounts a month. Your accountant clears exceptions and approves entries.",
+    "soon": true
    },
    {
     "id": "ask-your-numbers-whatsapp-assistant",
@@ -867,7 +869,8 @@
     "kind": "addon",
     "oneTime": 30000,
     "monthly": 10000,
-    "covers": "Up to 5 users and 1,000 questions a month."
+    "covers": "Up to 5 users and 1,000 questions a month.",
+    "soon": true
    },
    {
     "id": "month-end-close-in-5-days",
@@ -882,7 +885,7 @@
     "solutions": [
      "A close checklist with owners and deadlines",
      "Automated reconciliations",
-     "Numbers ready within 5 working days"
+     "Numbers ready within 5 working days, once the first two or three closes have settled"
     ],
     "kind": "monthly",
     "oneTime": 45000,
@@ -892,7 +895,7 @@
    {
     "id": "expense-and-petty-cash-control",
     "name": "Expense and petty-cash control",
-    "desc": "AI checks receipts and flags small leaks before they add up.",
+    "desc": "Check every claim against your limits and catch small leaks before they add up.",
     "pains": [
      "Petty cash disappears and nobody can explain where it went.",
      "Expense claims come without proper bills.",
@@ -900,7 +903,7 @@
      "Approvals happen on WhatsApp and get lost."
     ],
     "solutions": [
-     "AI checks on receipts and duplicate claims",
+     "Checks for missing receipts and duplicate claims",
      "Spending limits and an approval flow",
      "A monthly expense-leakage report"
     ],
