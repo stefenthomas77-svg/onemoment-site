@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stefenthomas77-svg.github.io/onemoment-site/sitemap.xml

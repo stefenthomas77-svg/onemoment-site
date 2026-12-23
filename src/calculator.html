@@ -1,0 +1,90 @@
+<main class="page"><div class="wrap">
+  <h1>How much cash is stuck in your business?</h1>
+  <p class="lede">Three numbers, 30 seconds. Nothing you type here leaves your browser unless you choose to send it.</p>
+  <div class="calc" style="margin-top:28px">
+    <form class="card" id="calc" onsubmit="return false">
+      <div class="tabs"><button type="button" id="tQuick" aria-pressed="true">Quick check</button><button type="button" id="tFull" aria-pressed="false">Full picture</button></div>
+      <label for="ind">Your industry <span class="opt">(optional, to compare)</span></label>
+      <select id="ind"><option value="">Choose your industry…</option></select>
+      <div class="grid2">
+        <div><label for="turnover">Annual turnover (₹ Cr)</label><input id="turnover" inputmode="decimal" value="30"></div>
+        <div><label for="dd">Days customers take to pay</label><input id="dd" inputmode="numeric" value="90"></div>
+      </div>
+      <label for="rate">Interest on your borrowing (% a year)</label><input id="rate" inputmode="decimal" value="10">
+      <div id="full" hidden>
+        <div class="grid2">
+          <div><label for="gm">Gross margin (%)</label><input id="gm" inputmode="decimal" value="15"></div>
+          <div><label for="sd">Days stock sits</label><input id="sd" inputmode="numeric" value="60"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="cd">Days you take to pay suppliers</label><input id="cd" inputmode="numeric" value="45"></div>
+          <div><label for="staff">People in accounts</label><input id="staff" inputmode="numeric" value="3"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="sal">Average monthly salary (₹)</label><input id="sal" inputmode="numeric" value="25000"></div>
+          <div><label for="manual">Time on manual entry (%)</label><input id="manual" inputmode="numeric" value="50"></div>
+        </div>
+        <label for="cutS" class="rng">Stock moves faster by <output id="oS"></output></label><input type="range" id="cutS" min="0" max="45" value="10">
+        <label for="mUp" class="rng">Profit margin improves by <output id="oM"></output></label><input type="range" id="mUp" min="0" max="3" step="0.25" value="0.5">
+      </div>
+      <label for="cutD" class="rng">Customers pay faster by <output id="oD"></output></label><input type="range" id="cutD" min="0" max="45" value="10">
+    </form>
+    <div>
+      <div class="sum" aria-live="polite">
+        <dl id="out" style="margin:0"></dl>
+        <div id="bench"></div>
+        <p id="planLine" class="planline"></p>
+        <div class="acts"><a class="btn" id="toSnap" href="snapshot.html">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=calculator">Check it on my real numbers</a></div>
+        <p style="margin-top:14px"><a id="share" href="#" target="_blank" rel="noopener">Share this result on WhatsApp</a></p>
+      </div>
+      <p class="hint">An estimate from the numbers you entered, not a promise of results. Released cash comes back once; interest is saved each year only if the cash repays borrowing. The free cash scan replaces these estimates with your own data.</p>
+    </div>
+  </div>
+</div></main>
+<script>
+const BENCH = /*BENCH*/;
+const PLANS = /*PLANS*/;
+const $ = (id) => document.getElementById(id);
+let full = false;
+BENCH.forEach((b) => $('ind').add(new Option(b.name, b.name)));
+const num = (id, max) => { const v = parseFloat($(id).value.replace(/,/g, '')); return Math.min(isFinite(v) && v >= 0 ? v : 0, max || Infinity); };
+function row(dt, dd, note, g) { return '<dt>' + dt + '</dt><dd' + (g ? ' class="g"' : '') + '>' + dd + (note ? '<p style="font:400 14px var(--sans);margin-top:5px">' + note + '</p>' : '') + '</dd>'; }
+function calc() {
+  const T = num('turnover') * 1e7, dd = num('dd'), r = num('rate') / 100, cutD = Math.min(num('cutD'), dd);
+  const debtors = T * dd / 365, relD = T * cutD / 365;
+  $('oD').textContent = cutD + ' days (' + dd + ' to ' + (dd - cutD) + ')';
+  let h;
+  if (!full) {
+    h = row('Cash sitting with your customers now', inr(debtors), 'Each day faster frees ' + inr(T / 365) + '.') +
+        row('Cash back in your bank, once', inr(relD), 'If customers pay ' + cutD + ' days faster.', true) +
+        row('Interest you stop paying, every year', inr(relD * r));
+  } else {
+    const cogs = T * (1 - num('gm', 95) / 100), sd = num('sd'), cd = num('cd'), cutS = Math.min(num('cutS'), sd);
+    const stock = cogs * sd / 365, wc = Math.max(debtors + stock - cogs * cd / 365, 0);
+    const released = Math.min(relD + cogs * cutS / 365, wc), interest = released * r;
+    const AUTO = 0.6, team = num('staff') * num('sal') * 12 * num('manual', 100) / 100 * AUTO, margin = T * num('mUp') / 100;
+    $('oS').textContent = cutS + ' days (' + sd + ' to ' + (sd - cutS) + ')'; $('oM').textContent = num('mUp').toFixed(2) + ' points';
+    h = row('Cash tied up in your business now', inr(wc), inr(debtors) + ' with customers and ' + inr(stock) + ' in stock, less what you owe suppliers.') +
+        row('Cash released, once', inr(released), 'From faster payment and leaner stock.', true) +
+        row('Yearly benefit', inr(interest + team + margin), inr(interest) + ' interest, ' + inr(team) + ' team time (assuming 60% of manual entry is automated) and ' + inr(margin) + ' margin.');
+  }
+  $('out').innerHTML = h;
+  const b = BENCH.find((x) => x.name === $('ind').value);
+  $('bench').innerHTML = '';
+  if (b) {
+    const gap = dd - b.debtor, d = Math.round(Math.abs(gap));
+    const rows = [['Customers take to pay', dd, b.debtor]].concat(full ? [['Stock sits', num('sd'), b.inventory], ['You take to pay suppliers', num('cd'), b.payable]] : []);
+    $('bench').innerHTML = '<table class="cmp"><tr><th>Days</th><th>You</th><th>Listed leaders</th></tr>' + rows.map((x) => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td></tr>').join('') + '</table><p>' +
+      (gap > 0 ? 'You collect ' + d + ' days slower, which keeps about ' + inr(T * gap / 365) + ' more with customers.' : gap < 0 ? 'You collect ' + d + ' days faster than they do. Stock or margin may be the bigger opportunity.' : 'You collect at the same speed.') +
+      ' Average of ' + b.cos + '. Latest annual figures, Screener.in, December 2026. They are larger than most owner-run firms, so read this as a best-in-class yardstick.</p>';
+  }
+  const t = num('turnover'), p = planFor(PLANS, t);
+  $('planLine').innerHTML = p ? 'Plan for your size: <a href="plans.html#' + p.id + '">' + p.name + '</a>, ' + p.fee + ', excluding GST.' : '';
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent('Cash sitting with our customers: ' + inr(debtors) + '. If they paid ' + cutD + ' days faster, ' + inr(relD) + ' would come back to the bank. Work out yours: ' + location.origin + location.pathname + '?utm_source=whatsapp&utm_medium=share');
+  $('toSnap').href = snapshotLink({ turnover: t < 5 ? 'Below ₹5 Cr' : t < 25 ? '₹5–25 Cr' : t <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr',
+    about: 'Customers take about ' + dd + ' days to pay. The calculator shows ' + inr(debtors) + ' sitting with customers.' });
+}
+function mode(f) { full = f; $('full').hidden = !f; $('tQuick').setAttribute('aria-pressed', !f); $('tFull').setAttribute('aria-pressed', f); calc(); }
+$('tQuick').onclick = () => mode(false); $('tFull').onclick = () => mode(true);
+$('calc').addEventListener('input', calc); calc();
+</script>

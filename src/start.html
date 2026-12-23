@@ -1,0 +1,47 @@
+<main class="page"><div class="wrap" style="max-width:684px">
+  <h1>Not sure where to start?</h1>
+  <p class="lede">Four questions. We point you to the one place likely to pay off first.</p>
+  <div class="card" id="quiz" style="margin-top:24px" aria-live="polite"></div>
+</div></main>
+<script>
+const SERVICES = /*SERVICES*/;
+const PLANS = /*PLANS*/;
+const Q = [
+  ['problem', 'What worries you most right now?', [['cash', 'Cash is always short, even in good months'], ['profit', 'Sales are growing but profit is not'], ['numbers', 'I do not get my numbers on time'], ['automate', 'My accounts team is buried in data entry'], ['grow', 'I have a big decision coming up']]],
+  ['size', 'What is your annual turnover?', [[3, 'Below ₹5 Cr'], [6, '₹5–7 Cr'], [10, '₹7–13 Cr'], [20, '₹13–25 Cr'], [30, '₹25–40 Cr'], [60, '₹40–100 Cr'], [150, 'Above ₹100 Cr']]],
+  ['industry', 'What kind of business do you run?', [['dist', 'Distributor, dealer or trader'], ['mfg', 'Manufacturer'], ['retail', 'Retailer or online brand'], ['other', 'Services, clinic or something else']]],
+  ['software', 'Which accounting software do you use?', [['Tally', 'Tally'], ['Busy', 'Busy'], ['Zoho Books', 'Zoho Books'], ['Excel only', 'Excel only'], ['Other', 'Something else']]]
+];
+const covers = (plan, id) => PLANS.slice(0, PLANS.indexOf(plan) + 1).some((p) => p.includes.includes(id));
+let step = 0; const a = {}; const box = document.getElementById('quiz');
+function picks() {
+  if (a.problem === 'cash') return a.industry === 'mfg' ? ['working-capital-audit', 'collections-automation'] : ['collections-automation', '13-week-cash-flow-forecast'];
+  if (a.problem === 'profit') return a.industry === 'mfg' ? ['true-profitability-analysis', 'purchase-and-supplier-analysis'] : a.industry === 'retail' ? ['stock-health-and-reorder-planning', 'true-profitability-analysis'] : ['true-profitability-analysis', 'salesman-scorecards-and-incentives'];
+  if (a.problem === 'numbers') return ['daily-owner-dashboard', 'monthly-management-pack'];
+  if (a.problem === 'automate') return ['ai-bill-and-bank-entry-automation', 'month-end-close-in-5-days'];
+  return ['financial-model-and-business-plan', 'business-valuation-non-statutory'];
+}
+function draw() {
+  if (step < Q.length) {
+    const [id, q, opts] = Q[step];
+    box.innerHTML = '<p class="stepno">Question ' + (step + 1) + ' of ' + Q.length + '</p><h2 tabindex="-1">' + q + '</h2><div class="opts"></div>' + (step ? '<button type="button" class="back">Back</button>' : '');
+    opts.forEach(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { a[id] = v; step++; draw(); }; box.querySelector('.opts').append(b); });
+    if (step) box.querySelector('.back').onclick = () => { step--; draw(); };
+  } else {
+    const [x, y] = picks().map((id) => ({ id, ...SERVICES[id] }));
+    const plan = planFor(PLANS, a.size), size = a.size;
+    const worry = Q[0][2].find((o) => o[0] === a.problem)[1];
+    box.innerHTML = '<p class="stepno">Your best place to start</p><h2 tabindex="-1">' + x.name + '</h2><p>' + x.desc + '</p><p class="hint">' + x.fee + ', excluding GST' + (x.kind === 'addon' ? ', as an add-on to a monthly plan' : '') + '. <a href="services.html#' + x.id + '">See how it works</a></p>' +
+      '<p>Also worth a look: <a href="services.html#' + y.id + '">' + y.name + '</a></p>' +
+      (plan ? '<div class="next"><p><b>The plan for your size: <a href="plans.html#' + plan.id + '">' + plan.name + '</a></b></p><p>' + plan.gets.join('; ') + '.</p><p>' + plan.fee + ', excluding GST.' + (covers(plan, x.id) ? ' It already includes ' + x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) + '.' : '') + '</p></div>' : '') +
+      (size === 6 ? '<p class="next">At your size, a <a href="services.html#working-capital-audit">working-capital audit</a> is usually a better first step than a monthly plan. If you sign a plan within 30 days, we take the audit fee off it.</p>' : '') +
+      (size === 3 ? '<p class="next">We take on monthly clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The snapshot and calculator are free for you to use.</p>' : '') +
+      (a.software !== 'Tally' ? '<p class="next">We work best on Tally today. For other software, we check during the free scan whether your data can be exported cleanly.</p>' : '') +
+      '<div class="acts"><a class="btn" id="qSnap">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
+    document.getElementById('qSnap').href = snapshotLink({ turnover: size < 5 ? 'Below ₹5 Cr' : size < 25 ? '₹5–25 Cr' : size <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr', software: a.software, about: worry + '. Interested in: ' + x.name + '.' });
+    box.querySelector('.back').onclick = () => { step = 0; draw(); };
+  }
+  if (step) box.querySelector('h2').focus({ preventScroll: true });
+}
+draw();
+</script>
