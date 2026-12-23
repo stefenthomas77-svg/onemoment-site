@@ -14,7 +14,8 @@
   </div>
 
   <div class="card" id="request">
-    <div class="demo" id="demoNote">We open for requests very shortly — please check back in a day.</div>
+    <div class="demo" id="demoNote" hidden></div>
+    <noscript><p class="err">This form needs JavaScript. You can email your industry and products to <a href="mailto:ishan.git12@gmail.com">ishan.git12@gmail.com</a> instead.</p></noscript>
     <form id="snapForm" novalidate>
       <h2>Request your industry snapshot</h2>
       <p class="sub">Takes 2 minutes. Report by email, usually within an hour.</p>
@@ -83,6 +84,7 @@
       <button type="button" class="back" id="backBtn">Back to your business details</button>
       </div>
       <div class="err" id="err" role="alert"></div>
+      <div class="acts rescue" id="rescue" hidden><a class="btn" id="rescueWa" href="#" target="_blank" rel="noopener">Send it on WhatsApp</a><a class="btn alt" id="rescueMail" href="#">Send it by email</a></div>
     </form>
     <div class="done" id="done" hidden>
       <div class="eyebrow">Request received</div>
@@ -177,7 +179,7 @@
 </main>
 <script>
 const isLive = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(CONFIG.ENDPOINT);
-if (!isLive) document.getElementById('demoNote').style.display = 'block';
+if (!isLive) { const d = document.getElementById('demoNote'); d.textContent = 'Requests are paused for a moment. Please message us on WhatsApp.'; d.hidden = false; }
 
 const form = document.getElementById('snapForm');
 const err = document.getElementById('err');
@@ -208,6 +210,20 @@ document.getElementById('backBtn').addEventListener('click', () => showStep(1));
 
 function val(id){ return (document.getElementById(id).value || '').trim(); }
 
+/* If sending fails, the visitor can still send what they typed in one tap */
+function rescue(d){
+  const text = ['Hi, I would like a free industry snapshot.', 'Name: ' + d.name, 'Business: ' + d.company, 'Email: ' + d.email, 'Industry: ' + d.industry,
+    'Products: ' + d.products.replace(/\s*\n\s*/g, ', ').slice(0, 600), 'Customers: ' + d.customers, 'Turnover: ' + d.turnover].join('\n');
+  document.getElementById('rescueWa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
+  document.getElementById('rescueMail').href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('Industry snapshot request: ' + d.company) + '&body=' + encodeURIComponent(text);
+  document.getElementById('rescue').hidden = false;
+}
+
+/* Keep a half-filled form if the phone reloads the tab. Stays in this tab only and is cleared once sent. */
+const KEEP = ['industry', 'products', 'customers', 'turnover', 'city', 'software', 'headache', 'name', 'company', 'email', 'whatsapp'];
+try { const o = JSON.parse(sessionStorage.getItem('om_form') || '{}'); KEEP.forEach((id) => { if (o[id]) document.getElementById(id).value = o[id]; }); } catch (e) {}
+form.addEventListener('input', () => { try { sessionStorage.setItem('om_form', JSON.stringify(Object.fromEntries(KEEP.map((id) => [id, val(id)])))); } catch (e) {} });
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!step1.hidden) { goNext(); return; }   // Enter pressed on step 1
@@ -225,15 +241,16 @@ form.addEventListener('submit', async (e) => {
   document.getElementById('whatsapp').removeAttribute('aria-invalid');
   if (!data.consent) { err.textContent = 'Please tick the consent box so we can send your report.'; return; }
 
-  btn.disabled = true; btn.textContent = 'Sending…';
+  btn.disabled = true; btn.textContent = 'Sending…'; document.getElementById('rescue').hidden = true;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
   try {
     let id;
     if (!isLive) {
-      throw new Error('We are not accepting requests just yet — please check back in a day.');
+      throw new Error('paused');
     } else {
-      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(data) }); // text/plain: no CORS preflight
+      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: stop.signal }); // text/plain: no CORS preflight
       const out = await res.json();
-      if (!out.ok) throw new Error(out.error || 'Something went wrong.');
+      if (!out.ok) throw Object.assign(new Error(out.error || ''), { known: /^(Please|We already)/.test(out.error || '') });
       id = out.id;
       window.__req = { id: out.id, token: out.token };
     }
@@ -245,13 +262,20 @@ form.addEventListener('submit', async (e) => {
     }
     if (window.__req.token) document.getElementById('scanLink').href = 'book.html?id=' + encodeURIComponent(id) +
       '&k=' + encodeURIComponent(window.__req.token) + '&src=thank-you';
+    try { sessionStorage.removeItem('om_form'); } catch (e) {}
     form.hidden = true;
     document.getElementById('done').hidden = false;
     document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (ex) {
-    err.textContent = (ex && ex.message && ex.message !== 'Failed to fetch')
-      ? ex.message : 'We could not send your request. Please try again in a minute, or email us at ' + CONFIG.EMAIL + '.';
+    if (ex.known) err.textContent = ex.message;
+    else {
+      err.textContent = ex.name === 'AbortError'
+        ? 'This is taking longer than it should. If no confirmation email arrives in five minutes, send your request one of these ways. What you typed is already filled in.'
+        : 'Your request did not go through. Please try again, or send it one of these ways. What you typed is already filled in.';
+      rescue(data);
+    }
   } finally {
+    clearTimeout(timer);
     btn.disabled = false; btn.textContent = 'Send me my free snapshot';
   }
 });

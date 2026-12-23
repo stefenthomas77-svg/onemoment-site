@@ -16,9 +16,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -26,11 +27,12 @@
 <header class="top"><div class="wrap">
   <a class="mark" href="./">One Moment<small>Consultancy</small></a>
   <nav aria-label="Main">
-    <a class="link keep" href="plans.html">Plans</a>
+    <a class="link" href="plans.html">Plans</a>
     <a class="link" href="services.html">Services</a>
     <a class="link" href="calculator.html">Calculator</a>
     <a class="link" href="book.html?src=site-nav">Free cash scan</a>
-    <a class="cta" href="snapshot.html#request">Get my free snapshot</a>
+    <a class="cta" href="snapshot.html#request"><span class="w">Get my free snapshot</span><span class="n">Free snapshot</span></a>
+    <details class="menu"><summary>Menu</summary><div><a href="plans.html">Plans and prices</a><a href="services.html">Services</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
   </nav>
 </div></header>
 <script src="assets/site.js"></script>

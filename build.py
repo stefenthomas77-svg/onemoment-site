@@ -12,7 +12,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / sys.argv[1] if len(sys.argv) > 1 else ROOT
 SITE = os.environ.get("SITE_URL", "https://stefenthomas77-svg.github.io/onemoment-site/").rstrip("/") + "/"
-GUARANTEE = True  # False removes the 10x Cash Guarantee from every page
+GUARANTEE = False  # True shows the 10x Cash Guarantee on the home and terms pages
 GROUPS = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
 BENCH = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
 PLANS = json.loads((ROOT / "data/plans.json").read_text(encoding="utf-8"))
@@ -31,6 +31,7 @@ PAGES = {  # file: (title, description)
     "book": ("Book your free cash scan", "A free 45-minute online scan of your own numbers. Read-only, NDA signed first."),
     "terms": ("Engagement terms", "How One Moment Consultancy works with clients: scope, fees and notice."),
     "privacy": ("Privacy notice", "What One Moment Consultancy collects, why, and your rights."),
+    "404": ("Page not found", "This page has moved or never existed."),
 }
 PAGES.update({f"for-{i['id']}": (i["title"], i["desc"]) for i in INDUSTRIES})
 
@@ -62,13 +63,14 @@ def shell(name, body):
     title, desc = PAGES[name]
     full = title if "One Moment" in title else f"{title} | One Moment Consultancy"
     url = SITE + ("" if name == "index" else f"{name}.html")
+    lost = f'<base href="{SITE}">\n<meta name="robots" content="noindex">\n' if name == "404" else ""  # served at any address, so links need a base
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <!-- Built by build.py. Edit src/ or data/, not this file. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(full)}</title>
+{lost}<title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
@@ -80,9 +82,10 @@ def shell(name, body):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -90,11 +93,12 @@ def shell(name, body):
 <header class="top"><div class="wrap">
   <a class="mark" href="./">One Moment<small>Consultancy</small></a>
   <nav aria-label="Main">
-    <a class="link keep" href="plans.html">Plans</a>
+    <a class="link" href="plans.html">Plans</a>
     <a class="link" href="services.html">Services</a>
     <a class="link" href="calculator.html">Calculator</a>
     <a class="link" href="book.html?src=site-nav">Free cash scan</a>
-    <a class="cta" href="snapshot.html#request">Get my free snapshot</a>
+    <a class="cta" href="snapshot.html#request"><span class="w">Get my free snapshot</span><span class="n">Free snapshot</span></a>
+    <details class="menu"><summary>Menu</summary><div><a href="plans.html">Plans and prices</a><a href="services.html">Services</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
   </nav>
 </div></header>
 <script src="assets/site.js"></script>
@@ -205,7 +209,7 @@ for name in PAGES:
         body = re.sub(r"<!--G-->.*?<!--/G-->", "", body, flags=re.S)
     (OUT / f"{name}.html").write_text(shell(name, body.replace("<!--G-->", "").replace("<!--/G-->", "")), encoding="utf-8")
 
-urls = "".join(f"<url><loc>{SITE}{'' if n == 'index' else n + '.html'}</loc></url>" for n in PAGES)
+urls = "".join(f"<url><loc>{SITE}{'' if n == 'index' else n + '.html'}</loc></url>" for n in PAGES if n != "404")
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 if OUT != ROOT:
