@@ -3,7 +3,7 @@ const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwTLJ8bpCqyzM_oRsRyA5SD6GIqhNuS0dJhPwM7ZNXuBxpSI0vB73Y8WZdiC87VywA7wA/exec",
   WHATSAPP: "918793682975",
   EMAIL: "ishan.git12@gmail.com",
-  SEND_SOURCE: false   // set to true once the Apps Script backend saves the "source" field
+  SEND_SOURCE: true   // which post, ad or QR code brought the visitor; the backend saves it from version 3 and ignores it before that
 };
 
 /* Which post, ad or QR code brought this visitor: read from ?utm_source=…&utm_medium=…&utm_campaign=… and kept while they browse */
