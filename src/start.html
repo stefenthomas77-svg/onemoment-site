@@ -19,7 +19,7 @@ function picks() {
   if (a.problem === 'profit') return a.industry === 'mfg' ? ['true-profitability-analysis', 'purchase-and-supplier-analysis'] : a.industry === 'retail' ? ['stock-health-and-reorder-planning', 'true-profitability-analysis'] : ['true-profitability-analysis', 'salesman-scorecards-and-incentives'];
   if (a.problem === 'numbers') return ['daily-owner-dashboard', 'monthly-management-pack'];
   if (a.problem === 'automate') return ['month-end-close-in-5-days', 'gst-credit-matching'];
-  return ['financial-model-and-business-plan', 'business-valuation-non-statutory'];
+  return ['financial-model-and-business-plan', 'annual-budget-and-operating-plan'];
 }
 function draw() {
   if (step < Q.length) {

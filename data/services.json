@@ -19,7 +19,7 @@
     "solutions": [
      "WhatsApp and email reminders in your business name, before and after due dates",
      "Monthly account statements sent to every customer who agrees to receive them",
-     "Credit-hold alerts before goods go to an overdue customer",
+     "Credit-hold alerts when a customer’s dues cross your limit",
      "Salesman-wise outstanding lists every week"
     ],
     "kind": "monthly",
@@ -80,7 +80,7 @@
     ],
     "solutions": [
      "A score for every customer based on how they actually pay",
-     "Automatic credit limits with review dates",
+     "Suggested credit limits with review dates, for you to approve",
      "An alert the next morning when a customer crosses the limit"
     ],
     "kind": "project",
@@ -385,7 +385,7 @@
    {
     "id": "stock-health-and-reorder-planning",
     "name": "Stock health and reorder planning",
-    "desc": "Free cash trapped in dead stock; never run out of fast movers.",
+    "desc": "Free cash trapped in dead stock; reorder fast movers in time.",
     "pains": [
      "Lakhs are stuck in stock nobody has bought for months.",
      "You run out of fast movers while slow items fill the godown.",
@@ -570,7 +570,7 @@
    {
     "id": "insurance-gap-check",
     "name": "Insurance gap check",
-    "desc": "Make sure stock and assets are fully insured, with a broker partner.",
+    "desc": "See where your stock and assets are under-insured, before a claim shows it.",
     "pains": [
      "Your stock has doubled but your insurance cover hasn’t.",
      "A claim gets cut because you were under-insured.",
@@ -915,7 +915,7 @@
    {
     "id": "agent-and-dealer-commission-calculation",
     "name": "Agent and dealer commission calculation",
-    "desc": "Accurate payouts every month, without disputes.",
+    "desc": "Every payout worked out by the agreed rules, with a clear statement.",
     "pains": [
      "Calculating commission takes days every month.",
      "Agents dispute their payouts and trust breaks down.",
@@ -1019,7 +1019,8 @@
     "kind": "project",
     "oneTime": 100000,
     "monthly": 0,
-    "covers": "A non-statutory report. If you need a Registered Valuer, their fee is extra."
+    "covers": "A non-statutory report. If you need a Registered Valuer, their fee is extra.",
+    "onRequest": true
    },
    {
     "id": "sale-and-investor-ready-clean-up",
@@ -1039,7 +1040,8 @@
     "kind": "project",
     "oneTime": 265000,
     "monthly": 0,
-    "covers": "2 to 3 years of numbers cleaned, data room organised."
+    "covers": "2 to 3 years of numbers cleaned, data room organised.",
+    "onRequest": true
    },
    {
     "id": "industry-and-competitor-intelligence",
@@ -1203,7 +1205,8 @@
     "kind": "project",
     "oneTime": 265000,
     "monthly": 0,
-    "covers": "Deck, information memorandum, model and data-room checklist."
+    "covers": "Deck, information memorandum, model and data-room checklist.",
+    "onRequest": true
    },
    {
     "id": "succession-readiness-pack",
@@ -1257,7 +1260,7 @@
     ],
     "solutions": [
      "A season-wise stock and cash plan",
-     "A funding plan agreed with your bank in advance",
+     "A funding plan to take to your bank in advance",
      "Week-by-week tracking during the season"
     ],
     "kind": "project",

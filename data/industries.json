@@ -21,7 +21,7 @@
  {"id":"medical-shops","label":"Medical shops","industry":"Medical shop / pharmacy","bench":null,
   "h1":"Know what you earn, what you owe and what sits on the <em>shelf</em>.",
   "title":"Finance automation for medical shops and pharmacies",
-  "desc":"Claim every rupee of GST credit, free cash from slow stock and catch wrong purchase prices. For medical shops and pharmacies in India.",
+  "desc":"Find missing GST credit, free cash from slow stock and catch wrong purchase prices. For medical shops and pharmacies in India.",
   "lede":"Thousands of items, thin margins and dozens of suppliers. We turn the bills you already make into a short list of what to fix each week.",
   "problems":[["GST credit is missing because a supplier did not file","gst-credit-matching"],["Slow medicines sit on the shelf until they expire","stock-health-and-reorder-planning"],["You pay different prices for the same medicine and nobody notices","purchase-and-supplier-analysis"],["Regular patients buy their next month’s medicines somewhere else","medicine-refill-reminders"]],
   "note":"Refill reminders will go by SMS or your counter team’s calls, only to patients who have agreed, and never name a medicine."}

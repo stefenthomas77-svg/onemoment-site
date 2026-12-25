@@ -22,7 +22,7 @@ esc = html.escape
 js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 
 PAGES = {  # file: (title, description)
-    "index": ("One Moment Consultancy: finance automation for owner-run businesses", "Get paid faster, know your real profit and see your numbers every morning. Finance automation on top of your Tally data, for distributors, dealers and manufacturers in India."),
+    "index": ("One Moment Consultancy: finance automation for owner-run businesses", "Get paid faster, know your real profit and see your numbers every morning. Finance automation on top of your Tally data, for distributors, retailers and dealers in India."),
     "snapshot": ("Find where your cash is stuck: free industry snapshot", "Free industry snapshot for Indian businesses, usually within two hours. See the cash problems typical in your industry and what they cost in rupees."),
     "services": ("Services and prices", "Finance automation, cash control, profit control and dashboards for businesses with ₹5 Cr or more in turnover. See what each service fixes and what it costs."),
     "plans": ("Plans and prices", "Four monthly plans by turnover, from ₹25,000 a month plus a one-time set-up fee. Fees exclude GST."),
