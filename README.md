@@ -9,6 +9,8 @@ Public website on GitHub Pages. No client data or keys live here.
 - `python3 build.py dist` writes only the visitor-facing files into `dist/`, for a host connected to a private repository.
 - `python3 build.py` rebuilds the `.html` files in the root. Do not edit those by hand.
 
+`PACK` in `build.py`: set to `True` when the free pack (report, action kit, Excel tool) is live behind the form.
+
 Visitor path: any page, then `snapshot.html` (free report form), then `book.html` (free cash scan).
 `snapshot.html#about=…&turnover=…&software=…` fills in the form from the calculator, quiz or a service.
 Submissions go to a Google Sheet through Apps Script. Keep the endpoint and the submitted field names unchanged.

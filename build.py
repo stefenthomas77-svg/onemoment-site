@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / sys.argv[1] if len(sys.argv) > 1 else ROOT
 SITE = os.environ.get("SITE_URL", "https://stefenthomas77-svg.github.io/onemoment-site/").rstrip("/") + "/"
 GUARANTEE = False  # True shows the 10x Cash Guarantee on the home and terms pages
+PACK = False  # True once script version 4 is live and the report skill is saved: the form page then describes the free pack (report, action kit, Excel tool)
 GROUPS = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
 BENCH = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
 PLANS = json.loads((ROOT / "data/plans.json").read_text(encoding="utf-8"))
@@ -206,6 +207,8 @@ for name in PAGES:
         body = body.replace("<!--PLANS-->", plan_cards()).replace("<!--ADDONS-->", addon_rows())
         body = body.replace("<!--INDUSTRIES-->", "".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES))
         body = body.replace("/*SERVICES*/", js({k: {"name": s["name"], "desc": s["desc"], "kind": s["kind"], "fee": fee(s)} for k, s in ALL.items()}))
+    body = re.sub(r"<!--OLD-->.*?<!--/OLD-->" if PACK else r"<!--PACK-->.*?<!--/PACK-->", "", body, flags=re.S)
+    body = re.sub(r"<!--/?(OLD|PACK)-->", "", body)
     if not GUARANTEE:
         body = re.sub(r"<!--G-->.*?<!--/G-->", "", body, flags=re.S)
     (OUT / f"{name}.html").write_text(shell(name, body.replace("<!--G-->", "").replace("<!--/G-->", "")), encoding="utf-8")
