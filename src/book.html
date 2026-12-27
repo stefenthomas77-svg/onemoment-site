@@ -16,12 +16,19 @@
   </div>
 </div></main>
 <script>
+if (/demo$/.test(new URLSearchParams(location.search).get('src') || '')) {   // from the free pack: a demo on sample books, no client data
+  document.querySelector('.eyebrow').textContent = 'Free · short · online';
+  document.querySelector('h1').textContent = 'Ask for a demo';
+  document.querySelector('ol').previousElementSibling.textContent = 'We show you the daily list working on a sample business\'s books. We do not need your data for it. You will see:';
+  document.querySelector('ol').innerHTML = '<li>who owes money and who to call first, ready each morning;</li><li>draft reminders waiting for your approval;</li><li>what it would take to set this up on your own books.</li>';
+}
 const q = new URLSearchParams(location.search);
-const id = (q.get('id') || '').slice(0, 40), k = (q.get('k') || '').slice(0, 40), src = (q.get('src') || 'report').slice(0, 20);
+const id = (q.get('id') || '').slice(0, 40), k = (q.get('k') || '').slice(0, 40), src = (q.get('src') || 'report').slice(0, 24);
 const ref = /^REQ-[0-9A-Z-]+$/.test(id) ? id : '';
-const text = 'Hi, I would like to book the free cash scan' + (ref ? ' (ref ' + ref + ')' : '') + '. Times that suit me: ';
+const demo = /demo$/.test(src);
+const text = 'Hi, I would like to ' + (demo ? 'see a demo on sample books' : 'book the free cash scan') + (ref ? ' (ref ' + ref + ')' : '') + '. Times that suit me: ';
 document.getElementById('mailBtn').href = 'mailto:' + CONFIG.EMAIL + '?subject=' +
-  encodeURIComponent('Book my free cash scan' + (ref ? ' — ' + ref : '')) + '&body=' + encodeURIComponent(text);
+  encodeURIComponent((demo ? 'Demo on sample books' : 'Book my free cash scan') + (ref ? ' — ' + ref : '')) + '&body=' + encodeURIComponent(text);
 if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {
   const w = document.getElementById('waBtn'); w.hidden = false;
   w.href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
