@@ -44,7 +44,7 @@
     <h1>See your industry, and where your business <em>stands</em> in it.</h1>
     <p class="lede">Answer 13 short questions, most of them one tap or one number. You receive two reports by email, without charge and without obligation.</p>
     <ol class="two-reports">
-      <li><b>Industry overview</b><span class="when">within 2 hours</span><p>The size of your market, how the trade works, the leading companies, recent investment and the outlook.</p></li>
+      <li><b>Industry overview</b><span class="when">within 1 hour</span><p>The size of your market, how the trade works, the leading companies, recent investment and the outlook.</p></li>
       <li><b>Detailed industry and business review</b><span class="when">within 2 working days</span><p>The same industry in depth, with your own margin, stock and payment time beside it, and what each day of waiting costs you in rupees.</p></li>
     </ol>
     <div class="stamp">One Moment Consultancy respects the privacy of its clients. Your information is held in strict confidence, used only to prepare your reports and to correspond with you, and is not shared with any other party.</div>
@@ -281,7 +281,7 @@ async function send() {
 }
 function done(out) {
   $('refId').textContent = out.id;
-  $('doneText').textContent = (out.overview === 'sent' ? 'Thank you. Your industry overview is on its way to your inbox now.' : 'Thank you. Your industry overview will reach your inbox within 2 hours.') +
+  $('doneText').textContent = (out.overview === 'sent' ? 'Thank you. Your industry overview is on its way to your inbox now.' : 'Thank you. Your industry overview will reach your inbox within 1 hour.') +
     ' Your detailed report will follow within 2 working days. If you do not see them, please check your spam folder.';
   if (/^\d{12}$/.test(CONFIG.WHATSAPP)) { $('waLink').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hi, I just requested the industry reports (' + out.id + ').'); $('waLine').hidden = false; }
   if (out.token) $('scanLink').href = 'book.html?id=' + encodeURIComponent(out.id) + '&k=' + encodeURIComponent(out.token) + '&src=thank-you-demo';
