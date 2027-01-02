@@ -13,7 +13,12 @@ ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / sys.argv[1] if len(sys.argv) > 1 else ROOT
 SITE = os.environ.get("SITE_URL", "https://stefenthomas77-svg.github.io/onemoment-site/").rstrip("/") + "/"
 GUARANTEE = False  # True shows the 10x Cash Guarantee on the home and terms pages
-PACK = False  # True once script version 4 is live and the report skill is saved: the form page then describes the free pack (report, action kit, Excel tool)
+OVERVIEW_TIME = "within 2 hours"  # when the industry overview arrives. Keep the same as OVERVIEW_PROMISE in the form script
+REPORT_TIME = "within 2 working days"  # when the detailed report arrives. Keep the same as REPORT_PROMISE in the form script
+PRIVACY_LINE = "One Moment Consultancy respects the privacy of its clients. Your information is held in strict confidence, used only to prepare your reports and to correspond with you, and is not shared with any other party."
+RBI_RATE = 9.09  # average rate on outstanding bank loans, Reserve Bank of India, November 2026
+INDUSTRY_LIST = ["Paints and hardware", "FMCG distribution", "Building materials", "Steel and metal trading", "Electrical goods", "Medical shop or pharma", "Textiles and garments", "Auto parts", "Mobile and electronics shop",
+                 "Food processing", "Packaging", "Engineering and fabrication", "Clinic or diagnostic centre", "Furniture and interiors"]  # a name here must also be among the "aliases" of that industry in the Library
 GROUPS = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
 BENCH = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
 PLANS = json.loads((ROOT / "data/plans.json").read_text(encoding="utf-8"))
@@ -24,7 +29,7 @@ js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 
 PAGES = {  # file: (title, description)
     "index": ("One Moment Consultancy: finance automation for owner-run businesses", "Get paid faster, know your real profit and see your numbers every morning. Finance automation on top of your Tally data, for distributors, retailers and dealers in India."),
-    "snapshot": ("Find where your cash is stuck: free industry snapshot", "Free industry snapshot for Indian businesses, usually within two hours. See the cash problems typical in your industry and what they cost in rupees."),
+    "snapshot": ("Free industry report for your business", "Two free reports for Indian businesses: an overview of your industry, then a detailed review with your own figures beside it."),
     "services": ("Services and prices", "Finance automation, cash control, profit control and dashboards for businesses with ₹5 Cr or more in turnover. See what each service fixes and what it costs."),
     "plans": ("Plans and prices", "Four monthly plans by turnover, from ₹25,000 a month plus a one-time set-up fee. Fees exclude GST."),
     "calculator": ("Cash Leak Calculator", "Work out how much cash is stuck with your customers and what it costs you in interest. Three numbers, 30 seconds, free."),
@@ -98,7 +103,7 @@ def shell(name, body):
     <a class="link" href="services.html">Services</a>
     <a class="link" href="calculator.html">Calculator</a>
     <a class="link" href="book.html?src=site-nav">Free cash scan</a>
-    <a class="cta" href="snapshot.html#request"><span class="w">Get my free snapshot</span><span class="n">Free snapshot</span></a>
+    <a class="cta" href="snapshot.html#request"><span class="w">Get my free report</span><span class="n">Free report</span></a>
     <details class="menu"><summary>Menu</summary><div><a href="plans.html">Plans and prices</a><a href="services.html">Services</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
   </nav>
 </div></header>
@@ -107,7 +112,7 @@ def shell(name, body):
 {body}
 <footer><div class="wrap">
   <span>© <span data-year>2026</span> One Moment Consultancy · Pune, India<br>We work alongside your chartered accountant. We do not provide statutory audit, tax filing, legal or SEBI-registered investment advice.</span>
-  <span><a href="plans.html">Plans</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free snapshot</a> · <a href="book.html?src=site-footer">Free cash scan</a><br>{" · ".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES)}<br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
+  <span><a href="plans.html">Plans</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free report</a> · <a href="book.html?src=site-footer">Free cash scan</a><br>{" · ".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES)}<br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
 </div></footer>
 {"" if name in ("snapshot", "book") else '<a class="wa" id="waFloat" href="#" hidden>WhatsApp us</a>'}
 <script>document.querySelectorAll('[data-year]').forEach((e) => {{ e.textContent = new Date().getFullYear(); }}); waFloat({js(title)});</script>
@@ -127,7 +132,7 @@ def service_row(s, g):
     return f"""<details class="svc" id="{s['id']}"><summary><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><i>{fee(s)}<small>{'Coming soon · planned fee' if s.get('soon') else HOW[s['kind']]}</small></i></summary>
 <div class="in"><div><h4>Does this sound familiar?</h4><ul>{li(s['pains'])}</ul></div><div><h4>How we can solve it</h4><ul>{li(s['solutions'])}</ul></div>
 <div class="cov"><h4>What the fee {'will cover' if s.get('soon') else 'covers'}</h4><p>{esc(s['covers'])}{SOON if s.get('soon') else ''}</p>{inplan}</div>
-<div class="acts"><a class="btn" href="snapshot.html#about={quote(('Tell me when this opens: ' if s.get('soon') else 'Interested in: ') + s['name'] + '.')}">Start with a free snapshot</a><a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
+<div class="acts"><a class="btn" href="snapshot.html#about={quote(('Tell me when this opens: ' if s.get('soon') else 'Interested in: ') + s['name'] + '.')}">Start with a free report</a><a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
 
 
 def services_page():
@@ -162,7 +167,7 @@ def plan_cards():
         about = quote(f"Interested in: {p['name']} plan.")
         out.append(f"""<div class="plan" id="{p['id']}"><h2>{esc(p['name'])}</h2><p class="for">For turnover of {esc(p['turnover'])}</p>
 <p class="amt">{rs(p['monthly'])}<small>a month</small></p><p class="once">+ {rs(p['oneTime'])} one-time set-up</p>
-<p class="line">{esc(p['line'])}</p><ul>{li}</ul><a class="btn" href="book.html?src=plan-{p['id']}">Book a free cash scan</a><a class="sub" href="snapshot.html#about={about}">or start with a free snapshot</a></div>""")
+<p class="line">{esc(p['line'])}</p><ul>{li}</ul><a class="btn" href="book.html?src=plan-{p['id']}">Book a free cash scan</a><a class="sub" href="snapshot.html#about={about}">or start with a free report</a></div>""")
     return "".join(out)
 
 
@@ -181,11 +186,11 @@ def industry_page(i):
     note = f'<p class="hint">{esc(i["note"])}</p>' if i.get("note") else ""
     return f"""<main>
 <section class="hero solo"><div class="wrap"><div class="eyebrow">{esc(i['label'])}</div><h1>{i['h1']}</h1><p class="lede">{esc(i['lede'])}</p>
-<div class="acts"><a class="btn" href="{snap}">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=for-{i['id']}">Book a free cash scan</a></div>
-<div class="stamp">The snapshot is free and usually arrives within two hours. We work on the accounting data you already have.</div></div></section>
+<div class="acts"><a class="btn" href="{snap}">Get my free industry report</a><a class="btn alt" href="book.html?src=for-{i['id']}">Book a free cash scan</a></div>
+<div class="stamp">The reports are free. The industry overview arrives {OVERVIEW_TIME}. We work on the accounting data you already have.</div></div></section>
 <section class="band"><div class="wrap"><h3 class="sec">Does this sound familiar?</h3><p class="secsub">Four problems we work on.</p><ul class="services">{probs}</ul>{note}</div></section>
 {bench}
-<section class="band"><div class="wrap"><h3 class="sec">What it costs</h3><p class="secsub">Monthly plans start at {rs(PLANS[0]['monthly'])} a month plus {rs(PLANS[0]['oneTime'])} one-time, excluding GST. That usually makes sense from about ₹7 Cr turnover. If you are smaller, the snapshot and calculator are free to use.</p>
+<section class="band"><div class="wrap"><h3 class="sec">What it costs</h3><p class="secsub">Monthly plans start at {rs(PLANS[0]['monthly'])} a month plus {rs(PLANS[0]['oneTime'])} one-time, excluding GST. That usually makes sense from about ₹7 Cr turnover. If you are smaller, the reports and calculator are free to use.</p>
 <div class="acts"><a class="btn" href="plans.html">See the plans</a><a class="btn alt" href="calculator.html">Calculate what is stuck</a></div></div></section>
 </main>
 """
@@ -207,8 +212,8 @@ for name in PAGES:
         body = body.replace("<!--PLANS-->", plan_cards()).replace("<!--ADDONS-->", addon_rows())
         body = body.replace("<!--INDUSTRIES-->", "".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES))
         body = body.replace("/*SERVICES*/", js({k: {"name": s["name"], "desc": s["desc"], "kind": s["kind"], "fee": fee(s)} for k, s in ALL.items()}))
-    body = re.sub(r"<!--OLD-->.*?<!--/OLD-->" if PACK else r"<!--PACK-->.*?<!--/PACK-->", "", body, flags=re.S)
-    body = re.sub(r"<!--/?(OLD|PACK)-->", "", body)
+    for k, v in {"OVERVIEW_TIME": OVERVIEW_TIME, "REPORT_TIME": REPORT_TIME, "PRIVACY_LINE": PRIVACY_LINE, "RBI_RATE": str(RBI_RATE), "INDUSTRY_LIST": js(INDUSTRY_LIST)}.items():
+        body = body.replace("{" + k + "}", v)
     if not GUARANTEE:
         body = re.sub(r"<!--G-->.*?<!--/G-->", "", body, flags=re.S)
     (OUT / f"{name}.html").write_text(shell(name, body.replace("<!--G-->", "").replace("<!--/G-->", "")), encoding="utf-8")

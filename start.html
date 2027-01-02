@@ -31,7 +31,7 @@
     <a class="link" href="services.html">Services</a>
     <a class="link" href="calculator.html">Calculator</a>
     <a class="link" href="book.html?src=site-nav">Free cash scan</a>
-    <a class="cta" href="snapshot.html#request"><span class="w">Get my free snapshot</span><span class="n">Free snapshot</span></a>
+    <a class="cta" href="snapshot.html#request"><span class="w">Get my free report</span><span class="n">Free report</span></a>
     <details class="menu"><summary>Menu</summary><div><a href="plans.html">Plans and prices</a><a href="services.html">Services</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
   </nav>
 </div></header>
@@ -74,9 +74,9 @@ function draw() {
       '<p>Also worth a look: <a href="services.html#' + y.id + '">' + y.name + '</a></p>' +
       (plan ? '<div class="next"><p><b>The plan for your size: <a href="plans.html#' + plan.id + '">' + plan.name + '</a></b></p><p>' + plan.gets.join('; ') + '.</p><p>' + plan.fee + ', excluding GST.' + (covers(plan, x.id) ? ' It already includes ' + x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) + '.' : '') + '</p></div>' : '') +
       (size === 6 ? '<p class="next">At your size, a <a href="services.html#working-capital-audit">working-capital audit</a> is usually a better first step than a monthly plan. If you sign a plan within 30 days, we take the audit fee off it.</p>' : '') +
-      (size === 3 ? '<p class="next">We take on clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The snapshot and calculator are free for you to use.</p>' : '') +
+      (size === 3 ? '<p class="next">We take on clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The reports and calculator are free for you to use.</p>' : '') +
       (a.software !== 'Tally' ? '<p class="next">We work best on Tally today. For other software, we check during the free scan whether your data can be exported cleanly.</p>' : '') +
-      '<div class="acts"><a class="btn" id="qSnap">Get my free industry snapshot</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
+      '<div class="acts"><a class="btn" id="qSnap">Get my free industry report</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
     document.getElementById('qSnap').href = snapshotLink({ turnover: size < 5 ? 'Below ₹5 Cr' : size < 25 ? '₹5–25 Cr' : size <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr', software: a.software, about: worry + '. Interested in: ' + x.name + '.' });
     box.querySelector('.back').onclick = () => { step = 0; draw(); };
   }
@@ -87,7 +87,7 @@ draw();
 
 <footer><div class="wrap">
   <span>© <span data-year>2026</span> One Moment Consultancy · Pune, India<br>We work alongside your chartered accountant. We do not provide statutory audit, tax filing, legal or SEBI-registered investment advice.</span>
-  <span><a href="plans.html">Plans</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free snapshot</a> · <a href="book.html?src=site-footer">Free cash scan</a><br><a href="for-distributors.html">Distributors and dealers</a> · <a href="for-retailers.html">Retail stores and chains</a> · <a href="for-clinics.html">Clinics</a> · <a href="for-medical-shops.html">Medical shops</a><br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
+  <span><a href="plans.html">Plans</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free report</a> · <a href="book.html?src=site-footer">Free cash scan</a><br><a href="for-distributors.html">Distributors and dealers</a> · <a href="for-retailers.html">Retail stores and chains</a> · <a href="for-clinics.html">Clinics</a> · <a href="for-medical-shops.html">Medical shops</a><br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
 </div></footer>
 <a class="wa" id="waFloat" href="#" hidden>WhatsApp us</a>
 <script>document.querySelectorAll('[data-year]').forEach((e) => { e.textContent = new Date().getFullYear(); }); waFloat("Where to start");</script>

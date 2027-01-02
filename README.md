@@ -11,6 +11,6 @@ Public website on GitHub Pages. No client data or keys live here.
 
 `PACK` in `build.py`: set to `True` when the free pack (report, action kit, Excel tool) is live behind the form.
 
-Visitor path: any page, then `snapshot.html` (free report form), then `book.html` (free cash scan).
-`snapshot.html#about=…&turnover=…&software=…` fills in the form from the calculator, quiz or a service.
+Visitor path: any page, then `snapshot.html` (the form for the two free reports: answers in `src/snapshot.html`, promised times and the list of industries at the top of `build.py`), then `book.html` (free cash scan).
+`snapshot.html#industry=…&about=…&software=…` fills in the form from the calculator, quiz or a service.
 Submissions go to a Google Sheet through Apps Script. Keep the endpoint and the submitted field names unchanged.

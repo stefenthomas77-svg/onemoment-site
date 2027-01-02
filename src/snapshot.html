@@ -2,178 +2,65 @@
 <section class="hero"><div class="wrap">
   <div>
     <div class="eyebrow">Free · For Indian businesses · ₹5 Cr+ turnover</div>
-    <h1>Find where your cash is <em>stuck</em>, and what it costs you.</h1>
-<!--PACK-->    <p class="lede">Tell us what you sell. Usually within two hours you get three files by email: a report on your industry and where you stand in it, a 30-day action kit, and an Excel tool that works on your own list. All free, and all yours to keep.</p>
-<!--/PACK--><!--OLD-->    <p class="lede">Tell us what you sell. Usually within two hours you receive a free, researched snapshot of your industry, including the cash problems typical in businesses like yours. It is written for an owner, not an analyst.</p>
-<!--/OLD--><!--PACK-->    <ul class="ticks">
-      <li>Your whole industry on one page, then where you stand in it</li>
-      <li>What late payment and extra stock cost you in rupees, from your own numbers</li>
-      <li>Your top three problems, and one thing to do about each this week</li>
-      <li>An Excel tool that shows what to do first: who to call, what to clear, or which day does not match</li>
-    </ul>
-<!--/PACK--><!--OLD-->    <ul class="ticks">
-      <li>Where cash usually gets stuck in your industry, and what each problem costs in rupees</li>
-      <li>Who you compete with, and how your products are trending</li>
-      <li>Market size, growth and what is driving demand in your segment</li>
-      <li>GST bands, quality rules and policy changes to watch</li>
-    </ul>
-<!--/OLD-->    <div class="stamp">Figures carry their source, and any estimate is marked as one. We never sell your details.</div>
+    <h1>See your industry, and where your business <em>stands</em> in it.</h1>
+    <p class="lede">Answer 13 short questions, most of them one tap or one number. You receive two reports by email, without charge and without obligation.</p>
+    <ol class="two-reports">
+      <li><b>Industry overview</b><span class="when">{OVERVIEW_TIME}</span><p>The size of your market, how the trade works, the leading companies, recent investment and the outlook.</p></li>
+      <li><b>Detailed industry and business review</b><span class="when">{REPORT_TIME}</span><p>The same industry in depth, with your own margin, stock and payment time beside it, and what each day of waiting costs you in rupees.</p></li>
+    </ol>
+    <div class="stamp">{PRIVACY_LINE}</div>
   </div>
 
   <div class="card" id="request">
     <div class="demo" id="demoNote" hidden></div>
-    <noscript><p class="err">This form needs JavaScript. You can email your industry and products to <a href="mailto:ishan.git12@gmail.com">ishan.git12@gmail.com</a> instead.</p></noscript>
-    <form id="snapForm" novalidate>
-      <h2>Request your industry snapshot</h2>
-      <p class="sub">Takes 2 minutes. Report by email, usually within two hours.</p>
-
-      <div id="step1">
-      <p class="stepno">Step 1 of 2 · Your business</p>
-      <label for="industry">Your industry</label>
-      <input id="industry" name="industry" list="industries" required placeholder="e.g. Steel trading, FMCG distribution">
-      <datalist id="industries">
-        <option>FMCG distribution</option><option>Retail store or chain</option><option>Medical shop / pharmacy</option>
-        <option>Clinic or diagnostic centre</option><option>Steel & metal trading</option><option>Pharmaceutical distribution</option>
-        <option>Auto components</option><option>Electrical & electronics trading</option><option>Textiles & garments</option>
-        <option>Building materials</option><option>Chemicals & plastics</option><option>Food processing</option>
-        <option>Mobile & consumer electronics retail</option><option>Packaging</option><option>Engineering & fabrication</option>
-        <option>Agri inputs (seeds, fertilisers)</option><option>Furniture & interiors</option><option>IT services</option>
-      </datalist>
-
-      <label for="products">Products or services you sell</label>
-      <textarea id="products" name="products" required placeholder="One per line, e.g.&#10;MS pipes&#10;TMT bars&#10;GI sheets"></textarea>
-      <div class="hint">One per line, or separated by commas. Up to 50.</div>
-
-      <div class="grid2">
-        <div><label for="customers">Main customers</label>
-          <select id="customers" name="customers" required>
-            <option value="">Select…</option><option>Businesses (B2B)</option><option>Consumers (B2C)</option>
-            <option>Government / PSUs</option><option>Exports</option><option>A mix</option>
-          </select></div>
-        <div><label for="turnover">Annual turnover</label>
-          <select id="turnover" name="turnover" required>
-            <option value="">Select…</option><option>Below ₹5 Cr</option><option>₹5–25 Cr</option>
-            <option>₹25–100 Cr</option><option>Above ₹100 Cr</option>
-          </select></div>
-      </div>
-      <div class="grid2">
-        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Pune"></div>
-        <div><label for="software">Accounting software</label>
-          <select id="software" name="software">
-            <option value="">Select…</option><option>Tally</option><option>Zoho Books</option><option>Busy</option>
-            <option>SAP / ERP</option><option>Excel only</option><option>Other</option>
-          </select></div>
-      </div>
-
-      <fieldset class="own">
-        <legend>Three numbers that make it about you <span class="opt">(optional)</span></legend>
-        <p class="hint">With these, the sums use your business and not an average. A rough answer is fine.</p>
-        <div class="grid3">
-          <div><label for="turnover_cr">Exact turnover (₹ Cr)</label><input id="turnover_cr" name="turnover_cr" inputmode="decimal" placeholder="e.g. 18"></div>
-          <div><label for="payment_days">Days customers take to pay</label><input id="payment_days" name="payment_days" inputmode="numeric" placeholder="e.g. 75, or 0"></div>
-          <div><label for="stock_days">Days of stock you hold</label><input id="stock_days" name="stock_days" inputmode="numeric" placeholder="e.g. 30"></div>
-        </div>
-      </fieldset>
-
-      <label for="headache">Your biggest cash headache right now <span class="opt">(optional)</span></label>
-      <textarea id="headache" name="headache" style="min-height:70px" placeholder="e.g. customers pay in 90+ days, too much stock, bank limit always full"></textarea>
-
-      <button type="button" id="nextBtn">Next: where to send it</button>
-      </div>
-
-      <div id="step2" hidden>
-      <p class="stepno">Step 2 of 2 · Where to send it</p>
-      <div class="grid2">
-        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
-        <div><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization"></div>
-      </div>
-      <div class="grid2">
-        <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-        <div><label for="whatsapp">WhatsApp <span class="opt">(optional)</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
-      </div>
-
+    <noscript><p class="err">This form needs JavaScript. You can email your industry and city to <a href="mailto:ishan.git12@gmail.com">ishan.git12@gmail.com</a> instead.</p></noscript>
+    <form id="snapForm" class="ask" novalidate>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <div id="stepBody"></div>
       <div class="hp" aria-hidden="true"><label for="om_extra">Leave this empty</label><input id="om_extra" name="om_extra" tabindex="-1" autocomplete="off"></div>
-
-      <label class="consent"><input type="checkbox" id="consent" required>
-        <span>I agree that One Moment Consultancy may use these details to prepare my report and contact me about it, as described in the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label>
-
-      <button type="submit" id="submitBtn"><!--PACK-->Send me my free pack<!--/PACK--><!--OLD-->Send me my free snapshot<!--/OLD--></button>
-      <button type="button" class="back" id="backBtn">Back to your business details</button>
-      </div>
       <div class="err" id="err" role="alert"></div>
+      <button type="submit" id="nextBtn">Next</button>
+      <button type="button" class="back" id="backBtn" hidden>Back</button>
       <div class="acts rescue" id="rescue" hidden><a class="btn" id="rescueWa" href="#" target="_blank" rel="noopener">Send it on WhatsApp</a><a class="btn alt" id="rescueMail" href="#">Send it by email</a></div>
     </form>
     <div class="done" id="done" hidden>
       <div class="eyebrow">Request received</div>
       <div class="ref" id="refId">REQ-…</div>
-      <p>Thank you. Your industry is next in line for research. Your snapshot will usually reach your inbox within two hours — check spam if you don't see it.</p>
-      <p id="waLine" hidden>Questions in the meantime? <a id="waLink" href="#">Message us on WhatsApp</a>.</p>
-
-      <div class="next">
-<!--PACK-->        <p><b>Want to see it done for you every morning?</b> Ask for a short online demo on a sample business's books. We do not need your data for it.</p>
-        <a class="btn" id="scanLink" href="book.html?src=thank-you-demo">Ask for a demo</a><!--/PACK--><!--OLD-->        <p><b>Want your own numbers, not the industry's?</b> In a free 45-minute online cash scan we show how much of your cash is stuck, and with whom. NDA signed first.</p>
-        <a class="btn" id="scanLink" href="book.html?src=thank-you">Book my free cash scan</a><!--/OLD-->
-      </div>
-
-      <form id="moreForm" class="more" novalidate>
-        <h2>Sharpen your report <span class="opt">(optional · 30 seconds)</span></h2>
-        <p class="sub">Four more answers for closer sums. Leave any blank.</p>
-        <div class="grid2">
-          <div><label for="m_margin">Gross margin (%)</label><input id="m_margin" inputmode="decimal" placeholder="e.g. 8"></div>
-          <div><label for="m_limit">Bank limit (₹ Cr)</label><input id="m_limit" inputmode="decimal" placeholder="e.g. 4"></div>
-        </div>
-        <div class="grid2">
-          <div><label for="m_top5">Top-5 customers' share (%)</label><input id="m_top5" inputmode="numeric" placeholder="e.g. 40"></div>
-          <div><label for="m_lang"><!--PACK-->Payment messages in<!--/PACK--><!--OLD-->Short summary also in<!--/OLD--></label>
-          <select id="m_lang"><option>English</option><option>Hindi</option><option>Marathi</option><!--OLD--><option>Gujarati</option><!--/OLD--></select></div>
-        </div>
-        <div class="hint">Used only for your report. Never shared.</div>
-        <button type="submit" id="moreBtn">Add to my report</button>
+      <p id="doneText"></p>
+      <p id="waLine" hidden>Any questions? <a id="waLink" href="#">Message us on WhatsApp</a>.</p>
+      <form id="moreForm" class="more ask" novalidate>
+        <h2>Add a page on your products <span class="opt">(optional)</span></h2>
+        <p class="sub">See which products earn most from the money held in stock. Fill in only the groups you sell.</p>
+        <div id="groups"></div>
+        <fieldset class="q"><legend>Which accounting software do you use?</legend><div class="chips" id="soft"></div></fieldset>
         <div class="err" id="moreErr" role="alert"></div>
+        <button type="submit" id="moreBtn">Add to my report</button>
       </form>
-      <p id="moreDone" class="ok" hidden>Thank you — your report will use these numbers.</p>
+      <p id="moreDone" class="ok" role="status" hidden>Thank you. Your detailed report will include these.</p>
+      <div class="next">
+        <p><b>Would you like to see the daily work done for you?</b> We can show you in a short online demo on a sample business's books. We do not need your data for it.</p>
+        <a class="btn" id="scanLink" href="book.html?src=thank-you-demo">Ask for a demo</a>
+      </div>
     </div>
   </div>
 </div></section>
 
-<!--PACK--><section class="band"><div class="wrap">
-  <h3 class="sec">What is inside your free pack</h3>
-  <p class="secsub">Three files, made for your business. Industry figures carry their source, and any estimate is marked as ours.</p>
-  <div class="ledger">
-    <div><span class="n">01</span><b>Industry report</b><p>Three pages. Your industry at a glance, then what each fact means for you.</p></div>
-    <div><span class="n">02</span><b>You against similar businesses</b><p>Days to be paid, days of stock and margin: the usual range, and where you sit.</p></div>
-    <div><span class="n">03</span><b>The gap in rupees</b><p>The full sum, from the numbers you give us. Leave them blank and we show it for every ₹1 Cr of sales.</p></div>
-    <div><span class="n">04</span><b>30-day action kit</b><p>One job a week, rules to print, questions for your bank and CA, and your tax dates.</p></div>
-    <div><span class="n">05</span><b>Excel tool</b><p>If you sell on credit: who to call first. If you run a shop: what to clear and reorder. If you are paid on the day: which day does not match.</p></div>
-    <div><span class="n">06</span><b>Payment messages</b><p>For businesses that sell on credit: polite, firm and final, in English, Hindi and Marathi. You send them yourself.</p></div>
-  </div>
-</div></section>
-<!--/PACK--><!--OLD--><section class="band"><div class="wrap">
-  <h3 class="sec">What is inside your snapshot</h3>
-  <p class="secsub">Around 4 pages, researched from government data, listed-company filings, rating-agency notes and industry bodies. Figures carry their source, and any estimate is marked Indicative with the reason.</p>
-  <div class="ledger">
-    <div><span class="n">01</span><b>Industry at a glance</b><p>Size, growth and where the money is made in your value chain.</p></div>
-    <div><span class="n">02</span><b>Demand drivers</b><p>The tailwinds and headwinds that will shape the next two to three years.</p></div>
-    <div><span class="n">03</span><b>Competitors</b><p>The organised leaders, regional players and import pressure in your space.</p></div>
-    <div><span class="n">04</span><b>Your products, one by one</b><p>Demand, price and raw-material trends, buyers and seasonality — plus your products organised by category and indicative HSN.</p></div>
-    <div><span class="n">05</span><b>Rules & taxes</b><p>Indicative GST bands, quality and licensing rules, recent policy changes.</p></div>
-    <div><span class="n">06</span><b>Where cash gets stuck</b><p>The operating pain points typical in your industry, what each one costs in rupees, and how peers fix them.</p></div>
-  </div>
-</div></section>
-<!--/OLD-->
 <section class="band"><div class="wrap">
-  <h3 class="sec">How it works</h3>
-  <p class="secsub">The snapshot needs no call and carries no obligation.</p>
-  <div class="steps">
-    <div><b>Tell us what you sell</b><p>Your industry and products — two minutes on this page.</p></div>
-    <div><b>We research it</b><p>Public data, filings and industry sources, checked and written up in plain English.</p></div>
-    <div><b>Read it on your phone</b><p>Your snapshot arrives by email, usually within two hours.</p></div>
+  <h3 class="sec">What the two reports cover</h3>
+  <p class="secsub">Industry figures carry their source, and any estimate is marked as ours. Your own figures are never estimated.</p>
+  <div class="ledger">
+    <div><b>Size and growth</b><p>The world, India and your state on one scale, with forecasts from several publishers.</p></div>
+    <div><b>Leading companies</b><p>Who leads in the world and in India, their sales, share and margins.</p></div>
+    <div><b>Investment and deals</b><p>New factories, takeovers, public issues and private equity in your industry.</p></div>
+    <div><b>Your business beside the industry</b><p>Margin, stock days, payment days, growth and profit, each against the published range where one exists.</p></div>
+    <div><b>The cost of waiting</b><p>What late payment costs you each day, and what a cash cycle 10% to 15% shorter would release.</p></div>
+    <div><b>Areas to consider</b><p>Suggestions drawn from your own figures, and where automation can help.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="services"><div class="wrap">
-  <h3 class="sec">What we do after the snapshot</h3>
-  <p class="secsub">We automate the finance work that keeps cash stuck and takes up your week, using the accounting data you already have. We work alongside your chartered accountant, not in place of them.</p>
+  <h3 class="sec">What we do after the reports</h3>
+  <p class="secsub">We automate the finance work that takes up your week, using the accounting data you already have. We work alongside your chartered accountant, not in place of them.</p>
   <ul class="services">
     <li><b><a href="services.html#collections-automation">Collections automation</a></b><span>Automatic statements, WhatsApp and email reminders in your business name, and credit-hold alerts, so customers pay sooner.</span></li>
     <li><b><a href="services.html#daily-owner-dashboard">Daily owner dashboard</a></b><span>One phone screen every morning: cash, bank limit used, who owes you and what is stuck.</span></li>
@@ -184,182 +71,219 @@
   <p><a href="services.html">See all services and prices</a></p>
 </div></section>
 
-<section class="band"><div class="wrap scan">
-  <div>
-    <h3 class="sec">Prefer to start with your own numbers?</h3>
-    <p class="secsub" style="margin-bottom:14px">Book a free 45-minute online cash scan. Read-only, NDA signed first. We show you in rupees:</p>
-    <ol>
-      <li>how much cash is stuck with customers, and which ten accounts hold most of it;</li>
-      <li>how many days of stock you carry against your industry;</li>
-      <li>the two or three changes that would release cash fastest.</li>
-    </ol>
-  </div>
-  <div class="go"><a class="btn" href="book.html?src=snapshot-page">Book my free cash scan</a></div>
-</div></section>
-
 <section class="band"><div class="wrap about">
   <div>
     <h3 class="sec">Who is behind this</h3>
-    <p class="secsub" style="margin-bottom:12px">One Moment Consultancy helps owner-run businesses see their numbers clearly and release cash stuck with customers and stock — using the Tally data they already have.</p>
-    <p style="color:var(--ink-2)">The snapshot is prepared by Ishan Somaiya, who works in valuations and M&amp;A advisory and has followed Indian markets for 8 to 9 years.</p>
+    <p class="secsub" style="margin-bottom:12px">One Moment Consultancy helps owner-run businesses see their numbers clearly and release cash held with customers and in stock, using the Tally data they already have.</p>
+    <p style="color:var(--ink-2)">The reports are prepared under the direction of Ishan Somaiya, who works in valuations and M&amp;A advisory and has followed Indian markets for 8 to 9 years.</p>
   </div>
-  <div class="quote">“Most owners know their own business inside out — but rarely have time to step back and look at the whole industry. That is what this is for.”</div>
+  <div class="quote">“Most owners know their own business inside out, but rarely have time to step back and look at the whole industry. That is what this is for.”</div>
 </div></section>
 </main>
 <script>
+{   /* a block of its own, so these names never clash with assets/site.js */
+const $ = (i) => document.getElementById(i);
 const isLive = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(CONFIG.ENDPOINT);
-if (!isLive) { const d = document.getElementById('demoNote'); d.textContent = 'Requests are paused for a moment. Please message us on WhatsApp.'; d.hidden = false; }
-
-const form = document.getElementById('snapForm');
-const err = document.getElementById('err');
-const btn = document.getElementById('submitBtn');
-
+if (!isLive) { $('demoNote').textContent = 'Requests are paused for a moment. Please message us on WhatsApp.'; $('demoNote').hidden = false; }
 const source = OM_SOURCE;
 
-const step1 = document.getElementById('step1'), step2 = document.getElementById('step2');
-const LABELS = { industry: 'your industry', products: 'products or services', customers: 'main customers', turnover: 'turnover',
-                 name: 'your name', company: 'business name', email: 'email' };
-function check(ids){
-  const missing = ids.filter((id) => !val(id));
-  ids.forEach((id) => document.getElementById(id).setAttribute('aria-invalid', String(missing.includes(id))));
-  if (!missing.length) return true;
-  err.textContent = 'Please fill in: ' + missing.map((id) => LABELS[id]).join(', ') + '.';
-  document.getElementById(missing[0]).focus();
-  return false;
+/* ---- the questions ---- */
+const INDUSTRIES = {INDUSTRY_LIST};
+const GROUPS = { 'Paints and hardware': ['Interior emulsion', 'Exterior emulsion', 'Putty and primer', 'Enamel and wood finish', 'Waterproofing', 'Brushes, rollers and tools'] };
+const CREDIT = { 'None': 0, 'About a quarter': 25, 'About half': 50, 'About 70%': 70, 'Almost all': 95 };
+const OLD = { 'None': 0, 'About 10%': 10, 'About 20%': 20, 'About a third': 33, 'Half or more': 50 };
+const RBI = {RBI_RATE};   /* average on outstanding bank loans, Reserve Bank of India; used for "No loan" and "Not sure" */
+const RATE = { '9%': 9, '10%': 10, '11%': 11, '12%': 12, '13% or more': 13, 'No loan': RBI, 'Not sure': RBI };
+let step = 0, v = {}, asked = new Set(), request = null;
+const service = () => v.type === 'Service', credit = () => v.credit !== undefined && v.credit !== 'None';
+const C = (id, l, o, h) => ({ k: 'chips', id, l, o, h }), A = (id, l, h, u = 'lakh') => ({ k: 'amt', id, l, h, u }), T = (id, l, x = {}) => ({ k: 'text', id, l, ...x });
+const STEPS = [
+  { h: 'Your business', s: 'Three quick questions to start.', q: () => [T('industry', 'What do you sell?', { list: INDUSTRIES, p: 'Start typing, e.g. paints' }), C('type', 'You are mainly a…', ['Shop', 'Distributor', 'Maker', 'Service']), T('city', 'City', { p: 'e.g. Pune', ac: 'address-level2' })] },
+  { h: 'Your year', s: 'Rough figures are fine.', q: () => [A('sales', 'Sales in the last 12 months, without GST', '', 'Cr'), C('growth', 'Compared with the year before', ['Lower', 'Same', 'About 5% up', 'About 10% up', '15% up', '20% or more up']),
+    { k: 'pct', id: 'gm', l: service() ? 'Out of ₹100 billed, how much is left after the direct cost of the work?' : 'Out of ₹100 of sales, how much is left after paying for the goods?', h: 'This is your gross margin. Count it before rent and salaries.' }, A('run', 'Running costs in a month', 'Rent, salaries, delivery and electricity. Leave out loan interest.')] },
+  { h: 'Your cash', s: 'As on today, or your last month end.', tip: 1, q: () => [C('credit', 'How much of your sales is on credit?', Object.keys(CREDIT)),
+    ...(credit() ? [A('rec', 'How much do customers owe you?', 'Tally: Sundry Debtors'), C('old', 'How much of that is older than 90 days?', Object.keys(OLD))] : []),
+    ...(service() ? [] : [A('stock', 'Value of stock, at cost', 'Tally: Stock-in-Hand')]), A('pay', 'How much do you owe suppliers?', 'Tally: Sundry Creditors'),
+    C('rate', 'Interest rate on your bank loan or limit', Object.keys(RATE), 'For “No loan” or “Not sure” we use the RBI average for bank loans, and say so in the report.')] },
+  { last: 1, q: () => [T('name', 'Your name', { ac: 'name' }), T('company', 'Business name', { ac: 'organization', h: 'Printed on the cover of your report.' }), T('email', 'Email', { ac: 'email', ty: 'email' }), T('whatsapp', 'WhatsApp number (optional)', { ac: 'tel', ty: 'tel', opt: 1 })] },
+];
+
+/* ---- sums shown before the email step ---- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const num = (id) => { const m = String(v[id] ?? '').replace(/,/g, '').match(/\d*\.?\d+/); return m ? +m[0] : NaN; };
+const unit = (id) => v[id + '_u'] || (id === 'sales' ? 'Cr' : 'lakh');
+const rupees = (id) => num(id) * (unit(id) === 'Cr' ? 1e7 : 1e5);
+const lakh = (id) => String(Math.round(rupees(id) / 1e3) / 100);
+const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const short = (n) => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' Cr' : '₹' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh';
+function sums() {
+  const s = rupees('sales'), rate = RATE[v.rate], rec = credit() ? rupees('rec') : 0, st = service() ? 0 : rupees('stock');
+  return { s, rate, rec, st, held: rec || st, days: rec ? rec / (s * CREDIT[v.credit] / 100) * 365 : 0, stockDays: st / (s * (1 - num('gm') / 100)) * 365 };
 }
-function bad(id, msg){ const f = document.getElementById(id); f.setAttribute('aria-invalid', 'true'); err.textContent = msg; f.focus(); }
-function showStep(n){
-  step1.hidden = n !== 1; step2.hidden = n !== 2; err.textContent = '';
-  document.getElementById('request').scrollIntoView({ block: 'start' });
-  document.getElementById(n === 1 ? 'industry' : 'name').focus({ preventScroll: true });
+function firstFigures() {
+  const r = sums(), day = r.held * r.rate / 36500;
+  const big = r.rec ? [inr(day) + ' a day', `is what waiting for customers costs you: ${short(r.rec)} owed, at ${r.rate}% a year.`]
+    : r.st ? [inr(day) + ' a day', `is what it costs to fund your stock: ${short(r.st)}, at ${r.rate}% a year.`] : [short(r.s / 365), 'is one day of your sales.'];
+  return `<h2 tabindex="-1" id="stepHead">Your first figures</h2><div class="res"><b>${big[0]}</b><p>${big[1]}</p></div>` +
+    (r.held ? `<div class="res2"><div><b>${short(day * 365)}</b>a year, at today's level</div><div><b>${short(r.s / 365)}</b>is one day of your sales</div></div>` : '') +
+    '<p class="sub after">Your detailed report sets these beside your industry and shows what a shorter wait would release.</p><h2>Where shall we send your reports?</h2>';
 }
-/* The optional numbers. "60-90" is read as 60, and a figure that cannot be right is questioned here, not dropped later. */
-const NUMS = { turnover_cr: ['turnover', 0.1, 100000], payment_days: ['payment days', 0, 720], stock_days: ['days of stock', 0, 1000],
-               m_margin: ['gross margin', 0.1, 95], m_limit: ['bank limit', 0, 100000], m_top5: ['top-5 share', 0, 100] };
-function n(id){ const m = val(id).replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? m[0] : ''; }
-function numsOk(ids, box){
-  for (const id of ids) {
-    const f = document.getElementById(id), [name, lo, hi] = NUMS[id], v = n(id);
-    const wrong = val(id) && (v === '' || Number(v) < lo || Number(v) > hi);
-    f.setAttribute('aria-invalid', String(!!wrong));
-    if (wrong) { box.textContent = 'Please check the ' + name + ': a number from ' + lo + ' to ' + hi.toLocaleString('en-IN') + ', or leave it blank.'; f.focus(); return false; }
+
+/* ---- drawing one step ---- */
+function field(q) {
+  const e = esc(v[q.id]), h = q.h ? `<p class="hint">${q.h}</p>` : '';
+  if (q.k === 'chips') return `<fieldset class="q"><legend>${q.l}</legend><div class="chips">${q.o.map((o) => `<button type="button" data-id="${q.id}" data-o="${esc(o)}" aria-pressed="${v[q.id] === o}">${o}</button>`).join('')}</div>${h}</fieldset>`;
+  const box = q.k === 'amt' ? `<div class="amt"><input id="${q.id}" inputmode="decimal" autocomplete="off" value="${e}" placeholder="₹"><select id="${q.id}_u" aria-label="Unit for ${esc(q.l)}">${['lakh', 'Cr'].map((x) => `<option${x === unit(q.id) ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`
+    : q.k === 'pct' ? `<div class="amt"><input id="${q.id}" inputmode="decimal" autocomplete="off" value="${e}" placeholder="e.g. 11"><span>out of 100</span></div>`
+      : `<input id="${q.id}" type="${q.ty || 'text'}" value="${e}" placeholder="${esc(q.p || '')}" ${q.ac ? `autocomplete="${q.ac}"` : ''} ${q.list ? 'list="industries"' : ''}>` + (q.list ? `<datalist id="industries">${q.list.map((x) => `<option value="${esc(x)}">`).join('')}</datalist>` : '');
+  return `<div class="q"><label for="${q.id}">${q.l}</label>${box}${h}</div>`;
+}
+function draw(move) {
+  const st = STEPS[step];
+  $('prog').innerHTML = STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  $('stepBody').innerHTML = (st.last ? firstFigures() : `<p class="stepno">Step ${step + 1} of ${STEPS.length}</p><h2 tabindex="-1" id="stepHead">${st.h}</h2><p class="sub">${st.s}</p>`) +
+    (st.tip ? '<div class="tip">A quick way: the Balance Sheet in Tally shows customers, stock and suppliers on one screen, under Current Assets and Current Liabilities.</div>' : '') + st.q().map(field).join('') +
+    (st.last ? `<label class="consent"><input type="checkbox" id="consent" ${v.consent ? 'checked' : ''}><span>I agree that One Moment Consultancy may use these details to prepare my reports and contact me about them, as described in the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label><p class="hint">{PRIVACY_LINE}</p>` : '');
+  $('nextBtn').textContent = st.last ? 'Send my free reports' : step === 2 ? 'Show my first figures' : 'Next';
+  $('backBtn').hidden = step === 0; $('err').textContent = ''; $('rescue').hidden = true;
+  if (move) { $('request').scrollIntoView({ block: 'start' }); $('stepHead').focus({ preventScroll: true }); }
+}
+/* A half-filled form survives a reload of the phone's tab. It stays in this tab and is cleared once sent. */
+const keep = () => { try { sessionStorage.setItem('om_form2', JSON.stringify({ step, v })); } catch (e) {} };
+
+/* ---- checking ---- */
+function wrong() {
+  for (const q of STEPS[step].q()) {
+    const t = String(v[q.id] ?? '').trim(), n = num(q.id);
+    if (q.id === 'whatsapp') { if (t && t.replace(/\D/g, '').length < 10) return [q.id, 'Please check the WhatsApp number.']; continue; }
+    if (q.k === 'amt' && (isNaN(n) || (q.id === 'sales' && n <= 0))) return [q.id, 'Please fill in: ' + q.l + '.' + (q.id === 'sales' ? '' : ' Enter 0 if there is none.')];
+    if (q.k === 'pct' && !(n > 0 && n <= 95)) return [q.id, 'Please enter a number from 1 to 95 for your margin.'];
+    if (!t) return [q.id, (q.k === 'chips' ? 'Please choose an answer: ' : 'Please fill in: ') + q.l.replace(/…$/, '') + (/\?$/.test(q.l) ? '' : '.')];
   }
-  return true;
+  /* A figure that looks wrong is questioned once. Pressing the button again accepts it. */
+  const ask = (id, m) => { const k = id + num(id) + unit(id) + num('sales') + unit('sales'); if (asked.has(k)) return null; asked.add(k); return [id, m + ' Please check lakh and Cr. If it is right, press the button again.']; };
+  if (step === 1 && rupees('run') * 12 > rupees('sales') * num('gm') / 100) return ask('run', `Running costs of ${short(rupees('run') * 12)} a year are more than your gross profit of ${short(rupees('sales') * num('gm') / 100)}.`);
+  if (step === 2) {
+    const r = sums();
+    return (r.days > 270 && ask('rec', `This means credit customers take about ${Math.round(r.days)} days to pay.`)) || (r.stockDays > 365 && ask('stock', `This is about ${Math.round(r.stockDays)} days of stock.`)) || null;
+  }
+  if (STEPS[step].last) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) return ['email', 'Please enter a valid email address.'];
+    if (!v.consent) return ['consent', 'Please tick the box so that we can send your reports.'];
+  }
+  return null;
 }
-function goNext(){ err.textContent = ''; if (check(['industry', 'products', 'customers', 'turnover']) && numsOk(['turnover_cr', 'payment_days', 'stock_days'], err)) showStep(2); }
-document.getElementById('nextBtn').addEventListener('click', goNext);
-document.getElementById('backBtn').addEventListener('click', () => showStep(1));
-
-function val(id){ return (document.getElementById(id).value || '').trim(); }
-
-/* If sending fails, the visitor can still send what they typed in one tap */
-function rescue(d){
-  const text = ['Hi, I would like a free industry snapshot.', 'Name: ' + d.name, 'Business: ' + d.company, 'Email: ' + d.email, 'Industry: ' + d.industry,
-    'Products: ' + d.products.replace(/\s*\n\s*/g, ', ').slice(0, 600), 'Customers: ' + d.customers, 'Turnover: ' + d.turnover + (d.turnover_cr ? ' (₹' + d.turnover_cr + ' Cr)' : ''), d.payment_days && 'Days to collect: ' + d.payment_days,
-    d.stock_days && 'Days of stock: ' + d.stock_days].filter(Boolean).join('\n');
-  document.getElementById('rescueWa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
-  document.getElementById('rescueMail').href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('Industry snapshot request: ' + d.company) + '&body=' + encodeURIComponent(text);
-  document.getElementById('rescue').hidden = false;
+function point([id, message]) {
+  $('err').textContent = message;
+  const f = $(id) || $('stepBody').querySelector(`[data-id="${id}"]`);
+  if ($(id)) f.setAttribute('aria-invalid', 'true');
+  f.focus();
 }
 
-/* Keep a half-filled form if the phone reloads the tab. Stays in this tab only and is cleared once sent. */
-const KEEP = ['industry', 'products', 'customers', 'turnover', 'city', 'software', 'headache', 'turnover_cr', 'payment_days', 'stock_days', 'name', 'company', 'email', 'whatsapp'];
-try { const o = JSON.parse(sessionStorage.getItem('om_form') || '{}'); KEEP.forEach((id) => { if (o[id]) document.getElementById(id).value = o[id]; }); } catch (e) {}
-form.addEventListener('input', () => { try { sessionStorage.setItem('om_form', JSON.stringify(Object.fromEntries(KEEP.map((id) => [id, val(id)])))); } catch (e) {} });
-
-form.addEventListener('submit', async (e) => {
+$('stepBody').addEventListener('input', (e) => { const t = e.target; if (!t.id) return; v[t.id] = t.type === 'checkbox' ? t.checked : t.value; t.removeAttribute('aria-invalid'); $('err').textContent = ''; keep(); });
+$('stepBody').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  const { id, o } = b.dataset; v[id] = o; $('err').textContent = ''; keep();
+  if (id === 'credit') { draw(); $('stepBody').querySelector('[data-id=credit][aria-pressed=true]').focus({ preventScroll: true }); }
+  else b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+$('backBtn').addEventListener('click', () => { step--; keep(); draw(true); });
+$('snapForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!step1.hidden) { goNext(); return; }   // Enter pressed on step 1
-  err.textContent = '';
-  const data = {
-    name: val('name'), company: val('company'), email: val('email'), whatsapp: val('whatsapp'),
-    industry: val('industry'), products: val('products'), customers: val('customers'),
-    turnover: val('turnover'), city: val('city'), software: val('software'), headache: val('headache'),
-    website: val('om_extra'), consent: document.getElementById('consent').checked
-  };
-  const own = { turnover_cr: n('turnover_cr'), payment_days: n('payment_days'), stock_days: n('stock_days') };
-  Object.assign(data, own);   // saved with the request from backend version 4
-  if (CONFIG.SEND_SOURCE) data.source = source;
-  if (!check(['name', 'company', 'email'])) return;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { bad('email', 'Please enter a valid email address.'); return; }
-  if (data.whatsapp && data.whatsapp.replace(/\D/g,'').length < 10) { bad('whatsapp', 'Please check the WhatsApp number.'); return; }
-  document.getElementById('whatsapp').removeAttribute('aria-invalid');
-  if (!data.consent) { err.textContent = 'Please tick the consent box so we can send your report.'; return; }
+  const w = wrong(); if (w) { point(w); return; }
+  if (STEPS[step].last) { send(); return; }
+  step++; keep(); draw(true);
+});
 
-  btn.disabled = true; btn.textContent = 'Sending…'; document.getElementById('rescue').hidden = true;
+/* ---- sending ---- */
+async function post(d) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try { return await (await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(d), signal: stop.signal })).json(); }   // text/plain: no CORS preflight
+  finally { clearTimeout(timer); }
+}
+function answers() {
+  const cr = rupees('sales') / 1e7, t = (id) => String(v[id] || '').trim();
+  return {
+    name: t('name'), company: t('company'), email: t('email'), whatsapp: t('whatsapp'), industry: t('industry'), city: t('city'),
+    products: t('industry'), customers: '', turnover: cr < 5 ? 'Below ₹5 Cr' : cr <= 25 ? '₹5–25 Cr' : cr <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr', software: v.software || '', headache: v.about || '',
+    website: $('om_extra').value, consent: v.consent === true, source: CONFIG.SEND_SOURCE ? source : undefined,
+    biz_type: v.type, turnover_cr: String(Math.round(cr * 1e4) / 1e4), growth: v.growth, gross_margin: String(num('gm')), running_lakh: lakh('run'), credit_share: String(CREDIT[v.credit]),
+    owed_lakh: credit() ? lakh('rec') : '0', old_share: credit() ? String(OLD[v.old]) : '0', stock_lakh: service() ? '0' : lakh('stock'), suppliers_lakh: lakh('pay'),
+    bank_rate: String(RATE[v.rate]), bank_rate_assumed: v.rate === 'No loan' || v.rate === 'Not sure',
+  };
+}
+/* If sending fails, the visitor can still send what they typed in one tap */
+function rescue(d) {
+  const text = ['Hi, I would like the free industry reports.', 'Name: ' + d.name, 'Business: ' + d.company + ' (' + d.biz_type + ')', 'Email: ' + d.email, 'Industry: ' + d.industry, 'City: ' + d.city,
+    'Sales: ₹' + d.turnover_cr + ' Cr, ' + d.growth, 'Gross margin: ' + d.gross_margin + '%', 'Running costs a month: ₹' + d.running_lakh + ' lakh', 'On credit: ' + d.credit_share + '%', 'Customers owe: ₹' + d.owed_lakh + ' lakh, over 90 days ' + d.old_share + '%',
+    'Stock: ₹' + d.stock_lakh + ' lakh', 'Owed to suppliers: ₹' + d.suppliers_lakh + ' lakh', 'Bank rate: ' + v.rate].join('\n');
+  $('rescueWa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
+  $('rescueMail').href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('Industry report request: ' + d.company) + '&body=' + encodeURIComponent(text);
+  $('rescue').hidden = false;
+}
+async function send() {
+  const d = answers(), b = $('nextBtn');
+  b.disabled = $('backBtn').disabled = true; b.textContent = 'Sending…'; $('rescue').hidden = true; $('err').textContent = '';
   try {
-    let id;
-    if (!isLive) {
-      throw new Error('paused');
-    } else {
-      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: stop.signal }); // text/plain: no CORS preflight
-      const out = await res.json();
-      if (!out.ok) throw Object.assign(new Error(out.error || ''), { known: /^(Please|We already)/.test(out.error || '') });
-      id = out.id;
-      window.__req = { id: out.id, token: out.token, own };
-      if (own.turnover_cr || own.payment_days || own.stock_days) enrich(own).catch(() => {});   // backend versions 2 and 3 take them only this way
-    }
-    document.getElementById('refId').textContent = id;
-    if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {
-      document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' +
-        encodeURIComponent('Hi, I just requested an industry snapshot (' + id + ').');
-      document.getElementById('waLine').hidden = false;
-    }
-    if (window.__req.token) document.getElementById('scanLink').href = 'book.html?id=' + encodeURIComponent(id) +
-      '&k=' + encodeURIComponent(window.__req.token) + '&src=<!--PACK-->thank-you-demo<!--/PACK--><!--OLD-->thank-you<!--/OLD-->';
-    try { sessionStorage.removeItem('om_form'); } catch (e) {}
-    form.hidden = true;
-    document.getElementById('done').hidden = false;
-    document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!isLive) throw new Error('paused');
+    const out = await post(d);
+    if (!out.ok) throw Object.assign(new Error(out.error || ''), { known: /^(Please|We already)/.test(out.error || '') });
+    request = out;
+    try { sessionStorage.removeItem('om_form2'); } catch (e) {}
+    done(out);
   } catch (ex) {
-    if (ex.known) err.textContent = ex.message;
+    if (ex.known) $('err').textContent = ex.message;
     else {
-      err.textContent = ex.name === 'AbortError'
-        ? 'This is taking longer than it should. If no confirmation email arrives in five minutes, send your request one of these ways. What you typed is already filled in.'
-        : 'Your request did not go through. Please try again, or send it one of these ways. What you typed is already filled in.';
-      rescue(data);
+      $('err').textContent = ex.name === 'AbortError' ? 'This is taking longer than it should. If no email arrives in five minutes, send your request one of these ways. Your answers are already filled in.'
+        : 'Your request did not go through. Please try again, or send it one of these ways. Your answers are already filled in.';
+      rescue(d);
     }
-  } finally {
-    clearTimeout(timer);
-    btn.disabled = false; btn.textContent = '<!--PACK-->Send me my free pack<!--/PACK--><!--OLD-->Send me my free snapshot<!--/OLD-->';
-  }
-});
-
-async function enrich(d){
-  const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'enrich', id: window.__req.id, token: window.__req.token }, d)) });
-  const out = await res.json();
-  if (!out.ok) throw new Error(out.error || 'Something went wrong.');
+  } finally { b.disabled = $('backBtn').disabled = false; b.textContent = 'Send my free reports'; }
+}
+function done(out) {
+  $('refId').textContent = out.id;
+  $('doneText').textContent = (out.overview === 'sent' ? 'Thank you. Your industry overview is on its way to your inbox now.' : 'Thank you. Your industry overview will reach your inbox {OVERVIEW_TIME}.') +
+    ' Your detailed report will follow {REPORT_TIME}. If you do not see them, please check your spam folder.';
+  if (/^\d{12}$/.test(CONFIG.WHATSAPP)) { $('waLink').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hi, I just requested the industry reports (' + out.id + ').'); $('waLine').hidden = false; }
+  if (out.token) $('scanLink').href = 'book.html?id=' + encodeURIComponent(out.id) + '&k=' + encodeURIComponent(out.token) + '&src=thank-you-demo';
+  const names = GROUPS[v.industry];
+  if (service()) { $('moreForm').querySelector('h2').textContent = 'One last question'; $('moreForm').querySelector('.sub').hidden = true; }
+  else $('groups').innerHTML = (names || ['', '', '', '']).map((n, i) => `<div class="grp">${n ? `<b id="g${i}n">${esc(n)}</b>` : `<label for="g${i}n">Product group ${i + 1}</label><input id="g${i}n" autocomplete="off">`}<div class="g3">${[['s', 'Share of sales %'], ['m', 'Margin %'], ['k', 'Stock ₹ lakh']].map(([a, l]) => `<div><label for="g${i}${a}">${l}</label><input id="g${i}${a}" inputmode="decimal" autocomplete="off" aria-describedby="g${i}n"></div>`).join('')}</div></div>`).join('');
+  $('soft').innerHTML = ['Tally', 'Busy', 'Zoho Books', 'Excel only', 'Other'].map((o) => `<button type="button" data-o="${o}" aria-pressed="${v.software === o}">${o}</button>`).join('');
+  $('snapForm').hidden = true; $('done').hidden = false; $('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-const moreForm = document.getElementById('moreForm');
-moreForm.addEventListener('submit', async (e) => {
+/* ---- optional: product groups and software ---- */
+$('soft').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; v.software = b.dataset.o; $('soft').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+$('moreForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const me = document.getElementById('moreErr'); const mb = document.getElementById('moreBtn');
-  me.textContent = '';
-  if (!numsOk(['m_margin', 'm_limit', 'm_top5'], me)) return;
-  const d = { gross_margin: n('m_margin'), bank_limit_cr: n('m_limit'), top5_share: n('m_top5'), language: val('m_lang') };
-  if (!d.gross_margin && !d.bank_limit_cr && !d.top5_share && d.language === 'English') {
-    me.textContent = 'Fill in at least one number, or simply skip this step.'; return;
+  const me = $('moreErr'), groups = []; me.textContent = '';
+  for (const g of $('groups').children) {
+    const i = [...$('groups').children].indexOf(g), n = $(`g${i}n`), name = (n.value ?? n.textContent).trim(), t = ['s', 'm', 'k'].map((a) => $(`g${i}${a}`).value.replace(/,/g, '').trim());
+    if (!t.some(Boolean)) continue;
+    const x = t.map(Number);
+    if (!name || t.some((y) => y === '') || x.some(isNaN) || x[0] <= 0 || x[0] > 100 || x[1] <= 0 || x[1] > 95 || x[2] < 0) { me.textContent = `Please complete all the boxes for ${name || 'product group ' + (i + 1)}, or leave them all blank.`; $(`g${i}s`).focus(); return; }
+    groups.push([name, ...x]);
   }
-  if (!window.__req) { me.textContent = 'Please submit the main form first.'; return; }
-  mb.disabled = true; mb.textContent = 'Saving…';
+  if (groups.reduce((s, g) => s + g[1], 0) > 105) { me.textContent = 'The shares of sales add up to more than 100%. Please check them.'; return; }
+  if (!groups.length && !v.software) { me.textContent = 'Fill in at least one group or choose your software, or simply skip this step.'; return; }
+  const b = $('moreBtn'); b.disabled = true; b.textContent = 'Saving…';
   try {
-    await enrich(Object.assign({}, window.__req.own, d));   // all of them again: older backends blank what is left out
-    moreForm.hidden = true; document.getElementById('moreDone').hidden = false;
-  } catch (ex) {
-    me.textContent = 'Could not save — your main request is safe. You can reply to our email with these numbers instead.';
-  } finally { mb.disabled = false; mb.textContent = 'Add to my report'; }
+    const out = await post({ action: 'enrich', id: request.id, token: request.token, groups, software: v.software || '' });
+    if (!out.ok) throw new Error(out.error);
+    $('moreForm').hidden = true; $('moreDone').hidden = false;
+  } catch (ex) { me.textContent = 'This could not be saved. Your main request is safe, and you can reply to our email with these figures instead.'; }
+  finally { b.disabled = false; b.textContent = 'Add to my report'; }
 });
 
-/* Arriving from a service, the calculator or the quiz: fill in what they already told us. They can edit all of it. */
+/* ---- start: a half-filled form, or what a service, the calculator or the quiz already told us ---- */
+try { const o = JSON.parse(sessionStorage.getItem('om_form2') || 'null'); if (o && o.v && STEPS[o.step]) ({ step, v } = o); } catch (e) {}
 (() => {
-  const q = new URLSearchParams(location.hash.slice(1));
-  const pick = (id, v) => { const s = document.getElementById(id); if ([...s.options].some((o) => o.value === v)) s.value = v; };
-  const ind = (q.get('industry') || '').replace(/[<>]/g, '').slice(0, 60);
-  if (ind) document.getElementById('industry').value = ind;
-  pick('turnover', q.get('turnover')); pick('software', q.get('software'));
-  const about = (q.get('about') || '').replace(/[<>]/g, '').slice(0, 200);
-  if (about) document.getElementById('headache').value = about;
+  const q = new URLSearchParams(location.hash.slice(1)), t = (k, n) => (q.get(k) || '').replace(/[<>]/g, '').slice(0, n);
+  if (t('industry', 60)) v.industry = t('industry', 60);
+  if (t('software', 40)) v.software = t('software', 40);
+  if (t('about', 200)) v.about = t('about', 200);
 })();
+draw();
+}
 </script>
