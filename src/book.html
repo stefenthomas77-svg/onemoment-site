@@ -2,6 +2,7 @@
   <div class="card">
     <div class="eyebrow">Free · 45 minutes · online</div>
     <h1 style="font-size:34px">Book your free cash scan</h1>
+    <div class="chosen" id="chosen" hidden><h2>Your plan</h2><div id="chosenLines"></div><p class="hint"><a id="chosenEdit" href="plans.html">Change it</a></p></div>
     <p>We look at your own numbers — read-only, NDA signed first — and show you in rupees:</p>
     <ol>
       <li>how much cash is stuck with customers, and which ten accounts hold most of it;</li>
@@ -15,7 +16,18 @@
     <p class="hint">Tell us two or three times that suit you this week. We reply within 6 hours, Monday to Saturday.</p>
   </div>
 </div></main>
+<script>const SERVICES = /*PRICES*/; const PLANS = /*PLANS*/;</script>
+<script src="assets/plan.js"></script>
 <script>
+const sent = (() => { try { return sessionStorage.getItem('om_go') || ''; } catch (e) { return ''; } })();
+const plan = readPlan(location.hash) || readPlan(sent);   // from plans.html
+const picked = plan && plan.s.length ? planText(plan) : '';
+if (picked) {
+  document.querySelector('h1').textContent = 'Last step: book your free scan';
+  document.getElementById('chosenLines').innerHTML = picked.split('\n').map((l) => '<p>' + l.replace(/[&<>]/g, '') + '</p>').join('');
+  document.getElementById('chosenEdit').href = 'plans.html#' + packPlan(plan);
+  document.getElementById('chosen').hidden = false;
+}
 if (/demo$/.test(new URLSearchParams(location.search).get('src') || '')) {   // from the free pack: a demo on sample books, no client data
   document.querySelector('.eyebrow').textContent = 'Free · short · online';
   document.querySelector('h1').textContent = 'Ask for a demo';
@@ -26,7 +38,7 @@ const q = new URLSearchParams(location.search);
 const id = (q.get('id') || '').slice(0, 40), k = (q.get('k') || '').slice(0, 40), src = (q.get('src') || 'report').slice(0, 24);
 const ref = /^REQ-[0-9A-Z-]+$/.test(id) ? id : '';
 const demo = /demo$/.test(src);
-const text = 'Hi, I would like to ' + (demo ? 'see a demo on sample books' : 'book the free cash scan') + (ref ? ' (ref ' + ref + ')' : '') + '. Times that suit me: ';
+const text = 'Hi, I would like to ' + (demo ? 'see a demo on sample books' : 'book the free cash scan') + (ref ? ' (ref ' + ref + ')' : '') + '.' + (picked ? '\n\nThe plan I built:\n' + picked + '\n\n' : ' ') + 'Times that suit me: ';
 document.getElementById('mailBtn').href = 'mailto:' + CONFIG.EMAIL + '?subject=' +
   encodeURIComponent((demo ? 'Demo on sample books' : 'Book my free cash scan') + (ref ? ' — ' + ref : '')) + '&body=' + encodeURIComponent(text);
 if (/^\d{12}$/.test(CONFIG.WHATSAPP)) {

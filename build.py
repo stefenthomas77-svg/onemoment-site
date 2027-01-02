@@ -31,7 +31,7 @@ PAGES = {  # file: (title, description)
     "index": ("One Moment Consultancy: finance automation for owner-run businesses", "Get paid faster, know your real profit and see your numbers every morning. Finance automation on top of your Tally data, for distributors, retailers and dealers in India."),
     "snapshot": ("Free industry report for your business", "Two free reports for Indian businesses: an overview of your industry, then a detailed review with your own figures beside it."),
     "services": ("Services and prices", "Finance automation, cash control, profit control and dashboards for businesses with ₹5 Cr or more in turnover. See what each service fixes and what it costs."),
-    "plans": ("Plans and prices", "Four monthly plans by turnover, from ₹25,000 a month plus a one-time set-up fee. Fees exclude GST."),
+    "plans": ("Build your plan", "Pick your turnover, tick the finance services you want and see the monthly fee, the set-up fee and when you pay. Plans from ₹25,000 a month, excluding GST."),
     "calculator": ("Cash Leak Calculator", "Work out how much cash is stuck with your customers and what it costs you in interest. Three numbers, 30 seconds, free."),
     "start": ("Where to start", "Four questions to find the finance service likely to pay off first for your business."),
     "book": ("Book your free cash scan", "A free 45-minute online scan of your own numbers. Read-only, NDA signed first."),
@@ -62,7 +62,7 @@ def plan_with(sid):
 
 def bands():
     """What the calculator and quiz need to match a plan to a turnover"""
-    return [{k: p[k] for k in ("id", "name", "from", "to", "turnover", "gets", "includes")} | {"fee": fee({**p, "kind": "monthly"})} for p in PLANS]
+    return [{k: p[k] for k in ("id", "name", "from", "to", "turnover", "gets", "includes")} | {"all": [i for q in PLANS[:PLANS.index(p) + 1] for i in q["includes"]], "m": p["monthly"], "o": p["oneTime"], "fee": fee({**p, "kind": "monthly"})} for p in PLANS]
 
 
 def shell(name, body):
@@ -99,12 +99,12 @@ def shell(name, body):
 <header class="top"><div class="wrap">
   <a class="mark" href="./">One Moment<small>Consultancy</small></a>
   <nav aria-label="Main">
-    <a class="link" href="plans.html">Plans</a>
+    <a class="link" href="./#how">How it works</a>
     <a class="link" href="services.html">Services</a>
-    <a class="link" href="calculator.html">Calculator</a>
+    <a class="link" href="plans.html">Build your plan</a>
     <a class="link" href="book.html?src=site-nav">Free cash scan</a>
     <a class="cta" href="snapshot.html#request"><span class="w">Get my free report</span><span class="n">Free report</span></a>
-    <details class="menu"><summary>Menu</summary><div><a href="plans.html">Plans and prices</a><a href="services.html">Services</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
+    <details class="menu"><summary>Menu</summary><div><a href="./#how">How it works</a><a href="services.html">Services</a><a href="plans.html">Build your plan</a><a href="calculator.html">Cash Leak Calculator</a><a href="start.html">Where to start</a><a href="book.html?src=site-menu">Free cash scan</a></div></details>
   </nav>
 </div></header>
 <script src="assets/site.js"></script>
@@ -112,9 +112,9 @@ def shell(name, body):
 {body}
 <footer><div class="wrap">
   <span>© <span data-year>2026</span> One Moment Consultancy · Pune, India<br>We work alongside your chartered accountant. We do not provide statutory audit, tax filing, legal or SEBI-registered investment advice.</span>
-  <span><a href="plans.html">Plans</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free report</a> · <a href="book.html?src=site-footer">Free cash scan</a><br>{" · ".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES)}<br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
+  <span><a href="plans.html">Build your plan</a> · <a href="services.html">Services</a> · <a href="calculator.html">Calculator</a> · <a href="start.html">Where to start</a> · <a href="snapshot.html">Free report</a> · <a href="book.html?src=site-footer">Free cash scan</a><br>{" · ".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES)}<br><a href="mailto:ishan.git12@gmail.com">Email us</a> · <a href="terms.html">Engagement terms</a> · <a href="privacy.html">Privacy notice</a></span>
 </div></footer>
-{"" if name in ("snapshot", "book") else '<a class="wa" id="waFloat" href="#" hidden>WhatsApp us</a>'}
+{"" if name in ("snapshot", "book", "plans") else '<a class="wa" id="waFloat" href="#" hidden>WhatsApp us</a>'}
 <script>document.querySelectorAll('[data-year]').forEach((e) => {{ e.textContent = new Date().getFullYear(); }}); waFloat({js(title)});</script>
 </body>
 </html>
@@ -129,10 +129,12 @@ def service_row(s, g):
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     plan = plan_with(s["id"])
     inplan = f"""<p>Already included in the <a href="plans.html#{plan['id']}">{esc(plan['name'])} plan</a>{'' if plan is PLANS[-1] else ' and every plan above it'}.</p>""" if plan else ""
+    about = quote(('Tell me when this opens: ' if s.get('soon') else 'Interested in: ') + s['name'] + '.')
+    first = f'<a class="btn" href="snapshot.html#about={about}">Start with a free report</a>' if s.get("soon") or s.get("onRequest") else f'<a class="btn" href="plans.html#add-{s["id"]}">Add to my plan</a>'
     return f"""<details class="svc" id="{s['id']}"><summary><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><i>{fee(s)}<small>{'Coming soon · planned fee' if s.get('soon') else HOW[s['kind']]}</small></i></summary>
 <div class="in"><div><h4>Does this sound familiar?</h4><ul>{li(s['pains'])}</ul></div><div><h4>How we can solve it</h4><ul>{li(s['solutions'])}</ul></div>
 <div class="cov"><h4>What the fee {'will cover' if s.get('soon') else 'covers'}</h4><p>{esc(s['covers'])}{SOON if s.get('soon') else ''}</p>{inplan}</div>
-<div class="acts"><a class="btn" href="snapshot.html#about={quote(('Tell me when this opens: ' if s.get('soon') else 'Interested in: ') + s['name'] + '.')}">Start with a free report</a><a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
+<div class="acts">{first}<a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
 
 
 def services_page():
@@ -164,17 +166,35 @@ def plan_cards():
     out = []
     for p in PLANS:
         li = "".join(f"<li>{esc(x)}</li>" for x in p["gets"])
-        about = quote(f"Interested in: {p['name']} plan.")
         out.append(f"""<div class="plan" id="{p['id']}"><h2>{esc(p['name'])}</h2><p class="for">For turnover of {esc(p['turnover'])}</p>
 <p class="amt">{rs(p['monthly'])}<small>a month</small></p><p class="once">+ {rs(p['oneTime'])} one-time set-up</p>
-<p class="line">{esc(p['line'])}</p><ul>{li}</ul><a class="btn" href="book.html?src=plan-{p['id']}">Book a free cash scan</a><a class="sub" href="snapshot.html#about={about}">or start with a free report</a></div>""")
+<p class="line">{esc(p['line'])}</p><ul>{li}</ul><a class="btn" href="plans.html#{p['id']}">Start from {esc(p['name'])}</a></div>""")
     return "".join(out)
 
 
-def addon_rows():
-    top = [s for g in GROUPS for s in g["services"] if s["kind"] == "addon" and not s.get("onRequest") and not s.get("soon")]
-    row = lambda s: f"""<tr><td><a href="services.html#{s['id']}">{esc(s['name'])}</a>{f'<small>Included from {plan_with(s["id"])["name"]} up</small>' if plan_with(s['id']) else ''}</td><td>{rs(s['monthly'])}</td><td>{rs(s['oneTime'])}</td></tr>"""
-    return "".join(row(s) for s in top)
+def ready_plans():
+    """The four plans as buttons at the top of the plan builder"""
+    return "".join(f"""<button type="button" data-plan="{p['id']}" aria-pressed="false"><em></em><b>{esc(p['name'])}</b><span>{esc(p['line'])}</span><strong>{rs(p['monthly'])}<small> a month</small></strong><small>Turnover {esc(p['turnover'])}</small></button>""" for p in PLANS)
+
+
+def picks():
+    """Every service a visitor can tick in the plan builder. On-request services stay on the services page."""
+    def card(s):
+        price = f"{rs(s['monthly'])} a month" if s["monthly"] else rs(s["oneTime"]) + " one-time"
+        sub = f"+ {rs(s['oneTime'])} one-time" if s["monthly"] else ""
+        if s.get("soon"):
+            return f"""<div class="svcpick soon"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span></div><i>Coming soon</i></div>"""
+        tag = '<u>Only with a plan</u>' if s["kind"] in ("addon", "planproject") else ""
+        return f"""<label class="svcpick"><input type="checkbox" value="{s['id']}"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span>{tag}<u class="in"></u></div><i>{price}<small>{sub}</small></i></label>"""
+    out = []
+    for g in GROUPS:
+        shown = [s for s in g["services"] if not s.get("onRequest") and s["monthly"]]
+        if g["id"] != "grow":
+            out.append(f"""<details class="once"{' open' if g is GROUPS[0] else ''}><summary>{esc(g['title'])}<em></em><small>{esc(g['hook'])}</small></summary>{''.join(card(s) for s in sorted(shown, key=lambda s: bool(s.get('soon'))))}</details>""")
+    once = [s for g in GROUPS for s in g["services"] if not s.get("onRequest") and not s["monthly"]]
+    grow = [s for g in GROUPS if g["id"] == "grow" for s in g["services"] if not s.get("onRequest") and s["monthly"]]
+    out.append(f"""<details class="once"><summary>One-time projects and yearly planning<em></em><small>Studies, models and plans you buy once.</small></summary>{''.join(card(s) for s in once + grow)}</details>""")
+    return "".join(out)
 
 
 def industry_page(i):
@@ -191,7 +211,7 @@ def industry_page(i):
 <section class="band"><div class="wrap"><h3 class="sec">Does this sound familiar?</h3><p class="secsub">Four problems we work on.</p><ul class="services">{probs}</ul>{note}</div></section>
 {bench}
 <section class="band"><div class="wrap"><h3 class="sec">What it costs</h3><p class="secsub">Monthly plans start at {rs(PLANS[0]['monthly'])} a month plus {rs(PLANS[0]['oneTime'])} one-time, excluding GST. That usually makes sense from about ₹7 Cr turnover. If you are smaller, the reports and calculator are free to use.</p>
-<div class="acts"><a class="btn" href="plans.html">See the plans</a><a class="btn alt" href="calculator.html">Calculate what is stuck</a></div></div></section>
+<div class="acts"><a class="btn" href="plans.html">Build your plan</a><a class="btn alt" href="calculator.html">Calculate what is stuck</a></div></div></section>
 </main>
 """
 
@@ -209,7 +229,8 @@ for name in PAGES:
     else:
         body = (ROOT / f"src/{name}.html").read_text(encoding="utf-8")
         body = body.replace("/*BENCH*/", js(BENCH)).replace("/*PLANS*/", js(bands())).replace("<!--GROUPS-->", home_groups())
-        body = body.replace("<!--PLANS-->", plan_cards()).replace("<!--ADDONS-->", addon_rows())
+        body = body.replace("<!--PLANS-->", plan_cards()).replace("<!--READY-->", ready_plans()).replace("<!--PICKS-->", picks())
+        body = body.replace("/*PRICES*/", js({k: {"name": s["name"], "kind": s["kind"], "m": s["monthly"], "o": s["oneTime"], "soon": bool(s.get("soon"))} for k, s in ALL.items()}))
         body = body.replace("<!--INDUSTRIES-->", "".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES))
         body = body.replace("/*SERVICES*/", js({k: {"name": s["name"], "desc": s["desc"], "kind": s["kind"], "fee": fee(s)} for k, s in ALL.items()}))
     for k, v in {"OVERVIEW_TIME": OVERVIEW_TIME, "REPORT_TIME": REPORT_TIME, "PRIVACY_LINE": PRIVACY_LINE, "RBI_RATE": str(RBI_RATE), "INDUSTRY_LIST": js(INDUSTRY_LIST)}.items():

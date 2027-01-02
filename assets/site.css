@@ -207,7 +207,7 @@
   .ask h2:focus{outline:none} .ask .sub{margin-bottom:6px} .ask .after{margin:14px 0 20px}
   .ask .q{margin:20px 0 0;padding:0;border:0;min-width:0} .ask .q>label,.ask .q legend{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px;padding:0;line-height:1.4}
   .ask .hint{font-size:13px;margin:5px 0 0} .ask input:not([type=checkbox]),.ask select{min-height:48px;border-color:#8f856f}
-  .amt{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center} .amt span{font-size:15px;color:var(--ink-2)}
+  .ask .amt{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center} .ask .amt span{font-size:15px;color:var(--ink-2)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chips button{width:auto;margin:0;min-height:46px;padding:8px 15px;font-size:15px;font-weight:500;color:var(--ink);background:#fff;border:1px solid #8f856f;border-radius:23px}
   .chips button:hover{background:#fff;border-color:var(--green)} .chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
@@ -218,3 +218,43 @@
   .ask .consent input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--green)}
   .grp{border-top:1px solid var(--line);padding:14px 0 6px} .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end} .g3 label{font-weight:400;color:var(--muted);margin-top:6px}
   .ask .consent{font-weight:400;font-size:14px}
+
+  /* ---- home: phone sample and rules ---- */
+  .phone{margin:0;justify-self:center;max-width:300px} .phone div{border:9px solid var(--ink);border-radius:34px;overflow:hidden;height:500px;background:#fff}
+  .phone img{display:block;width:100%;height:auto} .phone figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+  .rules{list-style:none;margin:10px 0 0;padding:0} .rules li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-top:6px;font-size:15px}
+  .steps.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1040px){.steps.four{grid-template-columns:1fr 1fr}} @media (max-width:620px){.steps.four{grid-template-columns:1fr}}
+
+  /* ---- the plan builder ---- */
+  .builder{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:44px;align-items:start;margin:34px 0 60px}
+  .builder fieldset{border:0;padding:0;margin:0 0 40px;min-width:0} .builder legend{font-family:var(--serif);font-weight:600;font-size:25px;padding:0;margin-bottom:10px}
+  .builder legend span{color:var(--green);margin-right:12px} .builder .hint{font-size:14px} .builder h3{font-size:17px;margin:28px 0 0}
+  .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .pick label{margin:0;position:relative}
+  .pick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer} .pick span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;text-align:center;background:#fff;border:1px solid #8f856f;border-radius:4px;font-size:15px;font-weight:500}
+  .pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600} .pick input:focus-visible+span,.builder button:focus-visible{outline:3px solid #1f6f5c;outline-offset:2px}
+  .ready{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ready button{margin:0;display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--ink);border:1px solid #8f856f;padding:14px 16px;font-weight:400;font-size:15px;line-height:1.45}
+  .ready button:hover{background:#fff;border-color:var(--green)} .ready button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green);background:#eef4ef}
+  .ready b{font-family:var(--serif);font-size:20px} .ready em{order:-1;font-style:normal;font-size:12px;font-weight:600;color:var(--green);min-height:18px} .ready span{color:var(--ink-2);flex:1}
+  .ready strong{font-size:18px;margin-top:10px} .ready small{font-size:13px;font-weight:400;color:var(--muted)} .ready button:disabled{opacity:1;cursor:not-allowed;background:none;border-style:dashed;color:var(--muted)} .ready button:disabled *{color:var(--muted)}
+  .svcpick{display:grid;grid-template-columns:24px 1fr auto;gap:4px 14px;align-items:start;margin:8px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:4px;font-weight:400;font-size:15px;cursor:pointer}
+  .svcpick:hover{border-color:var(--green)} .svcpick:has(:checked){border-color:var(--green);background:#eef4ef} .svcpick:focus-within:has(:focus-visible){outline:3px solid #1f6f5c;outline-offset:2px}
+  .svcpick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)} .svcpick input:focus{outline:none} .svcpick b{display:block;font-weight:600;color:var(--ink)} .svcpick span{display:block;color:var(--ink-2);font-size:14px}
+  .svcpick i{font-style:normal;text-align:right;font-weight:600;color:var(--ink);white-space:nowrap} .svcpick i small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  .svcpick u{text-decoration:none;font-size:13px;color:var(--muted);margin-right:10px} .svcpick u:empty{display:none} .svcpick u.in{color:var(--green);font-weight:600} .svcpick.inplan i{color:var(--muted);font-weight:400}
+  .svcpick.inplan u:not(.in){display:none} .svcpick.soon{grid-template-columns:1fr auto;padding-left:54px;background:none;border-style:dashed;cursor:default} .svcpick.soon *{color:var(--muted)}
+  .once{border-bottom:1px solid var(--line);padding-bottom:10px} .once>summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 34px 10px 0;list-style:none;position:relative} .once>summary::after{content:"+";color:var(--green);position:absolute;right:6px;top:8px;font-size:22px;line-height:1.3} .once[open]>summary::after{content:"\2013"} .once>summary small{display:block;font-weight:400;font-size:14px;color:var(--muted)} .once>summary small:empty{display:none} .once>summary em{font-style:normal;font-size:13px;color:var(--green);margin-left:10px}
+  .count{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)} .count button{width:46px;margin:0;padding:9px;background:#fff;color:var(--ink);border:1px solid #8f856f;flex:none} .count button:hover{background:#fff;border-color:var(--green)} .count output{min-width:20px;text-align:center;font-weight:600;font-size:18px}
+  .bill{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:22px;scroll-margin-top:78px} .bill:focus{outline:none}
+  .bill h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 12px} .bill h3{font-size:15px;margin:18px 0 0} .bill .btn{display:block;text-align:center;margin-top:18px} .bill p{margin:0} .bill .hint{margin-top:8px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #8f856f;border-radius:4px;overflow:hidden;margin-bottom:16px} .seg button{margin:0;border-radius:0;background:#fff;color:var(--ink);font-size:14px;padding:8px 6px;min-height:46px;line-height:1.25} .seg button:hover{background:#eef4ef} .seg button[aria-pressed=true]{background:var(--ink);color:#fff} .seg small{display:block;font-weight:400;font-size:12px}
+  .tot b{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1} .tot small{display:block;font-size:14px;color:var(--green);font-weight:500;margin-top:4px} .tot2{color:var(--ink-2);margin-top:4px!important}
+  .items{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)} .items li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35} .items small{display:block;color:var(--muted);font-size:13px} .items b{white-space:nowrap;font-weight:600} .items.when{margin-top:6px}
+  .gets summary{cursor:pointer;font-size:14px;color:var(--green);padding:10px 0 2px;text-decoration:underline} .gets ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+  .good{color:var(--green);font-weight:600;font-size:14px;margin-top:12px!important} button.link{display:inline;width:auto;margin:0;padding:0;background:none;color:var(--green);text-decoration:underline;font-size:14px} button.link:hover{background:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .billbar{display:none} .chosen{border:1px solid var(--line);border-left:3px solid var(--green);background:#fff;padding:14px 16px;margin:0 0 18px} .chosen h2{font-size:18px} .chosen p{margin:2px 0;font-size:15px}
+  @media (max-width:960px){.builder{grid-template-columns:minmax(0,1fr)} .bill{position:static;max-height:none}
+    .billbar{position:fixed;inset:auto 0 0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px calc(14px + env(safe-area-inset-bottom));font-size:15px} .billbar b{text-decoration:underline;white-space:nowrap} .billbar.off{display:none}}
+  @media (max-width:620px){.pick{grid-template-columns:1fr 1fr} .ready{grid-template-columns:1fr} .ready em:empty{display:none} .svcpick{grid-template-columns:24px 1fr} .svcpick i{grid-column:2;text-align:left} .svcpick i small{display:inline;margin-left:6px} .svcpick.soon{grid-template-columns:1fr} .svcpick.soon i{grid-column:1}}

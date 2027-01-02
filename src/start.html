@@ -37,7 +37,7 @@ function draw() {
       (size === 6 ? '<p class="next">At your size, a <a href="services.html#working-capital-audit">working-capital audit</a> is usually a better first step than a monthly plan. If you sign a plan within 30 days, we take the audit fee off it.</p>' : '') +
       (size === 3 ? '<p class="next">We take on clients from ₹5 Cr turnover, because below that our fees would be too large a share of your profit. The reports and calculator are free for you to use.</p>' : '') +
       (a.software !== 'Tally' ? '<p class="next">We work best on Tally today. For other software, we check during the free scan whether your data can be exported cleanly.</p>' : '') +
-      '<div class="acts"><a class="btn" id="qSnap">Get my free industry report</a><a class="btn alt" href="book.html?src=quiz">Book my free cash scan</a></div><button type="button" class="back">Start again</button>';
+      '<div class="acts">' + (size === 3 ? '' : '<a class="btn" href="plans.html#size=' + Math.min(size, 60) + '&amp;s=' + [...new Set([x.id].concat(plan ? plan.all : []))].join(',') + '">See my plan and bill</a>') + '<a class="btn alt" id="qSnap">Get my free industry report</a></div><button type="button" class="back">Start again</button>';
     document.getElementById('qSnap').href = snapshotLink({ turnover: size < 5 ? 'Below ₹5 Cr' : size < 25 ? '₹5–25 Cr' : size <= 100 ? '₹25–100 Cr' : 'Above ₹100 Cr', software: a.software, about: worry + '. Interested in: ' + x.name + '.' });
     box.querySelector('.back').onclick = () => { step = 0; draw(); };
   }
