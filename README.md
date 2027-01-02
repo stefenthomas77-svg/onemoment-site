@@ -2,7 +2,7 @@
 
 Public website on GitHub Pages. No client data or keys live here.
 
-- `data/services.json`: every service, its fees (excluding GST), problems and solutions. Add or remove services here.
+- `data/services.json`: every service, its fees (excluding GST), problems and solutions. Add or remove services here. `over` is the routine work the service takes over; never write that it replaces the accountant.
 - `data/plans.json`: the four monthly plans. `data/industries.json`: the pages for each kind of business.
 - `data/benchmarks.json`: industry averages used by the calculator.
 - `src/`: page text. `assets/site.js` holds the backend address, WhatsApp number and email.

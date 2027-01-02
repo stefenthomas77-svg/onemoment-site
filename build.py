@@ -56,6 +56,10 @@ def fee(s):
     return " + ".join(parts)
 
 
+def lower(t):
+    return esc(t[0].lower() + t[1:])
+
+
 def plan_with(sid):
     return next((p for p in PLANS if sid in p["includes"]), None)
 
@@ -133,6 +137,7 @@ def service_row(s, g):
     first = f'<a class="btn" href="snapshot.html#about={about}">Start with a free report</a>' if s.get("soon") or s.get("onRequest") else f'<a class="btn" href="plans.html#add-{s["id"]}">Add to my plan</a>'
     return f"""<details class="svc" id="{s['id']}"><summary><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><i>{fee(s)}<small>{'Coming soon · planned fee' if s.get('soon') else HOW[s['kind']]}</small></i></summary>
 <div class="in"><div><h4>Does this sound familiar?</h4><ul>{li(s['pains'])}</ul></div><div><h4>How we can solve it</h4><ul>{li(s['solutions'])}</ul></div>
+<div class="cov"><h4>The work it {'will take over' if s.get('soon') else 'takes over'}</h4><p>{esc(s['over'])}.</p></div>
 <div class="cov"><h4>What the fee {'will cover' if s.get('soon') else 'covers'}</h4><p>{esc(s['covers'])}{SOON if s.get('soon') else ''}</p>{inplan}</div>
 <div class="acts">{first}<a class="btn alt" href="book.html?src=svc-{g['id']}">Book a free cash scan</a></div></div></details>"""
 
@@ -183,9 +188,9 @@ def picks():
         price = f"{rs(s['monthly'])} a month" if s["monthly"] else rs(s["oneTime"]) + " one-time"
         sub = f"+ {rs(s['oneTime'])} one-time" if s["monthly"] else ""
         if s.get("soon"):
-            return f"""<div class="svcpick soon"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span></div><i>Coming soon</i></div>"""
+            return f"""<div class="svcpick soon"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><span class="over"><strong>{'Will take over' if s.get('soon') else 'Takes over'}:</strong> {lower(s['over'])}</span></div><i>Coming soon</i></div>"""
         tag = '<u>Only with a plan</u>' if s["kind"] in ("addon", "planproject") else ""
-        return f"""<label class="svcpick"><input type="checkbox" value="{s['id']}"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span>{tag}<u class="in"></u></div><i>{price}<small>{sub}</small></i></label>"""
+        return f"""<label class="svcpick"><input type="checkbox" value="{s['id']}"><div><b>{esc(s['name'])}</b><span>{esc(s['desc'])}</span><span class="over"><strong>{'Will take over' if s.get('soon') else 'Takes over'}:</strong> {lower(s['over'])}</span>{tag}<u class="in"></u></div><i>{price}<small>{sub}</small></i></label>"""
     out = []
     for g in GROUPS:
         shown = [s for s in g["services"] if not s.get("onRequest") and s["monthly"]]
@@ -230,7 +235,7 @@ for name in PAGES:
         body = (ROOT / f"src/{name}.html").read_text(encoding="utf-8")
         body = body.replace("/*BENCH*/", js(BENCH)).replace("/*PLANS*/", js(bands())).replace("<!--GROUPS-->", home_groups())
         body = body.replace("<!--PLANS-->", plan_cards()).replace("<!--READY-->", ready_plans()).replace("<!--PICKS-->", picks())
-        body = body.replace("/*PRICES*/", js({k: {"name": s["name"], "kind": s["kind"], "m": s["monthly"], "o": s["oneTime"], "soon": bool(s.get("soon"))} for k, s in ALL.items()}))
+        body = body.replace("/*PRICES*/", js({k: {"name": s["name"], "kind": s["kind"], "m": s["monthly"], "o": s["oneTime"], "over": s["over"], "soon": bool(s.get("soon"))} for k, s in ALL.items()}))
         body = body.replace("<!--INDUSTRIES-->", "".join(f'<a href="for-{i["id"]}.html">{esc(i["label"])}</a>' for i in INDUSTRIES))
         body = body.replace("/*SERVICES*/", js({k: {"name": s["name"], "desc": s["desc"], "kind": s["kind"], "fee": fee(s)} for k, s in ALL.items()}))
     for k, v in {"OVERVIEW_TIME": OVERVIEW_TIME, "REPORT_TIME": REPORT_TIME, "PRIVACY_LINE": PRIVACY_LINE, "RBI_RATE": str(RBI_RATE), "INDUSTRY_LIST": js(INDUSTRY_LIST)}.items():

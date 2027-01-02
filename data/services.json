@@ -10,6 +10,7 @@
     "id": "collections-automation",
     "name": "Collections automation",
     "desc": "Reminders, statements and credit-hold alerts that get you paid faster.",
+    "over": "Writing payment reminders, sending statements and making salesman dues lists by hand",
     "pains": [
      "Customers owe you lakhs, yet you borrow to pay your own suppliers.",
      "Nobody chases payments consistently, so the slowest payers get away with it.",
@@ -31,6 +32,7 @@
     "id": "13-week-cash-flow-forecast",
     "name": "13-week cash-flow forecast",
     "desc": "See a cash crunch weeks before it hits.",
+    "over": "Working out in Excel whether there is enough cash for the coming weeks",
     "pains": [
      "Cash runs short on salary day or GST day, and it always feels like a surprise.",
      "You borrow at the last minute, at the highest interest.",
@@ -51,6 +53,7 @@
     "id": "marketplace-settlement-reconciliation",
     "name": "Marketplace settlement reconciliation",
     "desc": "Recover wrong fees, unpaid returns and short payments from marketplaces.",
+    "over": "Checking marketplace payments order by order",
     "pains": [
      "Amazon or Flipkart pay you less than expected, and nobody knows why.",
      "Returned items go missing and are never reimbursed.",
@@ -72,6 +75,7 @@
     "id": "customer-credit-scoring-and-limits",
     "name": "Customer credit scoring and limits",
     "desc": "Set credit limits from real payment history, not gut feel.",
+    "over": "Going through old ledgers to decide how much credit to give",
     "pains": [
      "Credit is given because “he’s an old customer”.",
      "One bad customer can wipe out a year’s profit.",
@@ -92,6 +96,7 @@
     "id": "lost-customer-alerts",
     "name": "Lost-customer alerts",
     "desc": "Know the week a customer starts buying less.",
+    "over": "Comparing old and new sales lists to see who has stopped buying",
     "pains": [
      "Customers quietly move to a competitor and you notice months later.",
      "Your sales team chases new customers and forgets the old ones.",
@@ -112,6 +117,7 @@
     "id": "clinic-and-hospital-billing-leakage",
     "name": "Clinic and hospital billing leakage",
     "desc": "Catch services given but never billed, and insurer short payments.",
+    "over": "Checking treatment records against bills, and listing insurer short payments",
     "pains": [
      "Tests, consumables or procedures are given but never billed.",
      "Insurers and TPAs pay less than the bill and nobody follows up.",
@@ -133,6 +139,7 @@
     "id": "working-capital-audit",
     "name": "Working-capital audit",
     "desc": "Find out why cash is short when profits look fine.",
+    "over": "Piecing together debtors, stock and creditors to see where cash is stuck",
     "pains": [
      "The P&L shows a profit but the bank balance doesn’t.",
      "You keep raising your bank limit just to stand still.",
@@ -153,6 +160,7 @@
     "id": "fee-defaulter-analytics",
     "name": "Fee-defaulter analytics",
     "desc": "Track unpaid school and coaching fees and remind automatically.",
+    "over": "Keeping the unpaid-fees list and writing reminders to parents",
     "pains": [
      "Unpaid fees pile up term after term.",
      "Reminding parents is awkward and inconsistent.",
@@ -174,6 +182,7 @@
     "id": "early-payment-discount-capture",
     "name": "Early-payment discount capture",
     "desc": "Claim the 1–2% suppliers offer for paying early.",
+    "over": "Working out which suppliers are worth paying early",
     "pains": [
      "Suppliers offer cash discounts and you miss them.",
      "Payments go out in random order, not by what saves the most.",
@@ -194,6 +203,7 @@
     "id": "bad-debt-recovery-priority-list",
     "name": "Bad-debt recovery priority list",
     "desc": "Rank old dues and prepare case files for your lawyer.",
+    "over": "Searching for old invoices and papers when your lawyer asks",
     "pains": [
      "Old dues sit in the books for years and are never collected.",
      "You don’t know which ones are still worth chasing.",
@@ -214,6 +224,7 @@
     "id": "price-protection-claims-tracker",
     "name": "Price-protection claims tracker",
     "desc": "Recover money when brands change their prices.",
+    "over": "Calculating brand claims and matching credit notes in Excel",
     "pains": [
      "A brand cuts its price and your existing stock loses value overnight.",
      "Price-protection and scheme claims are filed late, or not at all.",
@@ -234,6 +245,7 @@
     "id": "order-to-cash-delay-analysis",
     "name": "Order-to-cash delay analysis",
     "desc": "Find where days are lost between order and payment.",
+    "over": "Comparing order, dispatch and payment dates to see where days are lost",
     "pains": [
      "Orders take days to dispatch and invoices take days to go out.",
      "Payments get delayed because invoices have errors.",
@@ -254,6 +266,7 @@
     "id": "quotation-to-order-tracking",
     "name": "Quotation-to-order tracking",
     "desc": "Stop quotes going cold without a follow-up.",
+    "over": "Keeping the quotation register and remembering whom to follow up",
     "pains": [
      "You send dozens of quotes and don’t know how many turn into orders.",
      "Follow-ups depend on salesmen remembering.",
@@ -274,6 +287,7 @@
     "id": "gst-credit-matching",
     "name": "GST credit matching",
     "desc": "Match your purchase bills to GSTR-2B and chase the suppliers who have not filed.",
+    "over": "Comparing purchase bills with GSTR-2B line by line",
     "pains": [
      "You paid GST on a purchase but the credit does not show in GSTR-2B.",
      "You find the mismatch at filing time, when it is too late to fix.",
@@ -295,6 +309,7 @@
     "id": "supplier-dues-and-45-day-tracker",
     "name": "Supplier dues and 45-day tracker",
     "desc": "Know which small suppliers must be paid this week.",
+    "over": "Checking supplier due dates and making the weekly payment list",
     "pains": [
      "Small suppliers go past 45 days without anyone noticing.",
      "Your CA raises the late payments at year-end, when it is too late.",
@@ -315,6 +330,7 @@
     "id": "bank-stock-statement-and-renewal-data",
     "name": "Bank stock statement and renewal data",
     "desc": "The monthly statement your bank wants, ready on time.",
+    "over": "Preparing the monthly stock and debtors statement for your bank",
     "pains": [
      "The stock statement goes to the bank late, or in a rush.",
      "Stock and debtor figures do not match your books.",
@@ -335,6 +351,7 @@
     "id": "medicine-refill-reminders",
     "name": "Medicine refill reminders",
     "desc": "Remind regular patients before their medicines run out.",
+    "over": "Keeping a register of which patients are due for a refill",
     "pains": [
      "Regular patients buy one month here and the next month somewhere else.",
      "Nobody knows whose medicines run out this week.",
@@ -366,6 +383,7 @@
     "id": "true-profitability-analysis",
     "name": "True profitability analysis",
     "desc": "Net profit by product, customer and salesman, after every hidden cost.",
+    "over": "Spreading discounts, freight and returns over products and customers in Excel",
     "pains": [
      "Sales are growing but profit isn’t.",
      "Your biggest customer may be your least profitable after discounts, freight and credit days.",
@@ -386,6 +404,7 @@
     "id": "stock-health-and-reorder-planning",
     "name": "Stock health and reorder planning",
     "desc": "Free cash trapped in dead stock; reorder fast movers in time.",
+    "over": "Going through stock lists to find slow items and what to reorder",
     "pains": [
      "Lakhs are stuck in stock nobody has bought for months.",
      "You run out of fast movers while slow items fill the godown.",
@@ -406,6 +425,7 @@
     "id": "purchase-and-supplier-analysis",
     "name": "Purchase and supplier analysis",
     "desc": "Catch price differences and duplicate payments in your purchases.",
+    "over": "Comparing old purchase bills for price differences and double payments",
     "pains": [
      "You pay different prices for the same item to different suppliers.",
      "Duplicate payments slip through unnoticed.",
@@ -426,6 +446,7 @@
     "id": "salesman-scorecards-and-incentives",
     "name": "Salesman scorecards and incentives",
     "desc": "Reward collections and margin, not just sales.",
+    "over": "Calculating salesman incentives by hand every month",
     "pains": [
      "Salesmen hit their sales targets while dues pile up.",
      "Incentives reward volume even when the margin is thin.",
@@ -446,6 +467,7 @@
     "id": "manufacturing-cost-per-unit",
     "name": "Manufacturing cost per unit",
     "desc": "Know your true cost before you quote a price.",
+    "over": "Working out product costs from separate material and expense sheets",
     "pains": [
      "You quote prices without knowing your true cost.",
      "Raw material prices change but your price list doesn’t.",
@@ -467,6 +489,7 @@
     "id": "pricing-and-scheme-simulator",
     "name": "Pricing and scheme simulator",
     "desc": "Test a price rise or scheme on your margin before launch.",
+    "over": "Estimating by hand what a scheme or price change will do to margin",
     "pains": [
      "A discount scheme lifts sales but quietly kills margin.",
      "Price rises are guessed, not tested.",
@@ -487,6 +510,7 @@
     "id": "currency-exposure-tracker",
     "name": "Currency exposure tracker",
     "desc": "Protect import and export margins from currency swings.",
+    "over": "Keeping a sheet of foreign dues, dates and landed costs",
     "pains": [
      "One rupee move wipes out your import margin.",
      "Foreign currency is booked at the wrong time.",
@@ -508,6 +532,7 @@
     "id": "d2c-unit-economics",
     "name": "D2C unit economics",
     "desc": "Profit per order and per advertising rupee for online brands.",
+    "over": "Joining order, return and ad-spend reports to see profit per order",
     "pains": [
      "Ad spend grows every month but profit doesn’t.",
      "You don’t know your profit per order after shipping, returns and fees.",
@@ -529,6 +554,7 @@
     "id": "food-cost-control",
     "name": "Food-cost control",
     "desc": "Cut waste and portion drift in restaurant and hotel kitchens.",
+    "over": "Comparing kitchen usage with recipes by hand",
     "pains": [
      "Food cost creeps from 30% to 38% and nobody knows why.",
      "Waste, portion drift and pilferage are invisible.",
@@ -550,6 +576,7 @@
     "id": "project-and-contract-profitability",
     "name": "Project and contract profitability",
     "desc": "Spot overruns while a project can still be saved.",
+    "over": "Collecting costs and unbilled work project by project in Excel",
     "pains": [
      "Projects look profitable until the final bill.",
      "Cost overruns are spotted too late to fix.",
@@ -571,6 +598,7 @@
     "id": "insurance-gap-check",
     "name": "Insurance gap check",
     "desc": "See where your stock and assets are under-insured, before a claim shows it.",
+    "over": "Comparing policy papers with your stock and asset values",
     "pains": [
      "Your stock has doubled but your insurance cover hasn’t.",
      "A claim gets cut because you were under-insured.",
@@ -591,6 +619,7 @@
     "id": "freight-cost-analytics",
     "name": "Freight cost analytics",
     "desc": "See logistics cost per order and per route.",
+    "over": "Checking transporter bills against agreed rates one by one",
     "pains": [
      "Freight is a big cost but nobody tracks it per order.",
      "Some routes or customers cost more to serve than they pay.",
@@ -611,6 +640,7 @@
     "id": "rent-and-fixed-cost-benchmarking",
     "name": "Rent and fixed-cost benchmarking",
     "desc": "Find overpaid leases and overheads across locations.",
+    "over": "Listing and comparing rents and overheads across locations",
     "pains": [
      "Fixed costs rise every year and nobody questions them.",
      "Rent differs wildly between similar locations.",
@@ -641,6 +671,7 @@
     "id": "daily-owner-dashboard",
     "name": "Daily owner dashboard",
     "desc": "Sales, cash, dues, stock and margin on your phone every morning.",
+    "over": "Calling the office for today’s sales, cash and dues",
     "pains": [
      "You see last month’s numbers around the 20th of this month: too late to act.",
      "Every answer needs a call to an accountant who is already busy.",
@@ -661,6 +692,7 @@
     "id": "monthly-management-pack",
     "name": "Monthly management pack",
     "desc": "One clear monthly report for partners, investors and lenders.",
+    "over": "Putting the monthly report together in Excel",
     "pains": [
      "Partners argue because nobody trusts the numbers.",
      "The bank asks for monthly data and your team scrambles every time.",
@@ -681,6 +713,7 @@
     "id": "branch-and-location-profitability",
     "name": "Branch and location profitability",
     "desc": "Find the branch quietly losing money.",
+    "over": "Splitting shared costs between branches in Excel",
     "pains": [
      "Overall profit looks fine, but you suspect one branch is dragging it down.",
      "Head-office costs are never shared out, so every branch looks profitable.",
@@ -701,6 +734,7 @@
     "id": "demand-and-sales-forecasting",
     "name": "Demand and sales forecasting",
     "desc": "Stock the right items before the demand arrives.",
+    "over": "Estimating order quantities from old sales reports",
     "pains": [
      "You run out of best-sellers in peak season and lose sales to competitors.",
      "Meanwhile, slow items pile up in the godown.",
@@ -721,6 +755,7 @@
     "id": "dealer-network-dashboard",
     "name": "Dealer network dashboard",
     "desc": "Sales, dues and targets for every dealer in one view.",
+    "over": "Collecting each dealer’s sales, dues and targets from separate reports",
     "pains": [
      "With 100+ dealers, you notice a problem dealer only when he stops paying.",
      "Targets are set in Excel and tracked in nobody’s head.",
@@ -741,6 +776,7 @@
     "id": "recurring-revenue-analytics",
     "name": "Recurring revenue analytics",
     "desc": "Revenue, churn and cohorts for subscription businesses.",
+    "over": "Counting renewals, upgrades and lost subscribers in a sheet",
     "pains": [
      "New customers come in, but revenue isn’t growing as fast as it should.",
      "You don’t know how many customers quietly cancel each month.",
@@ -762,6 +798,7 @@
     "id": "real-estate-project-cash-tracker",
     "name": "Real estate project cash tracker",
     "desc": "Buyer collections, unsold stock and project cash, kept current.",
+    "over": "Keeping buyer instalment sheets and writing due reminders",
     "pains": [
      "Buyer instalments arrive late and nobody chases them on time.",
      "You can’t see project-wise cash against construction spend.",
@@ -783,6 +820,7 @@
     "id": "headcount-and-productivity-analytics",
     "name": "Headcount and productivity analytics",
     "desc": "Spot payroll growing faster than revenue.",
+    "over": "Comparing payroll with sales by hand",
     "pains": [
      "Salaries keep rising but sales per person don’t.",
      "You hire when busy and never review whether the roles are still needed.",
@@ -804,6 +842,7 @@
     "id": "store-and-outlet-benchmarking",
     "name": "Store and outlet benchmarking",
     "desc": "Find weak stores hidden behind the averages.",
+    "over": "Joining reports from each store to compare them",
     "pains": [
      "A few strong stores hide several weak ones.",
      "You don’t know which store manager actually performs.",
@@ -834,6 +873,7 @@
     "id": "ai-bill-and-bank-entry-automation",
     "name": "AI bill and bank-entry automation",
     "desc": "AI reads bills into Tally and matches bank entries. Books stay current every day.",
+    "over": "Typing purchase bills into Tally and ticking off bank entries",
     "pains": [
      "Your accountants spend days typing purchase bills into Tally.",
      "Bank entries are matched weeks late.",
@@ -855,6 +895,7 @@
     "id": "ask-your-numbers-whatsapp-assistant",
     "name": "Ask-your-numbers WhatsApp assistant",
     "desc": "Ask “what does Sharma Traders owe?” and get the answer in seconds.",
+    "over": "Asking your staff to look up a balance or a bill",
     "pains": [
      "You call the accountant ten times a day for simple answers.",
      "Answers arrive hours later, after the moment has passed.",
@@ -876,6 +917,7 @@
     "id": "month-end-close-in-5-days",
     "name": "Month-end close in 5 days",
     "desc": "Close the books in days, not weeks.",
+    "over": "Matching accounts and chasing open items at month end",
     "pains": [
      "Books close 30–45 days after the month ends.",
      "Decisions are made on numbers that are already old.",
@@ -896,6 +938,7 @@
     "id": "expense-and-petty-cash-control",
     "name": "Expense and petty-cash control",
     "desc": "Check every claim against your limits and catch small leaks before they add up.",
+    "over": "Checking receipts and expense claims one by one",
     "pains": [
      "Petty cash disappears and nobody can explain where it went.",
      "Expense claims come without proper bills.",
@@ -916,6 +959,7 @@
     "id": "agent-and-dealer-commission-calculation",
     "name": "Agent and dealer commission calculation",
     "desc": "Every payout worked out by the agreed rules, with a clear statement.",
+    "over": "Calculating commissions and preparing each agent’s statement",
     "pains": [
      "Calculating commission takes days every month.",
      "Agents dispute their payouts and trust breaks down.",
@@ -936,6 +980,7 @@
     "id": "tally-data-clean-up",
     "name": "Tally data clean-up",
     "desc": "Fix duplicate ledgers and item records so every report is right.",
+    "over": "Finding and merging duplicate ledgers and items one by one",
     "pains": [
      "The same customer has three different ledgers.",
      "Item names are entered five different ways.",
@@ -965,6 +1010,7 @@
     "id": "financial-model-and-business-plan",
     "name": "Financial model and business plan",
     "desc": "Projections for expansion, a new plant, a loan or investors.",
+    "over": "Building projections for the bank or investors in Excel",
     "pains": [
      "You’re planning an expansion on a rough guess.",
      "The bank or an investor asks for projections you don’t have.",
@@ -985,6 +1031,7 @@
     "id": "loan-and-interest-optimisation",
     "name": "Loan and interest optimisation",
     "desc": "Map every loan and find refinancing savings.",
+    "over": "Collecting loan papers and comparing rates and charges",
     "pains": [
      "You have several loans at different rates and no full picture.",
      "You may be paying 1–2% more interest than you need to.",
@@ -1005,6 +1052,7 @@
     "id": "business-valuation-non-statutory",
     "name": "Business valuation (non-statutory)",
     "desc": "What your business is worth for buy-outs, succession or investor talks.",
+    "over": "Gathering the figures and comparisons behind a valuation",
     "pains": [
      "A partner wants to exit and you don’t know what a fair price is.",
      "The next generation is taking over and the family needs clarity.",
@@ -1026,6 +1074,7 @@
     "id": "sale-and-investor-ready-clean-up",
     "name": "Sale- and investor-ready clean-up",
     "desc": "Clean numbers that support a better price and a faster deal.",
+    "over": "Sorting years of accounts and papers for a buyer",
     "pains": [
      "Buyers and investors lose interest when the books are messy.",
      "One-off expenses hide your true profit.",
@@ -1047,6 +1096,7 @@
     "id": "industry-and-competitor-intelligence",
     "name": "Industry and competitor intelligence",
     "desc": "A monthly view of rivals’ filings, prices and market moves.",
+    "over": "Searching for competitors’ filings and price news",
     "pains": [
      "You don’t know whether you’re growing faster or slower than your rivals.",
      "Competitors’ moves take you by surprise.",
@@ -1068,6 +1118,7 @@
     "id": "tender-and-bid-pricing-model",
     "name": "Tender and bid pricing model",
     "desc": "Price government tenders to win without losing money.",
+    "over": "Building a fresh cost sheet for every tender",
     "pains": [
      "You win tenders and then lose money executing them.",
      "You lose tenders by a margin you could have afforded.",
@@ -1089,6 +1140,7 @@
     "id": "capex-decision-analysis",
     "name": "Capex decision analysis",
     "desc": "Buy or lease? Payback and return before you commit.",
+    "over": "Working out payback and buy-or-lease figures in Excel",
     "pains": [
      "You’re about to spend lakhs or crores on a machine or property on gut feel.",
      "Buy versus lease is decided by whoever argues loudest.",
@@ -1109,6 +1161,7 @@
     "id": "annual-budget-and-operating-plan",
     "name": "Annual budget and operating plan",
     "desc": "Targets, budgets and early warnings for the year ahead.",
+    "over": "Building the yearly budget and comparing it with actuals in Excel",
     "pains": [
      "The year starts without targets, so nobody knows what good looks like.",
      "Spending decisions are made one at a time.",
@@ -1129,6 +1182,7 @@
     "id": "customer-and-supplier-health-checks",
     "name": "Customer and supplier health checks",
     "desc": "Check a big customer’s finances before extending credit.",
+    "over": "Looking up company filings before you give credit",
     "pains": [
      "You give big credit to a customer whose finances you’ve never seen.",
      "A key supplier could be in trouble without you knowing.",
@@ -1149,6 +1203,7 @@
     "id": "buy-side-due-diligence-light",
     "name": "Buy-side due diligence (light)",
     "desc": "Check a business properly before you buy it.",
+    "over": "Going through a seller’s accounts to find the warning signs",
     "pains": [
      "You’re buying a business, plant or brand with only the seller’s word to go on.",
      "Hidden liabilities can surface after the deal.",
@@ -1170,6 +1225,7 @@
     "id": "cap-table-and-dilution-model",
     "name": "Cap table and dilution model",
     "desc": "See exactly how much equity each funding round costs you.",
+    "over": "Recalculating shareholdings for every investor offer",
     "pains": [
      "You’re raising money but don’t know how much equity you’re really giving away.",
      "Terms from different investors are hard to compare.",
@@ -1191,6 +1247,7 @@
     "id": "investor-ready-pack",
     "name": "Investor-ready pack",
     "desc": "Pitch deck, information memorandum, model and data room.",
+    "over": "Preparing the deck, the model and the document list yourself",
     "pains": [
      "Investors don’t reply to your deck.",
      "Your story is strong but your numbers are weak.",
@@ -1212,6 +1269,7 @@
     "id": "succession-readiness-pack",
     "name": "Succession-readiness pack",
     "desc": "Dashboards and documented processes for a smooth handover to the next generation.",
+    "over": "Writing down how finance work is done, step by step",
     "pains": [
      "Everything important is in the founder’s head.",
      "The next generation wants to modernise but has no clear numbers to work from.",
@@ -1232,6 +1290,7 @@
     "id": "downturn-stress-test",
     "name": "Downturn stress test",
     "desc": "What if sales fall 20% or rates rise? Plan for it now.",
+    "over": "Working out in Excel how long cash lasts if sales fall",
     "pains": [
      "You’ve never asked what happens if sales drop by 20%.",
      "Rising interest rates could squeeze your cash.",
@@ -1252,6 +1311,7 @@
     "id": "seasonal-working-capital-planning",
     "name": "Seasonal working-capital planning",
     "desc": "Fund your festive or crop-season stock-up without a cash crunch.",
+    "over": "Planning festive or season stock and cash on paper",
     "pains": [
      "Every festive or crop season you run short of cash just before peak sales.",
      "You stock up too late, or too much.",

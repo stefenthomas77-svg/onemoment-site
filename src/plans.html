@@ -17,6 +17,7 @@
 
       <fieldset><legend><span>3</span>Add or remove services</legend>
         <p class="hint">If a plan costs less than the services you tick, the bill switches to that plan by itself.</p>
+        <p class="hint">“Takes over” is the routine work each service does. Your team still checks, approves and decides, and your chartered accountant’s role stays the same.</p>
         <!--PICKS-->
         <p class="hint" style="margin-top:22px">Clinics, schools, restaurants, online brands and others have <a href="services.html">more services on request</a>.</p>
       </fieldset>
@@ -128,6 +129,7 @@ function draw(say) {
     (b.plan ? line(b.plan.name + ' plan', rupee(b.plan.m), 'a month, + ' + rupee(b.plan.o) + ' one-time') : '') + b.extra.map(fees).join('') +
     (b.companies ? line(b.companies + ' extra ' + (b.companies > 1 ? 'companies or GST numbers' : 'company or GST number'), rupee(b.companies * COMPANY_FEE), 'a month') : '') + '</ul>' +
     (b.plan ? `<details class="gets"><summary>What is in the ${b.plan.name} plan</summary><ul>${PLANS.slice(0, PLANS.indexOf(b.plan) + 1).flatMap((p) => p.gets).filter((g) => !/^Everything in/.test(g)).map((g) => '<li>' + g + '</li>').join('')}</ul></details>` : '') +
+    `<details class="gets"><summary>The work we take over</summary><ul>${[...new Set([...b.inside, ...b.extra])].map((id) => '<li>' + SERVICES[id].over + '</li>').join('')}</ul></details>` +
     (b.save ? `<p class="good">The plan costs ${rupee(b.save)} a month less than these services one by one.</p>` : '') +
     (kept ? `<p class="tip">${kept}</p>` : '') +
     (lone ? `<p class="tip">${SERVICES[lone].name} is sold only with a plan. ${b.plan.name} is the plan for your size.</p>` : '') +

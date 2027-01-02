@@ -258,3 +258,5 @@
   @media (max-width:960px){.builder{grid-template-columns:minmax(0,1fr)} .bill{position:static;max-height:none}
     .billbar{position:fixed;inset:auto 0 0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px calc(14px + env(safe-area-inset-bottom));font-size:15px} .billbar b{text-decoration:underline;white-space:nowrap} .billbar.off{display:none}}
   @media (max-width:620px){.pick{grid-template-columns:1fr 1fr} .ready{grid-template-columns:1fr} .ready em:empty{display:none} .svcpick{grid-template-columns:24px 1fr} .svcpick i{grid-column:2;text-align:left} .svcpick i small{display:inline;margin-left:6px} .svcpick.soon{grid-template-columns:1fr} .svcpick.soon i{grid-column:1}}
+  .svcpick .over{margin-top:4px} .svcpick .over strong{font-weight:600;color:var(--ink)} .gets+.gets summary{padding-top:4px}
+  .gets[open]>summary::after{content:none}
